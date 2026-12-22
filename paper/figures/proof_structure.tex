@@ -1,0 +1,67 @@
+% Structure of the proofs (TikZ). Included by main.tex.
+\begin{tikzpicture}[
+  font=\fontsize{9}{11}\selectfont,
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+  box/.style={draw=black!55, rounded corners=3pt, align=center, inner sep=3.5pt, minimum height=9.5mm, text width=36mm},
+  main/.style={box, draw=black, very thick, fill=mainfree},
+  use/.style={-{Stealth[length=2.1mm]}, black!65, thick, rounded corners=4pt},
+  layer/.style={font=\bfseries\fontsize{8}{9.5}\selectfont, text=black!65},
+  panel/.style={draw=black!45, rounded corners=4pt, inner sep=6pt, fill=black!2}
+]
+\def\xa{0} \def\xb{4.8} \def\xc{9.6} \def\xd{14.4}
+\node[layer] at (\xa,1.2) {Tools (Sec.~\ref*{sec:tools})};
+\node[layer] at (\xb,1.2) {Key steps};
+\node[layer] at (\xc,1.2) {General statements};
+\node[layer] at (\xd,1.2) {Main results};
+
+% Nonexistence
+\node[box, fill=hand] (tools) at (\xa,-1.6) {\textbf{Lemmas \ref*{lem:steps}, \ref*{lem:three}}\\ removing the last function of a formula};
+\node[box, fill=hand] (order) at (\xb,0) {\textbf{Props. \ref*{prop:key-order}, \ref*{prop:remove-order}}\\ fixed density, the order varies};
+\node[box, fill=hand] (param) at (\xb,-3.2) {\textbf{Props. \ref*{prop:key}, \ref*{prop:remove}}\\ fixed order, a parameter varies};
+\node[box, fill=hand] (alg)   at (\xb,-4.8) {\textbf{Prop. \ref*{prop:algebraic}}\\ algebraic quantiles are powers};
+\node[main] (T15) at (\xc,0) {\textbf{Theorem \ref*{thm:order}}\\ quantile functions};
+\node[box, fill=lit] (sch) at (\xc,-1.6) {\textbf{Schadner (2026)}\\ implied volatility as a quantile};
+\node[main] (T16) at (\xc,-3.2) {\textbf{Theorem \ref*{thm:general}}\\ a parameter varies};
+\node[main] (T11i)  at (\xd,0) {\textbf{Theorem \ref*{thm:iv}(i)}\\ implied volatility, the price varies};
+\node[main] (T11ii) at (\xd,-2.4) {\textbf{Theorem \ref*{thm:iv}(ii)}\\ implied volatility, the strike varies};
+\node[main] (T13)   at (\xd,-4.8) {\textbf{Theorem \ref*{thm:noformula}}\\ generalized inverse Gaussian quantiles};
+\node[box, fill=lit] (hol) at (\xc,-6.4) {\textbf{H\"older (1886)}\\ differential transcendence of $\Gamma$};
+\node[main] (T14) at (\xd,-6.4) {\textbf{Theorem \ref*{thm:gamma}}\\ gamma quantiles};
+
+% Bounds and exact formula
+\node[box, fill=hand] (conc) at (\xc,-8.0) {\textbf{Lemma \ref*{lem:mills}, Prop. \ref*{prop:concave}}\\ concavity and convexity in the volatility};
+\node[main] (T12) at (\xd,-8.0) {\textbf{Theorem \ref*{thm:iv-bounds}}\\ bounds of the implied volatility};
+\node[box, fill=hand] (loc)  at (\xb,-9.6) {\textbf{Prop. \ref*{prop:loc}}\\ location of the median};
+\node[box, fill=hand] (disc) at (\xc,-9.6) {\textbf{Lemmas \ref*{lem:arg}, \ref*{lem:disc}}\\ a single zero in the disc};
+\node[main] (T91) at (\xd,-9.6) {\textbf{Theorem \ref*{thm:exact}}\\ integral formula for the median};
+\node[box, fill=hand] (step) at (\xc,-11.2) {\textbf{Lemma \ref*{lem:step}}\\ chord and tangent, first interval};
+\node[main] (T10) at (\xd,-11.2) {\textbf{Theorems \ref*{thm:ig-bounds}, \ref*{thm:gig-bounds}}\\ bounds of the median};
+
+\begin{scope}[on background layer]
+  \node[panel, fit=(T11i)(T11ii)(T13)(T14)(T12)(T91)(T10)] {};
+  \draw[use] (tools.east) -- ++(0.4,0) |- (order.west);
+  \draw[use] (tools.east) -- ++(0.4,0) |- (param.west);
+  \draw[use] (order) -- (T15);
+  \draw[use] (T15) -- (T11i);
+  \draw[use] (param) -- (T16);
+  \draw[use] (sch.east) -- ++(0.35,0) |- ($(T11i.west)+(0,-0.25)$);
+  \draw[use] (sch.east) -- ++(0.35,0) |- ($(T11ii.west)+(0,0.15)$);
+  \draw[use] (T16.east) -- ++(0.35,0) |- ($(T11ii.west)+(0,-0.15)$);
+  \draw[use] (T16.east) -- ++(0.35,0) |- ($(T13.west)+(0,0.2)$);
+  \draw[use] (alg.east) -- (T13.west);
+  \draw[use] (T13) -- (T11ii);
+  \draw[use] (hol) -- (T14);
+  \draw[use] (conc) -- (T12);
+  \draw[use] (loc) -- (disc);
+  \draw[use] (disc) -- (T91);
+  \draw[use] (loc.east) -- ++(0.35,0) |- (step.west);
+  \draw[use] (step) -- (T10);
+\end{scope}
+
+\begin{scope}[shift={(-1.9,-11.55)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
+  \draw[draw=black, very thick, fill=mainfree, rounded corners=1pt] (0,1.5) rectangle ++(0.32,0.28); \node at (0.45,1.64) {theorem of the paper};
+  \draw[draw=black!55, fill=hand, rounded corners=1pt] (0,1.0) rectangle ++(0.32,0.28); \node at (0.45,1.14) {intermediate result};
+  \draw[draw=black!55, fill=lit, rounded corners=1pt] (0,0.5) rectangle ++(0.32,0.28); \node at (0.45,0.64) {literature};
+  \draw[use] (0,0.14) -- ++(0.65,0); \node at (0.75,0.14) {used in the proof};
+\end{scope}
+\end{tikzpicture}
