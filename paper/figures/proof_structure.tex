@@ -1,4 +1,4 @@
-% Structure of the proofs (TikZ). Included by main.tex.
+% Structure of the proofs (TikZ). Included by black-scholes-implied-volatility-gig-median.tex.
 \begin{tikzpicture}[
   font=\fontsize{9}{11}\selectfont,
   execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
@@ -23,7 +23,8 @@
 \node[box, fill=lit] (sch) at (\xc,-1.6) {\textbf{Schadner (2026)}\\ implied volatility as a quantile};
 \node[main] (T16) at (\xc,-3.2) {\textbf{Theorem \ref*{thm:general}}\\ a parameter varies};
 \node[main] (T11i)  at (\xd,0) {\textbf{Theorem \ref*{thm:iv}(i)}\\ implied volatility, the price varies};
-\node[main] (T11ii) at (\xd,-2.4) {\textbf{Theorem \ref*{thm:iv}(ii)}\\ implied volatility, the strike varies};
+\node[main] (T11ii) at (\xd,-3.04) {\textbf{Theorem \ref*{thm:iv}(ii)}\\ implied volatility, the strike varies};
+\node[main] (IVOrder) at (\xd,-1.52) {\textbf{Corollary \ref*{cor:iv-order}}\\ minimal differential order two};
 \node[main] (T13)   at (\xd,-4.8) {\textbf{Theorem \ref*{thm:noformula}}\\ generalized inverse Gaussian quantiles};
 \node[box, fill=lit] (hol) at (\xc,-6.4) {\textbf{H\"older (1886)}\\ differential transcendence of $\Gamma$};
 \node[main] (T14) at (\xd,-6.4) {\textbf{Theorem \ref*{thm:gamma}}\\ gamma quantiles};
@@ -46,10 +47,12 @@
   \draw[use] (param) -- (T16);
   \draw[use] (sch.east) -- ++(0.35,0) |- ($(T11i.west)+(0,-0.25)$);
   \draw[use] (sch.east) -- ++(0.35,0) |- ($(T11ii.west)+(0,0.15)$);
-  \draw[use] (T16.east) -- ++(0.35,0) |- ($(T11ii.west)+(0,-0.15)$);
+  \draw[use] (T16.east) -- ($(T11ii.west)+(0,-0.15)$);
   \draw[use] (T16.east) -- ++(0.35,0) |- ($(T13.west)+(0,0.2)$);
   \draw[use] (alg.east) -- (T13.west);
   \draw[use] (T13) -- (T11ii);
+  \draw[use, -{Stealth[length=1.45mm]}] (T11i.south) -- (IVOrder.north);
+  \draw[use, -{Stealth[length=1.45mm]}] (T11ii.north) -- (IVOrder.south);
   \draw[use] (hol) -- (T14);
   \draw[use] (conc) -- (T12);
   \draw[use] (loc) -- (disc);
@@ -59,7 +62,7 @@
 \end{scope}
 
 \begin{scope}[shift={(-1.9,-11.55)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
-  \draw[draw=black, very thick, fill=mainfree, rounded corners=1pt] (0,1.5) rectangle ++(0.32,0.28); \node at (0.45,1.64) {theorem of the paper};
+  \draw[draw=black, very thick, fill=mainfree, rounded corners=1pt] (0,1.5) rectangle ++(0.32,0.28); \node at (0.45,1.64) {result of the paper};
   \draw[draw=black!55, fill=hand, rounded corners=1pt] (0,1.0) rectangle ++(0.32,0.28); \node at (0.45,1.14) {intermediate result};
   \draw[draw=black!55, fill=lit, rounded corners=1pt] (0,0.5) rectangle ++(0.32,0.28); \node at (0.45,0.64) {literature};
   \draw[use] (0,0.14) -- ++(0.65,0); \node at (0.75,0.14) {used in the proof};
