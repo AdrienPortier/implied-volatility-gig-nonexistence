@@ -67,7 +67,7 @@
 \maketitle
 
 \begin{abstract}
-We prove that two classical quantities have no explicit formula: the implied volatility of the Black--Scholes model, and the median of the generalized inverse Gaussian distribution. For every strike different from the forward price, the implied volatility is not an explicit function of the option price: the Black--Scholes formula cannot be inverted explicitly. For every price, it is not an explicit function of the strike either. Here a formula is an expression written in finitely many steps with the usual operations and functions, antiderivatives, the Bessel and hypergeometric functions, the normal distribution function and its inverse, and more generally the solutions of algebraic differential equations of order one and of linear differential equations of any order. This answers, in this sense, the question asked by S.~Gerhold in the title of his paper \emph{Can there be an explicit formula for implied volatility?} (Appl. Math. E-Notes, 2013). The proof starts from an observation of W.~Schadner (arXiv:2604.24480, 2026): the implied volatility is, up to a simple transformation, a quantile of an inverse Gaussian distribution. We study the quantiles of all the densities proportional to $x^{p-1}e^{S(x)}$, where $S$ is a polynomial in $x$ and $1/x$ with positive and negative powers, and those of the gamma distribution. For all strikes and all prices, one evaluation of the Black--Scholes price, at any volatility, also gives a lower and an upper bound of the implied volatility; when this is repeated, the number of exact digits is about tripled at each step. Similar bounds hold for the median.
+We prove that two classical quantities have no explicit formula: the implied volatility of the Black--Scholes model, and the median of the generalized inverse Gaussian distribution. For every strike different from the forward price, the implied volatility is not an explicit function of the option price: the Black--Scholes formula cannot be inverted explicitly. For every fixed admissible normalized price, the same holds as the strike varies. In both cases, the minimal order of an algebraic differential equation for the inverse is two. Here a formula is an expression written in finitely many steps with the usual operations and functions, antiderivatives, the Bessel and hypergeometric functions, the normal distribution function and its inverse, and more generally the solutions of algebraic differential equations of order one and of linear differential equations of any order. This answers, in this sense, the question asked by S.~Gerhold in the title of his paper \emph{Can there be an explicit formula for implied volatility?} (Appl. Math. E-Notes, 2013). The proof starts from an observation of W.~Schadner (arXiv:2604.24480, 2026): the implied volatility is, up to a simple transformation, a quantile of an inverse Gaussian distribution. We study the quantiles of all the densities proportional to $x^{p-1}e^{S(x)}$, where $S$ is a polynomial in $x$ and $1/x$ with positive and negative powers, and those of the gamma distribution. For every admissible strike and price, one evaluation of the Black--Scholes price, at any volatility, also gives a lower and an upper bound of the implied volatility; when this is repeated, the number of exact digits is about tripled at each step. Similar bounds hold for the median.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Implied volatility, Black--Scholes model, closed-form expression, quantile, median, generalized inverse Gaussian distribution, inverse Gaussian distribution, gamma distribution, differential algebra.
@@ -125,21 +125,40 @@ Two remarks may avoid a misunderstanding. First, the question is about functions
 
 \begin{mainresult}
 \begin{theorem}[No explicit formula for implied volatility]\label{thm:iv}
-Consider the call options on an asset, with any strike $K$, any maturity $T$ and any price $C$. Let $F$ be the forward price of the asset, $r$ the interest rate, $k=\log(K/F)$ and $c=e^{rT}C/F$. Let $v(k,c)=\sigma\sqrt T$ be the implied volatility, that is the unique number $v>0$ such that the Black--Scholes price is equal to $c$:
+Let $F>0$ be the forward price of an asset, $K>0$ the strike, $T>0$ the maturity and $C$ the call price at interest rate $r$. Put $k\triangleq\log(K/F)$ and $c\triangleq e^{rT}C/F$. Assume $\max(0,1-e^k)<c<1$. Let $v(k,c)=\sigma\sqrt T$ be the total implied volatility, the unique $v>0$ such that the Black--Scholes price is equal to $c$:
 \[
 c=\Phi\Big(-\frac kv+\frac v2\Big)-e^k\,\Phi\Big(-\frac kv-\frac v2\Big),
 \]
 where $\Phi$ is the distribution function of the standard normal distribution.
 \begin{enumerate}
 \item[\textup{(i)}] \textup{(The price varies.)} For every strike $K\ne F$, the implied volatility is not an explicit function of the price: $c\mapsto v(k,c)$ is not explicit, in the sense of Definition~\ref{def:explicit}, on any interval.
-\item[\textup{(ii)}] \textup{(The strike varies.)} For every price $c$, the implied volatility is not an explicit function of the strike: $k\mapsto v(k,c)$ is not explicit on any interval.
+\item[\textup{(ii)}] \textup{(The strike varies.)} For every $c\in(0,1)$, $k\mapsto v(k,c)$ is not explicit on any open subinterval of $k>\log(1-c)$.
 \end{enumerate}
 \end{theorem}
 \end{mainresult}
 
-The theorem concerns every call option: no strike and no price is excluded, except the strike $K=F$ in (i), for which there is a formula. Part (i) says that the Black--Scholes formula cannot be inverted. For a given option, the numbers $K$, $F$, $r$ and $T$ are fixed, and~\eqref{eq:bs-usual} is a function $\sigma\mapsto C$. The implied volatility is the inverse function $C\mapsto\sigma$: to each price it associates the volatility which gives this price. To say that $c$ varies does not mean that the market moves, but that one looks for a formula which is valid for every price, and not for a single one. In part (ii) the price is given and the strike varies. Consequently, no explicit formula in the variables $C$, $F$, $r$, $K$ and $T$ gives the implied volatility, even if the variables are restricted to a small region. The same holds for put options, because the price of a put is that of a call minus $e^{-rT}(F-K)$.
+\paragraph{Scope of Theorem~\ref{thm:iv}.}
+Part~(i) concerns the inverse in the call price at fixed strike. At fixed strike, put--call parity shifts the price by a constant and transfers the conclusion to puts. In part~(ii) the call price divided by the discounted forward is held fixed. The corresponding strike result for puts holds when the put price divided by the discounted strike is held fixed, since this relative put price equals $c_{-k}(v)$.
 
 For the strike $K=F$ the well-known formula is $v(0,c)=2\,\Phi^{-1}\big(\frac{1+c}2\big)$. So it is important that $\Phi^{-1}$ is among the functions allowed. The theorem says that this formula cannot be extended to any other strike, even with the help of all the other functions. Nothing in the graphs suggests this difference (Figure~\ref{fig:volatility}).
+
+\begin{corollary}[Minimal differential order]\label{cor:iv-order}
+At fixed $k\ne0$, the minimal order of a nonzero polynomial-coefficient algebraic differential equation for $c\mapsto v(k,c)$ is two. At any fixed $c\in(0,1)$, the minimal order for $k\mapsto v(k,c)$ on any open subinterval of its domain is also two.
+\end{corollary}
+
+\begin{proof}
+In the price variable, $v_c=1/\phi(d_1)$, where $d_{1,2}=-k/v\pm v/2$ and $\phi=\Phi'$. Differentiation gives
+\[
+v^3 v_{cc}=\big(v^4/4-k^2\big)v_c^2 .
+\]
+In the strike variable, $\partial_k c_k(v)=-e^k\Phi(d_2)$ at fixed $v$. As $\phi(d_1)=e^k\phi(d_2)$, implicit differentiation gives $v_k=\Phi(d_2)/\phi(d_2)$. The derivative of $\Phi(t)/\phi(t)$ is $1+t\Phi(t)/\phi(t)$. Thus
+\[
+v_{kk}=
+\left(1+\left(-\frac{k}{v}-\frac v2\right)v_k\right)
+\left(-\frac1v+\left(\frac{k}{v^2}-\frac12\right)v_k\right).
+\]
+Since $v>0$, clearing denominators gives the required equation. An equation of order zero or one would give an explicit function in the sense of Definition~\ref{def:explicit}, contrary to Theorem~\ref{thm:iv} in the stated cases.
+\end{proof}
 
 \begin{figure}[!htb]
 \centering
@@ -168,7 +187,7 @@ is the relative price computed with the volatility $w$. So $\bar c$ is a number 
 
 \begin{mainresult}
 \begin{theorem}[Bounds for the implied volatility]\label{thm:iv-bounds}
-Consider a call option with any strike $K$, any maturity $T$ and any price $C$. Let $k=\log(K/F)$ and $c=e^{rT}C/F$, as in Theorem~\ref{thm:iv}, and let $v$ be the implied volatility: $c=c_k(v)$, where
+Let $k$ and $c$ be as in Theorem~\ref{thm:iv}, with $\max(0,1-e^k)<c<1$, and let $v$ be the total implied volatility satisfying $c=c_k(v)$, where
 \[
 c_k(w)=\Phi\Big(-\frac kw+\frac w2\Big)-e^k\,\Phi\Big(-\frac kw-\frac w2\Big)
 \]
@@ -342,7 +361,7 @@ Figure~\ref{fig:structure} shows how the results of the paper depend on each oth
 \begin{figure}[!htb]
 \centering
 \resizebox{\textwidth}{!}{\input{figures/proof_structure.tex}}
-\caption{Logical structure of the proofs, read from left to right. An arrow from $A$ to $B$ indicates that $A$ is used to prove $B$. Boxes with a thick border are theorems of this paper, green boxes with a thin border are intermediate results, and grey boxes are from the literature. Some auxiliary lemmas are omitted.}
+\caption{Logical structure of the proofs. An arrow from $A$ to $B$ indicates that $A$ is used to prove $B$. Boxes with a thick border are results of this paper, green boxes with a thin border are intermediate results, and grey boxes are from the literature. Some auxiliary lemmas are omitted.}
 \label{fig:structure}
 \end{figure}
 
@@ -1521,7 +1540,7 @@ No data were used. The programs which produce the figures and the numerical illu
 This work received no external funding.
 
 \paragraph{Use of AI tools.}
-Claude Opus~5.5 (Anthropic) assisted in the preparation of this work, including the proofs, the programs and the text. The author assumes responsibility for all content.
+Claude Opus~5.5 (Anthropic) assisted in the preparation of the proofs, programs and text. ChatGPT (OpenAI) assisted with the differential-order result and the revision.
 
 \begin{thebibliography}{99}
 
