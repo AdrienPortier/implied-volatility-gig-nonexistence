@@ -13,13 +13,19 @@ Companion repository for the paper [*Nonexistence of Explicit Formulas for the B
 
 The implied volatility is the volatility which gives the observed price of an option in the Black–Scholes formula. With $k = \log(K/F)$ (strike $K$, forward price $F$), the normalized price $c = e^{rT}C/F$ and $v = \sigma\sqrt{T}$, assume $\max(0,1-e^k)<c<1$. The total implied volatility is the unique positive solution $v = v(k,c)$ of
 
-$$c = \Phi\left(-\frac{k}{v}+\frac{v}{2}\right) - e^{k}\Phi\left(-\frac{k}{v}-\frac{v}{2}\right).$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-bs-price-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-bs-price-light.svg">
+    <img alt="Normalized Black-Scholes call price equation" src="assets/eq-bs-price-light.svg">
+  </picture>
+</p>
 
 The table lists the cases covered by the nonexistence theorems and their explicit exceptions.
 
 | Quantity | Variable | Explicit formula? | Proof |
 | :--- | :--- | :--- | :--- |
-| Implied volatility, strike $K = F$ | price | **Yes:** $v = 2\Phi^{-1}\left(\frac{1+c}{2}\right)$ | Classical |
+| Implied volatility, strike $K = F$ | price | **Yes:** $v = 2\Phi^{-1}((1+c)/2)$ | Classical |
 | Implied volatility, every strike $K \ne F$ | price | **No** | Theorem 1.1(i) |
 | Implied volatility, fixed $c\in(0,1)$ | log-strike $k>\log(1-c)$ | **No** | Theorem 1.1(ii) |
 | Median of $\mathrm{GIG}(0,a,b)$ | $a$ or $b$ | **Yes:** $\sqrt{b/a}$ | By symmetry |
@@ -29,7 +35,15 @@ The table lists the cases covered by the nonexistence theorems and their explici
 **What "explicit" means (Definition 1).** An explicit function is obtained in finitely many steps, each of which is an algebraic operation, a solution of an algebraic differential equation of order one, a solution of a linear differential equation of any order, or an application of $\Phi$ or $\Phi^{-1}$. This includes the exponential, the logarithm, the trigonometric functions, all antiderivatives, and the Lambert, elliptic, Airy, Bessel and hypergeometric functions.
 
 **Minimal differential order.** Corollary 1.2 proves that the least order of a polynomial-coefficient algebraic differential equation for $c\mapsto v(k,c)$ at fixed $k\ne0$, or for $k\mapsto v(k,c)$ at fixed $c\in(0,1)$, is two on the stated domains. In the price variable the equation is
-$$v^3 v_{cc}=\left(v^4/4-k^2\right)v_c^2.$$
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-iv-ode-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-iv-ode-light.svg">
+    <img alt="Second-order algebraic ODE satisfied by Black-Scholes implied volatility" src="assets/eq-iv-ode-light.svg">
+  </picture>
+</p>
+
 The corollary also gives the equation in the strike variable.
 
 ![The implied volatility as a function of the price and of the strike](assets/fig_volatility.png)
