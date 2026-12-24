@@ -9,7 +9,7 @@ The implied volatility is the volatility which gives the observed price of an op
 
 ## Results
 
-With the log-strike $k=\log(K/F)$ (strike $K$, forward price $F$), the normalized price $c=e^{rT}C/F$, and $\max(0,1-e^k)<c<1$, the total implied volatility is the unique positive solution $v=v(k,c)$ of
+With the log-strike $k=\log(K/F)$ (strike $K$, forward price $F$), the normalized price $c=e^{rT}C/F$, and $\max(0,1-e^k)\lt c\lt 1$, the total implied volatility is the unique positive solution $v=v(k,c)$ of
 
 <p align="center">
   <picture>
@@ -21,12 +21,12 @@ With the log-strike $k=\log(K/F)$ (strike $K$, forward price $F$), the normalize
 
 | Quantity | Variable | Explicit formula | Reference |
 | :--- | :--- | :--- | :--- |
-| Implied volatility, strike $K=F$ | price | **yes:** $v=2\,\Phi^{-1}((1+c)/2)$ | classical |
-| Implied volatility, every strike $K\ne F$ | price | **no** | Theorem 1.1(i) |
-| Implied volatility, fixed $c\in\,]0,1[$ | log-strike $k>\log(1-c)$ | **no** | Theorem 1.1(ii) |
-| Median of $\mathrm{GIG}(0,a,b)$ | $a$ or $b$ | **yes:** $\sqrt{b/a}$ | Theorem 1.4(i) |
-| Quantile of order $\alpha$ of $\mathrm{GIG}(p,a,b)$ in every other case, the inverse Gaussian distribution included | $a$ or $b$ | **no** | Theorem 1.4(ii) |
-| Quantile of order $\alpha$ of the gamma distribution | shape $p$ | **no**, and no algebraic differential equation | Theorem 1.5 |
+| Implied volatility, strike <i>K</i> = <i>F</i> | price | **yes:** <i>v</i> = 2 Φ<sup>−1</sup>((1 + <i>c</i>)/2) | classical |
+| Implied volatility, every strike <i>K</i> ≠ <i>F</i> | price | **no** | Theorem&nbsp;1.1(i) |
+| Implied volatility, fixed <i>c</i> ∈ ]0, 1[ | log-strike <i>k</i> > log(1 − <i>c</i>) | **no** | Theorem&nbsp;1.1(ii) |
+| Median of GIG(0, <i>a</i>, <i>b</i>) | <i>a</i> or <i>b</i> | **yes:** √(<i>b</i>/<i>a</i>) | Theorem&nbsp;1.4(i) |
+| Quantile of order <i>α</i> of GIG(<i>p</i>, <i>a</i>, <i>b</i>) in every other case, the inverse Gaussian distribution included | <i>a</i> or <i>b</i> | **no** | Theorem&nbsp;1.4(ii) |
+| Quantile of order <i>α</i> of the gamma distribution | shape <i>p</i> | **no**, and no algebraic differential equation | Theorem&nbsp;1.5 |
 
 An *explicit* function (Definition 1) is obtained in finitely many steps, each of which is an algebraic operation, a solution of an algebraic differential equation of order one, a solution of a linear differential equation of any order, or an application of $\Phi$ or $\Phi^{-1}$. This includes the exponential, the logarithm, the trigonometric functions, all antiderivatives, and the Lambert, elliptic, Airy, Bessel, and hypergeometric functions.
 
