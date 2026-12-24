@@ -1,8 +1,8 @@
-"""Figures de l'article (illustrations seulement, pas utilisées dans les preuves).
+"""Figures of the paper (illustrations only, not used in the proofs).
 
-Usage : python make_figures.py [nom ...]     (sans argument : toutes les figures)
-Les fichiers .pdf sont écrits dans le dossier de ce script.
-Dépendances : numpy, scipy, mpmath, matplotlib.
+Usage: python make_figures.py [name ...]     (without argument: all the figures)
+The .pdf files are written in the folder of this script.
+Requirements: numpy, scipy, mpmath, matplotlib.
 """
 import os
 import sys
@@ -36,7 +36,7 @@ def enregistrer(fig, nom, **options):
 
 
 def pourcents(ax, exposants):
-    """Axe vertical logarithmique, gradué en % ; exposants = puissances de 10 de l'écart relatif."""
+    """Logarithmic vertical axis, labeled in %; exposants = powers of 10 of the relative gap."""
     def nom(e):
         return {0: r"$100\,\%$", -1: r"$10\,\%$", -2: r"$1\,\%$"}.get(e, r"$10^{%d}\,\%%$" % (e + 2))
     ax.set_yscale("log")
@@ -46,13 +46,13 @@ def pourcents(ax, exposants):
     ax.set_axisbelow(True)
 
 
-# ---------- loi normale, avec mpmath ----------
+# ---------- normal distribution, with mpmath ----------
 Phi = lambda x: mp.erfc(-x / mp.sqrt(2)) / 2
 mills = lambda t: mp.sqrt(mp.pi / 2) * mp.exp(t * t / 2) * mp.erfc(t / mp.sqrt(2))
 
 
 def Phi_inv_log(L):
-    """Phi^{-1}(e^L), aussi pour e^L très petit."""
+    """Phi^{-1}(e^L), also for very small e^L."""
     if L > -1:
         return mp.sqrt(2) * mp.erfinv(2 * mp.exp(L) - 1)
     x = -mp.sqrt(-2 * L)
@@ -67,33 +67,33 @@ def Phi_inv_log(L):
 Phi_inv = lambda p: Phi_inv_log(mp.log(p))
 
 
-# ---------- volatilité implicite : encadrement du théorème 1.2 ----------
+# ---------- implied volatility: bounds of Theorem 1.3 ----------
 def prix(k, v):
     return norm.cdf(-k / v + v / 2) - np.exp(k) * norm.cdf(-k / v - v / 2)
 
 
 def prix_mp(k, w):
-    """(prix c, 1 - c, vega, d1, d2) sans perte de précision pour les prix très petits."""
+    """(price c, 1 - c, vega, d1, d2) without loss of precision for very small prices."""
     a, b = -k / w + w / 2, k / w + w / 2
     n = mp.npdf(a)
     return n * (mills(-a) - mills(b)), n * (mills(a) + mills(b)), n, a, -b
 
 
 def volatilite(k, a):
-    """La solution v > 0 de d1(v) = a."""
+    """The solution v > 0 of d1(v) = a."""
     r = mp.sqrt(a * a + 2 * k)
     return a + r if a > 0 else 2 * k / (r - a)
 
 
 def depart(k, c):
-    """La minoration w_0 (bornes de Choi, Huh et Su)."""
+    """The lower bound w_0 (from Choi, Huh, and Su)."""
     E = mp.exp(k)
     p, q = c * (c + E) / (2 * c + E - 1), (1 - c) * (E + c - 1) / (E + 2 * c - 1)
     return volatilite(k, Phi_inv(p) if p < .5 else -Phi_inv(q))
 
 
 def encadrement(k, c, N):
-    """Intervalles [v_n^-, v_n^+] pour n = 1, ..., N."""
+    """Intervals [v_n^-, v_n^+] for n = 1, ..., N."""
     w = bas = depart(k, c)
     haut, sortie = mp.inf, []
     for _ in range(N):
@@ -108,7 +108,7 @@ def encadrement(k, c, N):
 
 
 def bornes_iv(k, c=mp.mpf(1) / 2):
-    """Bornes connues de v, k > 0 : (Tehranchi bas, haut), (Choi-Huh-Su bas, haut)."""
+    """Known bounds of v, k > 0: (Tehranchi lower, upper), (Choi-Huh-Su lower, upper)."""
     E = mp.exp(k)
     d1 = lambda x: volatilite(k, x)
     H = lambda D: Phi_inv(D) - Phi_inv((D - c) / E)
@@ -122,7 +122,7 @@ def bornes_iv(k, c=mp.mpf(1) / 2):
     return (max(L1, L2), min(hauts)), (max(L1, L3, LU), U23)
 
 
-# ---------- loi inverse gaussienne ----------
+# ---------- inverse Gaussian distribution ----------
 def erfcx_c(z):
     return wofz(1j * np.asarray(z, complex))
 
@@ -146,7 +146,7 @@ def zero_mp(u):
     return mp.findroot(H, (u + mp.mpf("0.45"), u + mp.mpf("0.5")), solver="anderson", tol=1e-45)
 
 
-# ---------- le cercle ----------
+# ---------- the circle ----------
 def portrait(ax, H, x0, x1, m, cadre, titre, marge):
     xs, ys = np.linspace(*cadre[:2], 560), np.linspace(*cadre[2:], 460)
     Z = xs[None, :] + 1j * ys[:, None]
@@ -193,9 +193,9 @@ def figure_cercle():
     enregistrer(fig, "fig_circle", dpi=260, bbox_inches="tight", pad_inches=.03)
 
 
-# ---------- l'encadrement par la corde et la tangente ----------
+# ---------- chord and tangent ----------
 def pas(G, g, x1, x2):
-    """Un pas : (zéro de la tangente, zéro de la corde)."""
+    """One step: (zero of the tangent, zero of the chord)."""
     a, b = G(x1), G(x2)
     c = (x1 * b - x2 * a) / (b - a)
     return c - G(c) / g(c), c
@@ -225,7 +225,7 @@ def largeurs_gamma(p):
 def figure_bornes():
     fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 2.9), layout="constrained")
     Gx, gx = (lambda x: .5 - np.exp(-x)), (lambda x: np.exp(-x))
-    x1, x2 = .3, 1.6                                  # intervalle large pour que le dessin soit lisible
+    x1, x2 = .3, 1.6                                  # wide interval, for readability
     t, k = pas(Gx, gx, x1, x2)
     xs = np.linspace(.12, 1.75, 200)
     a.axhline(0, color=GRIS, lw=.8)
@@ -256,7 +256,7 @@ def figure_bornes():
 
 
 def mediane_gig(p, w):
-    """Médiane de GIG(p, w, w), par intégration en y = log x."""
+    """Median of GIG(p, w, w), by integration in y = log x."""
     y = np.linspace(-14, 14, 280001)
     l = p * y - w * np.cosh(y)
     d = np.exp(l - l.max())
@@ -264,9 +264,9 @@ def mediane_gig(p, w):
     return np.exp(np.interp(F[-1] / 2, F, y))
 
 
-# ---------- erreurs signées des bornes de la médiane de l'inverse gaussienne ----------
+# ---------- signed errors of the bounds of the inverse Gaussian median ----------
 def erreurs_ig(u, z):
-    """Erreurs (haut, bas) en % des bornes de m = lambda/z : les nôtres (n=0), puis Choi-Huh-Su via z = v^2/4."""
+    """Errors (upper, lower) in % of the bounds of m = lambda/z: ours (n=0), then Choi-Huh-Su with z = v^2/4."""
     e = mp.mpf(1) / 2 - KAPPA
     c1, c2 = 24 * e, (mp.sqrt(KAPPA) / (2 * mp.npdf(mp.sqrt(KAPPA))) - 1) / e
     rho = lambda c: mp.mpf(1) / 2 - e / (1 + c * u)
@@ -315,6 +315,13 @@ def lyon(p):
     return f * (mp.log(2) - mp.mpf(1) / 3 + p), f * (mp.exp(-mp.euler) + p)
 
 
+def bornes_connues(p):
+    """Best of the known bounds of the gamma median: Chen-Rubin, Berg-Pedersen, Gaunt-Merkle (p > 1), Lyon."""
+    bas, haut = lyon(p)
+    hauts = [haut, p * mp.exp(-1 / (3 * p))] + ([p - 1 + mp.log(2)] if p > 1 else [])
+    return max(p - mp.mpf(1) / 3, bas), min(hauts)
+
+
 def suite(G, g, a, b, N):
     out = [(a, b)]
     for _ in range(N):
@@ -324,7 +331,7 @@ def suite(G, g, a, b, N):
     return [float(y / x - 1) for x, y in out]
 
 
-# ---------- la volatilité implicite, en fonction du prix puis du strike ----------
+# ---------- implied volatility, as a function of the price, then of the strike ----------
 def vol_implicite(k, c):
     if k == 0:
         return 2 * norm.ppf((1 + c) / 2)
@@ -354,7 +361,7 @@ def figure_volatilite():
     enregistrer(fig, "fig_volatility")
 
 
-# ---------- les deux tangentes ----------
+# ---------- the two tangents ----------
 def figure_newton():
     k, w, c = np.log(1.2), .2, .05
     v = brentq(lambda x: prix(k, x) - c, .05, 1)
@@ -384,9 +391,9 @@ def figure_newton():
     enregistrer(fig, "fig_newton")
 
 
-# ---------- volatilité implicite : tous les prix, tous les strikes ----------
+# ---------- implied volatility: all prices, all strikes ----------
 def pire_ecart(k, N):
-    """Plus grand écart relatif sur tous les prix, après n = 1..N calculs du prix ; le prix est repéré par d1."""
+    """Largest relative gap over all prices, after n = 1..N evaluations of the price; the price is given by d1."""
     pire = [0.] * N
     for a in np.concatenate([np.arange(-32, -12, 1.), np.arange(-12, 6, .4)]):
         c = prix_mp(k, volatilite(k, mp.mpf(a)))[0]
@@ -399,7 +406,7 @@ def figure_iv():
     mp.mp.dps = 80
     fig, (b, d) = plt.subplots(1, 2, figsize=(7.1, 3.2), layout="constrained")
     k = mp.log(mp.mpf("1.2"))
-    c = np.concatenate([np.geomspace(1e-4, .02, 24), np.linspace(.03, .97, 40), [.98, .99, .995]])
+    c = np.concatenate([np.geomspace(1e-4, .02, 24), np.linspace(.03, .1, 6), np.linspace(.11, .25, 57), np.linspace(.27, .97, 32), [.98, .99, .995]])
     E = np.array([[float(h / l - 1) for l, h in encadrement(k, mp.mpf(x), 3)] for x in c])
     K = np.array([[float(h / l - 1) for l, h in bornes_iv(k, mp.mpf(x))] for x in c])
     for i in range(3):
@@ -428,7 +435,7 @@ def figure_iv():
     mp.mp.dps = 60
 
 
-# ---------- convergence en n ----------
+# ---------- convergence in n ----------
 def bissection(H, a, b, n):
     for _ in range(n):
         m = (a + b) / 2
@@ -446,35 +453,38 @@ def figure_convergence():
     p = mp.mpf(2)
     G = lambda x: mp.gammainc(p, 0, x, regularized=True) - mp.mpf(1) / 2
     g = lambda x: mp.exp((p - 1) * mp.log(x) - x - mp.loggamma(p))
-    cr, ly = suite(G, g, p - mp.mpf(1) / 3, p, 2), suite(G, g, *lyon(p), 2)
-    bg = [bissection(G, p - mp.mpf(1) / 3, p, n) for n in (0, 3, 5)]        # 3 puis 5 valeurs de G
-    print("volatilite :", nous, "bissection", bis, "Tehranchi", teh, "Choi", choi, "\np=2 :", cr, ly, bg)
+    cr, ly = suite(G, g, p - mp.mpf(1) / 3, p, 2), float(lyon(p)[1] / lyon(p)[0] - 1)
+    co = suite(G, g, *bornes_connues(p), 2)
+    bg = [bissection(G, p - mp.mpf(1) / 3, p, n) for n in (0, 3, 5)]        # 3, then 5 values of G
+    print("volatilite :", nous, "bissection", bis, "Tehranchi", teh, "Choi", choi, "\np=2 :", cr, "Lyon", ly, "connues", co, bg)
     a.axhline(teh, color=ORANGE, lw=1.4, ls=(0, (1, 1.5)))
     a.axhline(choi, color=ORANGE, lw=1.4)
     a.plot([1, 2, 3], bis, "o--", color=GRIS, lw=1.2, ms=4)
     a.plot([1, 2, 3], nous, "o-", color=BLEUS[3], lw=2, ms=5.5)
     a.set(ylim=(1e-19, 100), xlim=(.85, 3.45), xlabel="number of evaluations of the price", title="Implied volatility, $K/F=1.2$, $c=0.05$")
     a.set_xticks([1, 2, 3])
-    b.axhline(ly[0], color=ORANGE, lw=1.4)
+    b.plot([-.15, 2.2], [ly, ly], color=ORANGE, lw=1.4, ls=(0, (1, 1.5)))
+    b.plot([-.15, 2.2], [co[0]] * 2, color=ORANGE, lw=1.4)
     b.plot([0, 1, 2], bg, "o--", color=GRIS, lw=1.2, ms=4)
     b.plot([0, 1, 2], cr, "o-", color=BLEUS[3], lw=2, ms=5.5)
-    b.plot([0, 1, 2], ly, "o-", color=BLEUS[1], lw=2, ms=5.5)
-    b.set(ylim=(1e-15, 30), xlim=(-.15, 2.45), xlabel="number of steps $n$", title="Median of the gamma distribution, $p=2$")
+    b.plot([0, 1, 2], co, "o-", color=BLEUS[1], lw=2, ms=5.5)
+    b.set(ylim=(1e-17, 30), xlim=(-.15, 2.95), xlabel="number of steps $n$", title="Median of the gamma distribution, $p=2$")
     b.set_xticks([0, 1, 2])
     pourcents(a, [-18, -14, -10, -6, -2, 0])
-    pourcents(b, [-14, -10, -6, -2, 0])
+    pourcents(b, [-16, -12, -8, -4, 0])
     a.text(3.42, teh * 1.6, "Tehranchi", ha="right", va="bottom", **TEXTE)
     a.text(3.42, choi * 1.5, "Choi, Huh, Su", ha="right", va="bottom", **TEXTE)
     a.text(3.0, bis[2] / 5, "bisection", ha="center", va="top", **TEXTE)
-    a.text(2.55, 1e-10, "our bounds", ha="left", va="center", **TEXTE)
-    b.text(2.42, ly[0] * 1.6, "Lyon", ha="right", va="bottom", **TEXTE)
-    b.text(2.05, bg[2] / 3, "bisection", ha="center", va="top", **TEXTE)
-    b.text(1.42, 1e-10, "our bounds,\nstarting from\nLyon", ha="right", va="center", **TEXTE)
-    b.text(1.62, 3e-7, "our bounds,\nstarting from\nChen, Rubin", ha="left", va="center", **TEXTE)
+    a.text(2.2, 1e-10, "our bounds", ha="right", va="center", **TEXTE)
+    b.text(2.27, ly * 3, "Lyon", ha="left", va="center", **TEXTE)
+    b.text(2.27, co[0], "best known", ha="left", va="center", **TEXTE)
+    b.text(2.27, bg[2] / 8, "bisection", ha="left", va="center", **TEXTE)
+    b.text(1.2, 1e-10, "our bounds,\nstarting from\nthe best known", ha="right", va="center", **TEXTE)
+    b.text(1.68, 3e-7, "our bounds,\nstarting from\nChen, Rubin", ha="left", va="center", **TEXTE)
     enregistrer(fig, "fig_convergence")
 
 
-# ---------- toute la famille ----------
+# ---------- the whole family ----------
 def figure_famille():
     fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.4, 2.9), layout="constrained")
     w = np.geomspace(.05, 20, 60)
@@ -491,7 +501,7 @@ def figure_famille():
     w = np.geomspace(1e-2, 1e2, 33)
     for p, col in zip((.5, 1., 2., 5.), BLEUS):
         L = []
-        for x in w:                             # loi de Y = log X : densité exp(p y - x cosh y), trapèzes
+        for x in w:                             # distribution of Y = log X: density exp(p y - x cosh y), trapezoidal rule
             l = p * y - x * np.cosh(y)
             d = np.exp(l - l.max())
             F = np.concatenate([[0], np.cumsum((d[1:] + d[:-1]) / 2)])
@@ -512,22 +522,28 @@ def figure_famille():
     pourcents(b, [-6, -4, -2, 0])
     b.text(18, .25, "$n=0$", **TEXTE)
     b.text(1.0, 1.0e-6, "$n=1$", **TEXTE)
-    p = np.geomspace(.4, 100, 50)
+    p = np.concatenate([np.geomspace(.4, .9999, 14), np.geomspace(1.0001, 100, 40)])
     ly = np.array([float(U / B - 1) for B, U in (lyon(mp.mpf(q)) for q in p)])
+    co = np.array([float(U / B - 1) for B, U in (bornes_connues(mp.mpf(q)) for q in p)])
     M = np.array([[float(x) for x in largeurs_gamma(mp.mpf(q))] for q in p])
-    for z, col, lw in ((M[:, 0], GRIS, 1.6), (ly, ORANGE, 1.8), (M[:, 1], BLEUS[2], 2), (M[:, 2], BLEUS[3], 2)):
-        c.plot(p, z, color=col, lw=lw)
+    c.plot(p, M[:, 0], color=GRIS, lw=1.6)
+    c.plot(p, ly, color=ORANGE, lw=1.6, ls=(0, (1, 1.5)))
+    for morceau in (p < 1, p > 1):              # the bound of Gaunt and Merkle holds for p > 1
+        c.plot(p[morceau], co[morceau], color=ORANGE, lw=1.8)
+    for z, col in ((M[:, 1], BLEUS[2]), (M[:, 2], BLEUS[3])):
+        c.plot(p, z, color=col, lw=2)
     c.set(xscale="log", ylim=(1e-14, 30), xlabel="shape $p$", title="Gap, gamma distribution")
     c.set_xticks([1, 10, 100], ["1", "10", "100"])
     pourcents(c, [-12, -8, -4, 0])
-    c.text(1.2, 1.2, "Chen, Rubin", ha="left", va="bottom", **TEXTE)
-    c.text(3.2, 1.6e-2, "Lyon", ha="right", va="top", **TEXTE)
-    c.text(9, 2e-5, "ours, $n=1$", ha="left", va="bottom", **TEXTE)
+    c.text(1.5, 1.2, "Chen, Rubin", ha="left", va="bottom", **TEXTE)
+    c.text(8.5, 4.2e-3, "Lyon", ha="center", va="center", **TEXTE)
+    c.text(125, 4.5e-4, "best known", ha="right", va="center", **TEXTE)
+    c.text(12, 2e-7, "ours, $n=1$", ha="right", va="top", **TEXTE)
     c.text(4.5, 4e-11, "ours, $n=2$", ha="left", va="bottom", **TEXTE)
     enregistrer(fig, "fig_family")
 
 
-# ---------- la formule intégrale avec N points ----------
+# ---------- the integral formula with N points ----------
 def cercle_points(H, x0, x1, N):
     c, r = (x0 + x1) / 2, (x1 - x0) / 2
     t = [mp.expjpi(mp.mpf(2 * j + 1) / N) for j in range(N)]

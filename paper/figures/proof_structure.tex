@@ -20,7 +20,7 @@
 \node[box, fill=hand] (param) at (\xb,-3.2) {\textbf{Props. \ref*{prop:key}, \ref*{prop:remove}}\\ fixed order, a parameter varies};
 \node[box, fill=hand] (alg)   at (\xb,-4.8) {\textbf{Prop. \ref*{prop:algebraic}}\\ algebraic quantiles are powers};
 \node[main] (T15) at (\xc,0) {\textbf{Theorem \ref*{thm:order}}\\ quantile functions};
-\node[box, fill=lit] (sch) at (\xc,-1.6) {\textbf{Schadner (2026)}\\ implied volatility as a quantile};
+\node[box, fill=lit] (sch) at (\xc,-1.6) {\textbf{Bentata, Yor (2008), Schadner (2026)}\\ implied volatility as a quantile};
 \node[main] (T16) at (\xc,-3.2) {\textbf{Theorem \ref*{thm:general}}\\ a parameter varies};
 \node[main] (T11i)  at (\xd,0) {\textbf{Theorem \ref*{thm:iv}(i)}\\ implied volatility, the price varies};
 \node[main] (T11ii) at (\xd,-3.04) {\textbf{Theorem \ref*{thm:iv}(ii)}\\ implied volatility, the strike varies};
@@ -33,8 +33,8 @@
 \node[box, fill=hand] (conc) at (\xc,-8.0) {\textbf{Lemma \ref*{lem:mills}, Prop. \ref*{prop:concave}}\\ concavity and convexity in the volatility};
 \node[main] (T12) at (\xd,-8.0) {\textbf{Theorem \ref*{thm:iv-bounds}}\\ bounds of the implied volatility};
 \node[box, fill=hand] (loc)  at (\xb,-9.6) {\textbf{Prop. \ref*{prop:loc}}\\ location of the median};
-\node[box, fill=hand] (disc) at (\xc,-9.6) {\textbf{Lemmas \ref*{lem:arg}, \ref*{lem:disc}}\\ a single zero in the disc};
-\node[main] (T91) at (\xd,-9.6) {\textbf{Theorem \ref*{thm:exact}}\\ integral formula for the median};
+\node[box, fill=hand] (disc) at (\xc,-9.6) {\textbf{Lemmas \ref*{lem:arg}, \ref*{lem:disc}}\\ a single zero in the disk};
+\node[main] (T91) at (\xd,-9.6) {\textbf{Theorem \ref*{thm:exact}, (\ref*{eq:exact-ig})}\\ integral formulas for the median};
 \node[box, fill=hand] (step) at (\xc,-11.2) {\textbf{Lemma \ref*{lem:step}}\\ chord and tangent, first interval};
 \node[main] (T10) at (\xd,-11.2) {\textbf{Theorems \ref*{thm:ig-bounds}, \ref*{thm:gig-bounds}}\\ bounds of the median};
 
@@ -59,6 +59,7 @@
   \draw[use] (disc) -- (T91);
   \draw[use] (loc.east) -- ++(0.35,0) |- (step.west);
   \draw[use] (step) -- (T10);
+  \draw[use] (T10) -- (T91);
 \end{scope}
 
 \begin{scope}[shift={(-1.9,-11.55)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]

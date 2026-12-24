@@ -3,6 +3,7 @@
 **Adrien Portier** (`portier.adrien@outlook.com`)
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/black-scholes-implied-volatility-gig-median.pdf)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 Companion repository for the paper [*Nonexistence of Explicit Formulas for the Black–Scholes Implied Volatility and for the Median of the Generalized Inverse Gaussian Distribution*](paper/black-scholes-implied-volatility-gig-median.pdf). It contains the LaTeX manuscript and the figures with the program that draws them.
 
@@ -33,19 +34,19 @@ The corollary also gives the equation in the strike variable.
 
 ![The implied volatility as a function of the price and of the strike](assets/fig_volatility.png)
 
-> The implied volatility. Left: as a function of the price, for four strikes. Right: as a function of the strike, for three prices. Only what is in orange has an explicit formula: the curve $K = F$ on the left, single points on the right. Nothing in the shape of the curves suggests this difference.
+> The implied volatility. Left: as a function of the price, for four strikes. Right: as a function of the strike, for three prices. The cases which have an explicit formula are in orange: the curve $K = F$ on the left, single points on the right.
 
 ---
 
 ## Proof Architecture
 
-By an observation of W. Schadner ([arXiv:2604.24480](https://arxiv.org/abs/2604.24480), 2026), the implied volatility is, up to a simple transformation, a quantile of an inverse Gaussian distribution. The paper studies the quantiles of all the densities proportional to $x^{p-1}e^{S(x)}$, where $S$ is a polynomial in $x$ and $1/x$ with positive and negative powers. A quantile satisfies a differential equation; if a formula existed, this equation would allow one to remove its last function, then the previous one, until nothing remains.
+The Black–Scholes price is, as a function of the total variance, the distribution function of a last passage time of a Brownian motion with drift (Bentata and Yor, [arXiv:0806.0239](https://arxiv.org/abs/0806.0239), 2008; Madan, Roynette, and Yor, 2008). The implied volatility is therefore, up to a simple transformation, a quantile of an inverse Gaussian distribution, as observed by W. Schadner ([arXiv:2604.24480](https://arxiv.org/abs/2604.24480), 2026). The paper studies the quantiles of all the densities proportional to $x^{p-1}e^{S(x)}$, where $S$ is a polynomial in $x$ and $1/x$ with positive and negative powers. A quantile satisfies a differential equation; if a formula existed, this equation would allow one to remove its last function, then the previous one, until nothing remains.
 
 ![Logical structure of the proofs](assets/proof_structure.png)
 
 ---
 
-## Bounds and Illustrative Figures
+## Bounds
 
 ### Implied Volatility (Theorem 1.3)
 
@@ -63,7 +64,7 @@ The explicit bounds apply to every admissible strike and price. One evaluation o
 
 ![The median in the whole family and the gap between its bounds](assets/fig_family.png)
 
-> Left: the median of $\mathrm{GIG}(p,\omega,\omega)$; in orange, the only case which has an explicit formula. Centre: gap between our bounds for this distribution, for $n = 0$ (dashed) and $n = 1$ (solid). Right: gap for the gamma distribution, compared with the bounds of Chen and Rubin and of Lyon.
+> Left: the median of $\mathrm{GIG}(p,\omega,\omega)$; in orange, the only case which has an explicit formula. Center: gap between our bounds for this distribution, for $n = 0$ (dashed) and $n = 1$ (solid). Right: gap for the gamma distribution, compared with the bounds of Chen and Rubin, those of Lyon (dotted), and the best of the known bounds (Chen and Rubin, Berg and Pedersen, Gaunt and Merkle, Lyon).
 
 ![Simple bounds of the median of the inverse Gaussian distribution](assets/fig_rational.png)
 
@@ -71,11 +72,11 @@ The explicit bounds apply to every admissible strike and price. One evaluation o
 
 ![Convergence of the bounds](assets/fig_convergence.png)
 
-> Gap after $n$ steps. Left: implied volatility. Right: median of the gamma distribution, starting from two known intervals. Dashed: bisection.
+> Gap after $n$ steps. Left: implied volatility. Right: median of the gamma distribution, starting from the interval of Chen and Rubin and from the best of the known bounds. Dashed: bisection.
 
 ![The circle of the integral formula](assets/fig_circle.png)
 
-> The exact formula with integrals: the median is a quotient of two integrals on an explicit circle. Colours give the argument of a function which vanishes at the median; the circle encloses this zero and no other.
+> The exact formula with integrals: the median is a quotient of two integrals on an explicit circle. Colors give the argument of a function which vanishes at the median; the circle encloses this zero and no other. White curves: level lines of the modulus.
 
 ---
 
@@ -92,4 +93,15 @@ The explicit bounds apply to every admissible strike and price. One evaluation o
 cd paper
 latexmk -pdf black-scholes-implied-volatility-gig-median.tex
 python3 figures/make_figures.py          # optionally redraw the figures
+```
+
+## Citation
+
+```bibtex
+@misc{portier2026impliedvol,
+  title  = {Nonexistence of Explicit Formulas for the {B}lack--{S}choles Implied Volatility and for the Median of the Generalized Inverse {G}aussian Distribution},
+  author = {Portier, Adrien},
+  year   = {2026},
+  note   = {Preprint}
+}
 ```

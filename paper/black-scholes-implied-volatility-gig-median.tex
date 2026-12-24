@@ -37,8 +37,8 @@
 \newtheorem{remark}[theorem]{Remark}
 
 % P for probability, E for expectation.
-\newcommand{\PP}{P}
-\newcommand{\EE}{E}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\EE}{\mathrm{E}}
 \newcommand{\med}{\operatorname{med}}
 \newcommand{\GIG}{\mathrm{GIG}}
 \newcommand{\IG}{\mathrm{IG}}
@@ -67,7 +67,7 @@
 \maketitle
 
 \begin{abstract}
-We prove that two classical quantities have no explicit formula: the implied volatility of the Black--Scholes model, and the median of the generalized inverse Gaussian distribution. For every strike different from the forward price, the implied volatility is not an explicit function of the option price: the Black--Scholes formula cannot be inverted explicitly. For every fixed admissible normalized price, the same holds as the strike varies. In both cases, the minimal order of an algebraic differential equation for the inverse is two. Here a formula is an expression written in finitely many steps with the usual operations and functions, antiderivatives, the Bessel and hypergeometric functions, the normal distribution function and its inverse, and more generally the solutions of algebraic differential equations of order one and of linear differential equations of any order. This answers, in this sense, the question asked by S.~Gerhold in the title of his paper \emph{Can there be an explicit formula for implied volatility?} (Appl. Math. E-Notes, 2013). The proof starts from an observation of W.~Schadner (arXiv:2604.24480, 2026): the implied volatility is, up to a simple transformation, a quantile of an inverse Gaussian distribution. We study the quantiles of all the densities proportional to $x^{p-1}e^{S(x)}$, where $S$ is a polynomial in $x$ and $1/x$ with positive and negative powers, and those of the gamma distribution. For every admissible strike and price, one evaluation of the Black--Scholes price, at any volatility, also gives a lower and an upper bound of the implied volatility; when this is repeated, the number of exact digits is about tripled at each step. Similar bounds hold for the median.
+We prove that two classical quantities have no explicit formula: the implied volatility of the Black--Scholes model, and the median of the generalized inverse Gaussian distribution. For every strike different from the forward price, the implied volatility is not an explicit function of the option price. For every fixed normalized price, it is not an explicit function of the strike either. In both cases, the minimal order of an algebraic differential equation for the implied volatility is two. Here a formula is an expression written in finitely many steps with the usual operations and functions, antiderivatives, the Bessel and hypergeometric functions, the normal distribution function and its inverse, and more generally the solutions of algebraic differential equations of order one and of linear differential equations of any order. This answers, in this sense, the question asked by S.~Gerhold in the title of his paper \emph{Can there be an explicit formula for implied volatility?} (Appl. Math. E-Notes, 2013). The proof uses the fact that the implied volatility is, up to a simple transformation, a quantile of an inverse Gaussian distribution (W.~Schadner, arXiv:2604.24480, 2026). We study the quantiles of all the densities proportional to $x^{p-1}e^{S(x)}$, where $S$ is a polynomial in $x$ and $1/x$ with positive and negative powers, and those of the gamma distribution. We also give bounds: for every strike and every price, one evaluation of the Black--Scholes price, at any volatility, gives a lower and an upper bound of the implied volatility, and when this is repeated the number of exact digits is about tripled at each step. Similar bounds hold for the median.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Implied volatility, Black--Scholes model, closed-form expression, quantile, median, generalized inverse Gaussian distribution, inverse Gaussian distribution, gamma distribution, differential algebra.
@@ -83,29 +83,29 @@ A \emph{call option} is a contract which gives the right, but not the obligation
 C=e^{-rT}\,\EE\big[\max(S_T-K,0)\big]=e^{-rT}\big(F\,\Phi(d_1)-K\,\Phi(d_2)\big),\qquad
 d_{1,2}=\frac{\log(F/K)\pm\frac12\sigma^2T}{\sigma\sqrt T}.
 \end{equation}
-This gives the price $C$ if the volatility $\sigma$ is known. In practice the converse problem is more important: the price $C$ is observed in the market, as well as $F$, $r$, $K$ and $T$, but not $\sigma$. The value of $\sigma$ which solves~\eqref{eq:bs-usual} is the \emph{implied volatility}. It is the usual way to quote and to compare option prices, and it is computed every day by numerical inversion. It is defined by~\eqref{eq:bs-usual} for any observed price, whether or not the asset really follows the model.
+This gives the price $C$ if the volatility $\sigma$ is known. In practice the price $C$ is observed in the market, as well as $F$, $r$, $K$ and $T$, but not $\sigma$. The value of $\sigma$ which solves~\eqref{eq:bs-usual} is the \emph{implied volatility}. It is the usual way to quote and to compare option prices, and it is computed by numerical inversion. It is defined by~\eqref{eq:bs-usual} for any observed price, whether or not the asset really follows the model.
 
-Is there a formula for the implied volatility? In other words, can the Black--Scholes formula be inverted? \emph{Can there be an explicit formula for implied volatility?} is the title of a paper published by Stefan Gerhold in 2013~\cite{Gerhold2013}. This paper contains a first negative result: the implied volatility is not in a class of functions called $D$-finite. But, as noted there, this does not exclude all explicit expressions. We prove that the answer is no, for a class of formulas which contains all the usual functions.
+Can the Black--Scholes formula be inverted by another formula? This is the question asked by Gerhold in the title of~\cite{Gerhold2013}, \emph{Can there be an explicit formula for implied volatility?} He proved a first negative result: the implied volatility, as a function of the underlying, the strike and the price, is not in the class of the $D$-finite functions. As he noted, this does not exclude all explicit expressions. We prove that the answer is no, for a class of formulas which contains all the usual functions.
 
 Three combinations of the variables are sufficient:
 \begin{equation}\label{eq:variables}
-k=\log\frac KF,\qquad c=\frac{e^{rT}C}F,\qquad v=\sigma\sqrt T .
+k\triangleq\log\frac KF,\qquad c\triangleq\frac{e^{rT}C}F,\qquad v\triangleq\sigma\sqrt T .
 \end{equation}
 The number $k$ describes the strike, $c$ is the price in units of $e^{-rT}F$, and $v$ is the total volatility. Equation~\eqref{eq:bs-usual} becomes
 \begin{equation}\label{eq:bs}
-c=c_k(v),\qquad\text{where}\qquad c_k(v)=\Phi\Big(-\frac kv+\frac v2\Big)-e^k\,\Phi\Big(-\frac kv-\frac v2\Big) .
+c=c_k(v),\qquad\text{where}\qquad c_k(v)\triangleq\Phi\Big(-\frac kv+\frac v2\Big)-e^k\,\Phi\Big(-\frac kv-\frac v2\Big) .
 \end{equation}
 Every call option has an implied volatility. Indeed, $S_T$ is positive with mean $F$, so $\max(F-K,0)<\EE[\max(S_T-K,0)]<F$: whatever the strike, the price of a call satisfies
 \begin{equation}\label{eq:arbitrage}
 \max(0,1-e^k)<c<1 .
 \end{equation}
-When $v$ goes from $0$ to $\infty$, $c_k(v)$ increases from the lower limit to the upper limit. So each possible price is obtained for one volatility $v>0$ and only one. We denote it by $v(k,c)$: it is defined for all strikes and for all the prices which a call can have. The notation of the paper is collected in Table~\ref{tab:notation}, at the end of this introduction.
+When $v$ goes from $0$ to $\infty$, $c_k(v)$ increases from the lower limit to the upper limit. So each possible price is obtained for exactly one volatility $v>0$, which we denote by $v(k,c)$. The notation of the paper is collected in Table~\ref{tab:notation}, at the end of this introduction.
 
 \subsection{What is an explicit formula?}\label{subsec:main}
 
-To prove that no formula exists, one must say what a formula is. Equation~\eqref{eq:bs} defines $v(k,c)$, but it is not a formula: it does not say how to obtain $v$ from $k$ and $c$. By a formula we mean a recipe, which starts from the variables and from constants, and gives the result after finitely many operations of a known type. The price~\eqref{eq:bs-usual} is of this kind: one computes $d_1$ and $d_2$ with a logarithm, sums, products and quotients, then applies the function $\Phi$ twice, and combines the results.
+To prove that no formula exists, one must first define what a formula is. Equation~\eqref{eq:bs} defines $v(k,c)$, but it is not a formula: it does not say how to obtain $v$ from $k$ and $c$. A formula starts from the variables and from constants, and gives the result after finitely many operations of a known type. The price~\eqref{eq:bs-usual} is of this kind: one computes $d_1$ and $d_2$ with a logarithm, sums, products and quotients, then applies the function $\Phi$ twice, and combines the results.
 
-The answer depends on the operations which are allowed. For instance, $\int_0^\omega e^{-t^2}\dd t$ cannot be written with exponentials, logarithms and roots, by a classical theorem of Liouville (see Rosenlicht~\cite{Rosenlicht1972}), but it becomes a formula if the function $\Phi$ is allowed. To obtain a strong result of nonexistence, we allow as much as possible.
+The answer depends on the operations which are allowed. For instance, $\int_0^\omega e^{-t^2}\dd t$ cannot be written with exponentials, logarithms and roots, by a classical theorem of Liouville (see Rosenlicht~\cite{Rosenlicht1972}), but it becomes a formula if the function $\Phi$ is allowed. The more operations are allowed, the stronger the nonexistence result, so we allow a large class.
 
 \begin{definition}[Explicit function]\label{def:explicit}
 A function of a variable $\omega$ is \emph{explicit} if it is obtained from $\omega$ and from constants in finitely many steps, each of which is of one of the following types.
@@ -117,15 +117,15 @@ A function of a variable $\omega$ is \emph{explicit} if it is obtained from $\om
 \end{enumerate}
 \end{definition}
 
-The steps can be combined in any order and in any number. For example, $e^{\sqrt\omega}$ is explicit: the first step gives $\sqrt\omega$, of type~1, and the second one gives $y=e^{\sqrt\omega}$, of type~2, since $y'=y/(2\sqrt\omega)$. In practice, a reader who is not familiar with differential equations can keep in mind the following: \emph{every expression, however long, written with the usual operations and the functions $\exp$, $\log$, $\sin$, $\cos$, $\tan$ and their inverses, with antiderivatives, with the Lambert, elliptic, Airy, Bessel and hypergeometric functions with constant parameters, and with $\Phi$ and $\Phi^{-1}$, is explicit.} So the class is much larger than what is usually called a closed form.
+The steps can be combined in any order and in any number. For example, $e^{\sqrt\omega}$ is explicit: the first step gives $\sqrt\omega$, of type~1, and the second one gives $y=e^{\sqrt\omega}$, of type~2, since $y'=y/(2\sqrt\omega)$. In particular, \emph{every expression, however long, written with the usual operations and the functions $\exp$, $\log$, $\sin$, $\cos$, $\tan$ and their inverses, with antiderivatives, with the Lambert, elliptic, Airy, Bessel and hypergeometric functions with constant parameters, and with $\Phi$ and $\Phi^{-1}$, is explicit.} So the class is much larger than what is usually called a closed form.
 
-Two remarks may avoid a misunderstanding. First, the question is about functions and not about numbers. For given values of $k$ and $c$, the implied volatility is a number, that is a constant, and all constants are allowed; we ask for one expression which remains valid when a variable changes. Secondly, the absence of a formula does not mean that the implied volatility is unknown or difficult to compute. It is well defined, and it can be computed with any precision. The theorems below say that an exact expression, obtained in finitely many steps of the types 1 to 4, does not exist: it is not that nobody has found it yet.
+The question is about functions and not about numbers. For given values of $k$ and $c$, the implied volatility is a constant, and all constants are allowed; we ask for one expression which remains valid when a variable changes. The absence of a formula does not prevent the computation of the implied volatility with any precision: it means that no exact expression can be obtained in finitely many steps of the types 1 to 4.
 
 \subsection{The implied volatility has no explicit formula}\label{subsec:noiv}
 
 \begin{mainresult}
 \begin{theorem}[No explicit formula for implied volatility]\label{thm:iv}
-Let $F>0$ be the forward price of an asset, $K>0$ the strike, $T>0$ the maturity and $C$ the call price at interest rate $r$. Put $k\triangleq\log(K/F)$ and $c\triangleq e^{rT}C/F$. Assume $\max(0,1-e^k)<c<1$. Let $v(k,c)=\sigma\sqrt T$ be the total implied volatility, the unique $v>0$ such that the Black--Scholes price is equal to $c$:
+Let $F>0$ be the forward price of an asset, $K>0$ the strike, $T>0$ the maturity and $C$ the call price at interest rate $r$. Put $k\triangleq\log(K/F)$ and $c\triangleq e^{rT}C/F$. Assume $\max(0,1-e^k)<c<1$. Let $v(k,c)\triangleq\sigma\sqrt T$ be the total implied volatility, the unique $v>0$ such that the Black--Scholes price is equal to $c$:
 \[
 c=\Phi\Big(-\frac kv+\frac v2\Big)-e^k\,\Phi\Big(-\frac kv-\frac v2\Big),
 \]
@@ -137,48 +137,35 @@ where $\Phi$ is the distribution function of the standard normal distribution.
 \end{theorem}
 \end{mainresult}
 
-\paragraph{Scope of Theorem~\ref{thm:iv}.}
-Part~(i) concerns the inverse in the call price at fixed strike. At fixed strike, put--call parity shifts the price by a constant and transfers the conclusion to puts. In part~(ii) the call price divided by the discounted forward is held fixed. The corresponding strike result for puts holds when the put price divided by the discounted strike is held fixed, since this relative put price equals $c_{-k}(v)$.
+The theorem also holds for put options. In part~(i), put--call parity at fixed strike shifts the price by a constant. In part~(ii), the call price divided by the discounted forward is held fixed. The corresponding strike result for puts holds when the put price divided by the discounted strike is held fixed, since this relative put price equals $c_{-k}(v)$.
 
-For the strike $K=F$ the well-known formula is $v(0,c)=2\,\Phi^{-1}\big(\frac{1+c}2\big)$. So it is important that $\Phi^{-1}$ is among the functions allowed. The theorem says that this formula cannot be extended to any other strike, even with the help of all the other functions. Nothing in the graphs suggests this difference (Figure~\ref{fig:volatility}).
+For the strike $K=F$ there is a well-known formula, $v(0,c)=2\,\Phi^{-1}\big(\frac{1+c}2\big)$; this is why $\Phi^{-1}$ is among the functions allowed. By the theorem, no such formula exists for any other strike, although the graphs are similar (Figure~\ref{fig:volatility}).
 
 \begin{corollary}[Minimal differential order]\label{cor:iv-order}
 At fixed $k\ne0$, the minimal order of a nonzero polynomial-coefficient algebraic differential equation for $c\mapsto v(k,c)$ is two. At any fixed $c\in(0,1)$, the minimal order for $k\mapsto v(k,c)$ on any open subinterval of its domain is also two.
 \end{corollary}
 
-\begin{proof}
-In the price variable, $v_c=1/\phi(d_1)$, where $d_{1,2}=-k/v\pm v/2$ and $\phi=\Phi'$. Differentiation gives
-\[
-v^3 v_{cc}=\big(v^4/4-k^2\big)v_c^2 .
-\]
-In the strike variable, $\partial_k c_k(v)=-e^k\Phi(d_2)$ at fixed $v$. As $\phi(d_1)=e^k\phi(d_2)$, implicit differentiation gives $v_k=\Phi(d_2)/\phi(d_2)$. The derivative of $\Phi(t)/\phi(t)$ is $1+t\Phi(t)/\phi(t)$. Thus
-\[
-v_{kk}=
-\left(1+\left(-\frac{k}{v}-\frac v2\right)v_k\right)
-\left(-\frac1v+\left(\frac{k}{v^2}-\frac12\right)v_k\right).
-\]
-Since $v>0$, clearing denominators gives the required equation. An equation of order zero or one would give an explicit function in the sense of Definition~\ref{def:explicit}, contrary to Theorem~\ref{thm:iv} in the stated cases.
-\end{proof}
+The two equations of order two are given with the proof, in Section~\ref{subsec:proofs}.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=.97\textwidth]{figures/fig_volatility.pdf}
-\caption{The implied volatility $v(k,c)$. Left: as a function of the price $c$, for four strikes; each curve is the inverse of the Black--Scholes formula. The curve of $K/F=\frac12$ begins at $c=\frac12$, the lowest possible price for this strike. Right: as a function of the strike, for three prices. Only what is in orange has an explicit formula: the curve $K=F$ on the left, single points on the right.}
+\caption{The implied volatility $v(k,c)$. Left: as a function of the price $c$, for four strikes; each curve is the inverse of the Black--Scholes formula. The curve of $K/F=\frac12$ begins at $c=\frac12$, the lowest possible price for this strike. Right: as a function of the strike, for three prices. The cases which have an explicit formula are in orange: the curve $K=F$ on the left, single points on the right.}
 \label{fig:volatility}
 \end{figure}
 
 \subsection{Bounds for all strikes and all prices}\label{subsec:ivbounds}
 
-There is no formula, but there are explicit bounds, as precise as one wants. They hold for every call option. The idea is to try a volatility $w>0$, chosen by the user, and to compare two prices:
+There are explicit bounds, as precise as one wants, for every call option. One chooses a volatility $w>0$ and compares two prices:
 \begin{itemize}
 \item the \emph{observed} price $c$, which comes from the unknown implied volatility $v$;
 \item the \emph{computed} price $c_k(w)$, which is the Black--Scholes price~\eqref{eq:bs} that the option would have if its volatility were $w$.
 \end{itemize}
-If the two prices are equal, then $w=v$. If not, the bounds deduce from the difference of the prices how far $w$ is from $v$. For example, let $K=1.2\,F$ and $c=0.05$, and let us try $w=0.2$. The computed price is $c_k(0.2)=0.021$. It is too low, so $v$ is larger than $0.2$, and the bounds below give $0.263<v<0.301$ (Figure~\ref{fig:newton}). The exact value is $v=0.2876\ldots$
+If the two prices are equal, then $w=v$. If not, the bounds deduce from the difference of the prices how far $w$ is from $v$. For example, let $K=1.2\,F$ and $c=0.05$, and let us try $w=0.2$. The computed price is $c_k(0.2)=0.021$. It is too low, so $v>0.2$, and the bounds below give $0.263<v<0.301$ (Figure~\ref{fig:newton}). The exact value is $v=0.2876\ldots$
 
-To write the bounds in the same way for all the strikes, we measure the price between its two limits. By~\eqref{eq:arbitrage} the price $c$ is between $c_{\min}=\max(0,1-e^k)$ and $1$; its \emph{relative price} is
+To write the bounds in the same way for all the strikes, we measure the price between its two limits. By~\eqref{eq:arbitrage} the price $c$ is between $c_{\min}\triangleq\max(0,1-e^k)$ and $1$; its \emph{relative price} is
 \begin{equation}\label{eq:relative}
-\bar c=\frac{c-c_{\min}}{1-c_{\min}},\qquad\text{and in the same way}\qquad \bar c_k(w)=\frac{c_k(w)-c_{\min}}{1-c_{\min}}
+\bar c\triangleq\frac{c-c_{\min}}{1-c_{\min}},\qquad\text{and in the same way}\qquad \bar c_k(w)\triangleq\frac{c_k(w)-c_{\min}}{1-c_{\min}}
 \end{equation}
 is the relative price computed with the volatility $w$. So $\bar c$ is a number between $0$, the lowest possible price, and $1$, the highest. If $K\ge F$, then $\bar c=c$. If $K<F$, then $\bar c=1-e^{-k}(1-c)$ is the price of the put option with the same strike, in units of $e^{-rT}K$. The derivative in $w$, denoted by a prime, is simple:
 \begin{equation}\label{eq:vega}
@@ -189,16 +176,16 @@ is the relative price computed with the volatility $w$. So $\bar c$ is a number 
 \begin{theorem}[Bounds for the implied volatility]\label{thm:iv-bounds}
 Let $k$ and $c$ be as in Theorem~\ref{thm:iv}, with $\max(0,1-e^k)<c<1$, and let $v$ be the total implied volatility satisfying $c=c_k(v)$, where
 \[
-c_k(w)=\Phi\Big(-\frac kw+\frac w2\Big)-e^k\,\Phi\Big(-\frac kw-\frac w2\Big)
+c_k(w)\triangleq\Phi\Big(-\frac kw+\frac w2\Big)-e^k\,\Phi\Big(-\frac kw-\frac w2\Big)
 \]
 is the Black--Scholes price for the volatility $w>0$. Let $\bar c$ and $\bar c_k(w)$ be the relative prices,
 \[
-\bar c=\frac{c-c_{\min}}{1-c_{\min}},\qquad \bar c_k(w)=\frac{c_k(w)-c_{\min}}{1-c_{\min}},\qquad c_{\min}=\max(0,1-e^k);
+\bar c\triangleq\frac{c-c_{\min}}{1-c_{\min}},\qquad \bar c_k(w)\triangleq\frac{c_k(w)-c_{\min}}{1-c_{\min}},\qquad c_{\min}\triangleq\max(0,1-e^k);
 \]
 if $K\ge F$, then $c_{\min}=0$, $\bar c=c$ and $\bar c_k(w)=c_k(w)$. Let $\bar c_k'(w)=\Phi'(-\frac kw+\frac w2)/(1-c_{\min})$ be the derivative in $w$, and put
 \begin{equation}\label{eq:LU}
-L(w)=w+\frac{\bar c_k(w)}{\bar c_k'(w)}\,\log\frac{\bar c}{\bar c_k(w)},\qquad
-U(w)=w+\frac{1-\bar c_k(w)}{\bar c_k'(w)}\,\log\frac{1-\bar c_k(w)}{1-\bar c} .
+L(w)\triangleq w+\frac{\bar c_k(w)}{\bar c_k'(w)}\,\log\frac{\bar c}{\bar c_k(w)},\qquad
+U(w)\triangleq w+\frac{1-\bar c_k(w)}{\bar c_k'(w)}\,\log\frac{1-\bar c_k(w)}{1-\bar c} .
 \end{equation}
 \begin{enumerate}
 \item[\textup{(i)}] For every $w>0$,
@@ -209,23 +196,23 @@ with equalities only if $w=v$. The length of this interval is
 \begin{equation}\label{eq:KL}
 U(w)-L(w)=\frac1{\bar c_k'(w)}\bigg(\bar c_k(w)\log\frac{\bar c_k(w)}{\bar c}+\big(1-\bar c_k(w)\big)\log\frac{1-\bar c_k(w)}{1-\bar c}\bigg).
 \end{equation}
-\item[\textup{(ii)}] Let $w_0=d+\sqrt{d^2+2|k|}$, where $d=\Phi^{-1}\Big(\dfrac{\bar c\,(\bar c+e^{|k|})}{2\bar c+e^{|k|}-1}\Big)$. Then $w_0\le v$. Put $v_0^-=w_0$, $v_0^+=\infty$, and for $n\ge1$
+\item[\textup{(ii)}] Let $w_0\triangleq d+\sqrt{d^2+2|k|}$, where $d\triangleq\Phi^{-1}\Big(\dfrac{\bar c\,(\bar c+e^{|k|})}{2\bar c+e^{|k|}-1}\Big)$. Then $w_0\le v$. Put $v_0^-=w_0$, $v_0^+=\infty$, and for $n\ge1$
 \begin{equation}\label{eq:iv-steps}
-v_n^-=\max\big(v_{n-1}^-,\,L(w_{n-1})\big),\qquad v_n^+=\min\big(v_{n-1}^+,\,U(w_{n-1})\big),
+v_n^-\triangleq\max\big(v_{n-1}^-,\,L(w_{n-1})\big),\qquad v_n^+\triangleq\min\big(v_{n-1}^+,\,U(w_{n-1})\big),
 \end{equation}
 where $w_n$ is any point of the interval $[v_n^-,v_n^+]$. Then $v_n^-\le v\le v_n^+$ for all $n$, and $v_n^-$ and $v_n^+$ both converge to $v$.
 \item[\textup{(iii)}] For $w>0$ let
 \begin{equation}\label{eq:theta}
-\eta(w)=\bar c_k(w)\bigg(1+\big(1-\bar c_k(w)\big)\frac{d_1d_2}{w\,\bar c_k'(w)}\bigg),\qquad d_{1,2}=-\frac kw\pm\frac w2 .
+\eta(w)\triangleq\bar c_k(w)\bigg(1+\big(1-\bar c_k(w)\big)\frac{d_1d_2}{w\,\bar c_k'(w)}\bigg),\qquad d_{1,2}\triangleq-\frac kw\pm\frac w2 .
 \end{equation}
 Then $0<\eta(w)<1$. Choose for $w_n$ the point of $[v_n^-,v_n^+]$ which is the closest to the average $\eta(w)L(w)+(1-\eta(w))\,U(w)$ taken at $w=w_{n-1}$. Then there is a constant $A$, which depends only on $k$ and $c$, such that $|w_n-v|\le A\,|w_{n-1}-v|^3$ for all $n\ge1$.
 \end{enumerate}
 \end{theorem}
 \end{mainresult}
 
-So one evaluation of the price gives a lower and an upper bound, and $n$ is the number of evaluations. By (iii) the number of exact digits is multiplied by about three at each step. For fixed $n$ the bounds are explicit functions of $c$, and of $k$. For $K=F$ we have $w_0=v$, and the first point is already exact.
+One evaluation of the price gives a lower and an upper bound, and $n$ is the number of evaluations. By (iii), the number of exact digits is multiplied by about three at each step. For fixed $n$ the bounds are explicit functions of $c$, and of $k$. For $K=F$ we have $w_0=v$, and the first point is already exact.
 
-Part (i) has a use of its own. Let $w$ be the output of any algorithm. The interval $[L(w),U(w)]$ contains the exact implied volatility, and its length~\eqref{eq:KL} is a proved bound for the error. The bracket in~\eqref{eq:KL} is the Kullback--Leibler divergence between the Bernoulli distributions of parameters $\bar c_k(w)$ and $\bar c$; it is at most $(\bar c_k(w)-\bar c)^2/(\bar c(1-\bar c))$, so it is very small when the two prices are close.
+Part (i) also applies to the output $w$ of any algorithm: the interval $[L(w),U(w)]$ contains the exact implied volatility, and its length~\eqref{eq:KL} is a proved bound for the error. The bracket in~\eqref{eq:KL} is the Kullback--Leibler divergence between the Bernoulli distributions of parameters $\bar c_k(w)$ and $\bar c$; it is at most $(\bar c_k(w)-\bar c)^2/(\bar c(1-\bar c))$.
 
 \begin{figure}[!htb]
 \centering
@@ -234,29 +221,29 @@ Part (i) has a use of its own. Let $w$ be the output of any algorithm. The inter
 \label{fig:newton}
 \end{figure}
 
-The idea of the proof is in Figure~\ref{fig:newton}: $L(w)$ and $U(w)$ are the results of one step of Newton's method for the equations $\log\bar c_k(v)=\log\bar c$ and $-\log(1-\bar c_k(v))=-\log(1-\bar c)$. In all the computations of Section~\ref{subsec:illus-iv}, whatever the strike and the price, the relative distance between $v_n^-$ and $v_n^+$ is less than $2.1\,\%$ for $n=2$, less than $10^{-3}\,\%$ for $n=3$ and less than $10^{-13}\,\%$ for $n=4$.
+Figure~\ref{fig:newton} shows the idea of the proof: $L(w)$ and $U(w)$ are the results of one step of Newton's method for the equations $\log\bar c_k(v)=\log\bar c$ and $-\log(1-\bar c_k(v))=-\log(1-\bar c)$. In all the computations of Section~\ref{subsec:illus-iv}, whatever the strike and the price, the relative distance between $v_n^-$ and $v_n^+$ is less than $2.1\,\%$ for $n=2$, less than $10^{-3}\,\%$ for $n=3$ and less than $10^{-13}\,\%$ for $n=4$.
 
 \subsection{The generalized inverse Gaussian distribution}\label{subsec:gig}
 
-Why is there no formula? The reason does not come from finance but from probability. The generalized inverse Gaussian distribution $\GIG(p,a,b)$, with $p\in\mathbb{R}$ and $a,b>0$, has the density
+The proof of Theorem~\ref{thm:iv} relies on a probabilistic interpretation of the Black--Scholes price. The generalized inverse Gaussian distribution $\GIG(p,a,b)$, with $p\in\mathbb{R}$ and $a,b>0$, has the density
 \begin{equation}\label{eq:density}
-f(x)=\frac{1}{Z}\,x^{p-1}\exp\Big(-\frac12\Big(ax+\frac bx\Big)\Big),\qquad x>0,\qquad
-Z=2\Big(\frac ba\Big)^{p/2}K_p\big(\sqrt{ab}\big),
+f(x)\triangleq\frac{1}{Z}\,x^{p-1}\exp\Big(-\frac12\Big(ax+\frac bx\Big)\Big),\qquad x>0,\qquad
+Z\triangleq2\Big(\frac ba\Big)^{p/2}K_p\big(\sqrt{ab}\big),
 \end{equation}
 where $K_p$ is the modified Bessel function of the second kind; see J{\o}rgensen~\cite{Jorgensen1982}. The family contains several classical distributions. The inverse Gaussian distribution $\IG(\mu,\lambda)$, with mean $\mu$ and shape $\lambda$, is $\GIG(-\frac12,\lambda/\mu^2,\lambda)$; it is the distribution of the first passage time of a Brownian motion with positive drift. The reciprocal inverse Gaussian distribution is the case $p=\frac12$ and the hyperbola distribution the case $p=0$. The density~\eqref{eq:density} remains integrable for $b=0$ if $p>0$, and for $a=0$ if $p<0$: these limiting cases are the gamma distribution with shape $p$, and the inverse gamma distribution with shape $-p$.
 
-The link with options is an observation of Schadner~\cite{Schadner2026a}: the relative price $\bar c_k$ in~\eqref{eq:relative} is, after a change of variable, the distribution function of a member of the family. For any strike $K\ne F$, let $Y$ have the inverse Gaussian distribution with mean $1$ and shape $|k|/2$. Then
+That the Black--Scholes price is, as a function of the total variance $v^2$, the distribution function of a last passage time of a Brownian motion with drift is known, see Bentata and Yor~\cite{BentataYor2008} and Madan, Roynette, and Yor~\cite{MadanRoynetteYor2008}. Schadner~\cite{Schadner2026a} observed that the implied volatility is therefore, up to a simple transformation, a quantile of an inverse Gaussian distribution. In our notation, for any strike $K\ne F$, let $Y$ have the inverse Gaussian distribution with mean $1$ and shape $|k|/2$. Then
 \begin{equation}\label{eq:schadner}
 \PP\Big(\frac1Y\le\frac{v^2}{2|k|}\Big)=\bar c_k(v) .
 \end{equation}
-So $v(k,c)^2/(2|k|)$ is the quantile of order $\bar c$ of the variable $1/Y$. When the price varies, the distribution is fixed and the order of the quantile varies. When the strike varies, the parameter of the distribution varies. Schadner calls~\eqref{eq:schadner} an explicit solution, the quantile function of the inverse Gaussian distribution being considered as known. But we shall see that this quantile function has no explicit formula.
+So $v(k,c)^2/(2|k|)$ is the quantile of order $\bar c$ of the variable $1/Y$. When the price varies, the distribution is fixed and the order of the quantile varies. When the strike varies, the parameter of the distribution varies. Schadner calls~\eqref{eq:schadner} an explicit solution, the quantile function of the inverse Gaussian distribution being considered as known. By Theorem~\ref{thm:order} below, this quantile function has no explicit formula.
 
-The quantiles are also interesting for themselves, in particular the median. The mode and the mean of the distribution have explicit formulas,
+The quantiles of the family, in particular the median, are also of independent interest. The mode and the mean have the formulas
 \begin{equation}\label{eq:mean}
 \text{mode}=\frac{p-1+\sqrt{(p-1)^2+ab}}a,\qquad
 \EE[X]=\sqrt{\frac ba}\;\frac{K_{p+1}(\sqrt{ab})}{K_p(\sqrt{ab})} ,
 \end{equation}
-which are explicit in the above sense for fixed $p$. For the hyperbola distribution the median is $\sqrt{b/a}$, by symmetry. For the gamma distribution it is often said that the median has no closed form, see for example~\cite{Lyon2023,Lyon2026}; as far as we know, this had not been proved.
+which are explicit in the sense of Definition~\ref{def:explicit} for fixed $p$. For the hyperbola distribution the median is $\sqrt{b/a}$, by symmetry. For the gamma distribution it is often said that the median has no closed form, see for example~\cite{Lyon2023,Lyon2026}; as far as we know, this had not been proved.
 
 If $X\sim\GIG(p,a,b)$ and $s>0$, then $sX\sim\GIG(p,a/s,sb)$. So it is sufficient to study the case $a=b$. For $\alpha\in(0,1)$ and $\omega>0$ let $X_{p,\alpha}(\omega)$ be the quantile of order $\alpha$ of $\GIG(p,\omega,\omega)$. The quantile of order $\alpha$ of $\GIG(p,a,b)$, that is the number $x$ with $\PP(X\le x)=\alpha$, is
 \begin{equation}\label{eq:scale}
@@ -306,13 +293,13 @@ Let $I$, $p$ and $S$ be as in Theorem~\ref{thm:order}, where $I$ and $p$ are fix
 \end{theorem}
 \end{mainresult}
 
-By Theorem~\ref{thm:order}, for all $p\in\mathbb R$ and $a,b>0$ the quantile function of $\GIG(p,a,b)$ has no explicit formula in $\alpha$. This includes the hyperbola distribution, whose median is explicit. With~\eqref{eq:schadner}, this gives part (i) of Theorem~\ref{thm:iv}. Theorem~\ref{thm:general} says that the transcendental functions are of no use when a parameter varies: either the quantile is an algebraic function, as happens for reasons of symmetry or of scale, or it has no explicit formula at all. It gives Theorem~\ref{thm:noformula}, and then part (ii) of Theorem~\ref{thm:iv}. The class~\eqref{eq:class} also contains the powers $X^{1/n}$, $n\ge1$, of the variables $X\sim\GIG(p,a,b)$, and the truncations of all these distributions to fixed intervals.
+By Theorem~\ref{thm:order}, for all $p\in\mathbb R$ and $a,b>0$ the quantile function of $\GIG(p,a,b)$ has no explicit formula in $\alpha$. This includes the hyperbola distribution, whose median is explicit. With~\eqref{eq:schadner}, this gives part (i) of Theorem~\ref{thm:iv}. By Theorem~\ref{thm:general}, transcendental functions do not help when a parameter varies: either the quantile is an algebraic function, as happens for reasons of symmetry or of scale, or it has no explicit formula at all. It gives Theorem~\ref{thm:noformula}, and then part (ii) of Theorem~\ref{thm:iv}. The class~\eqref{eq:class} also contains the powers $X^{1/n}$, $n\ge1$, of the variables $X\sim\GIG(p,a,b)$, and the truncations of all these distributions to fixed intervals.
 
 The negative power of $x$ is necessary in both theorems. The exponential distribution has the explicit quantile function $-\log(1-\alpha)$, and the absolute value of a standard normal variable has the quantile function $\Phi^{-1}\big(\frac{1+\alpha}2\big)$. The distribution $N(\omega,1)$ restricted to $(0,\infty)$, whose density is proportional to $e^{\omega x-x^2/2}$, has the quantile $\omega-\Phi^{-1}\big((1-\alpha)\Phi(\omega)\big)$, which is explicit and not algebraic in $\omega$.
 
 \subsection{Summary of the results}\label{subsec:summary}
 
-Two other results concern the median of these distributions: an exact formula with integrals on an explicit circle (Section~\ref{sec:exact}), and explicit bounds as close as one wants, which are especially simple for the inverse Gaussian distribution (Section~\ref{sec:bounds}). Table~\ref{tab:results} summarizes all the results, and what was known before.
+Two other results concern the median of these distributions: an exact formula with integrals on an explicit circle (Section~\ref{sec:exact}), and explicit bounds as close as one wants, whose first terms are rational for the inverse Gaussian distribution (Section~\ref{sec:bounds}). Table~\ref{tab:results} summarizes all the results, and what was known before.
 
 
 \begin{table}[!htb]
@@ -321,7 +308,7 @@ Two other results concern the median of these distributions: an exact formula wi
 \renewcommand{\arraystretch}{1.2}
 \newcommand{\isnew}{\textcolor{newcolor}{\textbf{New:}} }
 \newcommand{\isknown}{\textit{Known:} }
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.5cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{5.2cm}@{}}
 \toprule
  & Explicit formula? & Exact formula with integrals & Bounds \\
 \midrule[\heavyrulewidth]
@@ -329,28 +316,28 @@ Two other results concern the median of these distributions: an exact formula wi
 \midrule
 Strike $K=F$ & \textbf{Yes:} $v=2\,\Phi^{-1}\big(\frac{1+c}2\big)$.\newline \isknown classical. & Not needed. & Not needed. \\
 \addlinespace
-Strike $K\ne F$ & \textbf{No,} neither in the price nor in the strike.\newline \isknown not $D$-finite (Gerhold~\cite{Gerhold2013}).\newline \isnew Theorem~\ref{thm:iv}. & \isknown Schadner~\cite{Schadner2026b}, infinite path.\newline \isnew a circle, for the relative price $\bar c=\frac12$ (Section~\ref{subsec:thm-exact}). & \isknown fixed bounds, Tehranchi~\cite{Tehranchi2016}, Choi, Huh, and Su~\cite{ChoiHuhSu2024}; iterations from below, \cite{ChoiHuhSu2024} and Le Floc'h~\cite{LeFloch2026}.\newline \isnew a lower and an upper bound from one value of the price, as close as one wants after $n$ steps (Theorem~\ref{thm:iv-bounds}). \\
+Strike $K\ne F$ & \textbf{No,} neither in the price nor in the strike.\newline \isknown not $D$-finite (Gerhold~\cite{Gerhold2013}).\newline \isnew Theorem~\ref{thm:iv}. & \isknown Schadner~\cite{Schadner2026b}, unbounded contour.\newline \isnew a circle, for the relative price $\bar c=\frac12$ (Section~\ref{subsec:thm-exact}). & \isknown fixed bounds, Tehranchi~\cite{Tehranchi2016}, Choi, Huh, and Su~\cite{ChoiHuhSu2024}; iterations from below, \cite{ChoiHuhSu2024} and Le~Floc'h~\cite{LeFloch2026}.\newline \isnew a lower and an upper bound from one value of the price, as close as one wants after $n$ steps (Theorem~\ref{thm:iv-bounds}). \\
 \midrule[\heavyrulewidth]
 \multicolumn{4}{@{}l}{\textbf{2. Median $m$ of the generalized inverse Gaussian distribution $\GIG(p,a,b)$}} \\
 \midrule
-General case\newline $p\ne0$, $a>0$, $b>0$ & \textbf{No,} neither in $a$ nor~in~$b$.\newline \isnew Theorem~\ref{thm:noformula}. & \isknown Schadner~\cite{Schadner2026b}, infinite path.\newline \isnew a circle (Theorem~\ref{thm:exact}). & \isnew $\psi(p-\frac13)<m<\psi(p)$\newline if $p>\frac13$;\newline $\psi(p)<m<\psi(p+\frac13)$\newline if $p<-\frac13$;\newline as close as one wants after $n$ steps (Theorem~\ref{thm:gig-bounds}). \\
+General case\newline $p\ne0$, $a>0$, $b>0$ & \textbf{No,} neither in $a$ nor~in~$b$.\newline \isnew Theorem~\ref{thm:noformula}. & \isknown Schadner~\cite{Schadner2026b}, unbounded contour.\newline \isnew a circle (Theorem~\ref{thm:exact}). & \textcolor{newcolor}{\textbf{New:}}\newline $\psi(p-\frac13)<m<\psi(p)$ if $p>\frac13$;\newline $\psi(p)<m<\psi(p+\frac13)$ if $p<-\frac13$;\newline as close as one wants after $n$ steps (Theorem~\ref{thm:gig-bounds}). \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{Special cases of $\GIG(p,a,b)$}} \\
 \addlinespace
 Hyperbola\newline $p=0$ & \textbf{Yes:} $m=\sqrt{b/a}$.\newline \isknown by symmetry. & Not needed. & Not needed. \\
 \addlinespace
-Inverse Gaussian $\IG(\mu,\lambda)$\newline $p=-\frac12$, $a=\frac{\lambda}{\mu^2}$, $b=\lambda$ & \textbf{No,} neither in $\mu$ nor~in~$\lambda$.\newline \isnew Theorem~\ref{thm:noformula}. & \isknown Schadner~\cite{Schadner2026b}, infinite path.\newline \isnew a circle, with $\Phi$ only~\eqref{eq:exact-ig}. & \isnew $\frac1\mu+\frac{\rho_-}\lambda<\frac1m<\frac1\mu+\frac{\rho_+}\lambda$, ratio less than $1.003$; after $n$ steps, less than $1+10^{-2\cdot3^n}$ (Theorem~\ref{thm:ig-bounds}). \\
+Inverse Gaussian $\IG(\mu,\lambda)$\newline $p=-\frac12$, $a=\frac{\lambda}{\mu^2}$, $b=\lambda$ & \textbf{No,} neither in $\mu$ nor~in~$\lambda$.\newline \isnew Theorem~\ref{thm:noformula}. & \isknown Schadner~\cite{Schadner2026b}, unbounded contour.\newline \isnew a circle, with $\Phi$ only~\eqref{eq:exact-ig}. & \isknown through~\eqref{eq:schadner}, Tehranchi~\cite{Tehranchi2016} and Choi, Huh, and Su~\cite{ChoiHuhSu2024}.\newline \isnew $\frac1\mu+\frac{\rho_-}\lambda<\frac1m<\frac1\mu+\frac{\rho_+}\lambda$, ratio less than $1.003$; after $n$ steps, less than $1+10^{-2\cdot3^n}$ (Theorem~\ref{thm:ig-bounds}). \\
 \addlinespace
-Reciprocal inverse Gaussian\newline $p=\frac12$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{11.7cm}@{}}{If $X\sim\IG(\mu,\lambda)$ has the median $m$, this is the distribution of $1/X$, and its median is $1/m$. Same results as for $p=-\frac12$.} \\
+Reciprocal inverse Gaussian\newline $p=\frac12$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{12.0cm}@{}}{If $X\sim\IG(\mu,\lambda)$ has the median $m$, this is the distribution of $1/X$, and its median is $1/m$. Same results as for $p=-\frac12$.} \\
 \addlinespace
-Gamma with shape $p$\newline $p>0$, $b=0$ & \textbf{No,} not in $p$.\newline \isnew Theorem~\ref{thm:gamma}. & \isknown Schadner~\cite{Schadner2026b}, infinite path.\newline \isnew a circle (Theorem~\ref{thm:exact}). & \isknown $p-\frac13<m<p$, Chen and Rubin~\cite{ChenRubin1986}; sharper explicit bounds, Lyon~\cite{Lyon2023}.\newline \isnew for $p>\frac13$, as close as one wants after $n$ steps (Theorem~\ref{thm:gig-bounds}). \\
+Gamma with shape $p$\newline $p>0$, $b=0$ & \textbf{No,} not in $p$.\newline \isnew Theorem~\ref{thm:gamma}. & \isknown Schadner~\cite{Schadner2026b}, unbounded contour.\newline \isnew a circle (Theorem~\ref{thm:exact}). & \isknown $p-\frac13<m<p$, Chen and Rubin~\cite{ChenRubin1986}; sharper explicit bounds, Berg and Pedersen~\cite{BergPedersen2006}, Gaunt and Merkle~\cite{GauntMerkle2021}, Lyon~\cite{Lyon2023}.\newline \isnew for $p>\frac13$, as close as one wants after $n$ steps (Theorem~\ref{thm:gig-bounds}). \\
 \addlinespace
-$\chi^2_\nu$\newline $p=\frac\nu2$, $a=1$, $b=0$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{11.7cm}@{}}{A particular gamma distribution. Same results, in the number $\nu$ of degrees of freedom.} \\
+$\chi^2_\nu$\newline $p=\frac\nu2$, $a=1$, $b=0$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{12.0cm}@{}}{A particular gamma distribution. Same results, in the number $\nu$ of degrees of freedom.} \\
 \addlinespace
-Inverse gamma with shape $s$\newline $p=-s<0$, $a=0$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{11.7cm}@{}}{If $X$ has a gamma distribution with shape $s$ and median $m$, this is the distribution of $1/X$, and its median is $1/m$. Same results as for the gamma distribution.} \\
+Inverse gamma with shape $s$\newline $p=-s<0$, $a=0$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{12.0cm}@{}}{If $X$ has a gamma distribution with shape $s$ and median $m$, this is the distribution of $1/X$, and its median is $1/m$. Same results as for the gamma distribution.} \\
 \bottomrule
 \end{tabular}
-\caption{Results of this paper, and what was known. ``New'' means that we have not found the result in the literature. The second part is about the family with density~\eqref{eq:density}: first the general case, then the special cases, with the values of the parameters which give them. The answers ``No'' of this part hold for the quantiles of all orders; our circles and our bounds are for the median. Here $\psi(q)=\frac1a\big(q+\sqrt{q^2+ab}\big)$, and $\rho_-$, $\rho_+$ are the rational functions of $\lambda/\mu$ in Theorem~\ref{thm:ig-bounds}, with values between $0.45$ and $0.5$. For the gamma distribution the bounds are written for the unit scale, $a=2$. The number $n$ of steps is chosen by the user.}
+\caption{Results of this paper, and what was known. ``New'' means that we have not found the result in the literature. In the second part, the family has the density~\eqref{eq:density}; the answers ``No'' hold for the quantiles of all orders, the circles and the bounds are for the median. Here $\psi(q)=\frac1a\big(q+\sqrt{q^2+ab}\big)$, and $\rho_-$, $\rho_+$ are the rational functions of $\lambda/\mu$ in Theorem~\ref{thm:ig-bounds}. For the gamma distribution the bounds are written for the unit scale, $a=2$.}
 \label{tab:results}
 \end{table}
 
@@ -361,33 +348,37 @@ Figure~\ref{fig:structure} shows how the results of the paper depend on each oth
 \begin{figure}[!htb]
 \centering
 \resizebox{\textwidth}{!}{\input{figures/proof_structure.tex}}
-\caption{Logical structure of the proofs. An arrow from $A$ to $B$ indicates that $A$ is used to prove $B$. Boxes with a thick border are results of this paper, green boxes with a thin border are intermediate results, and grey boxes are from the literature. Some auxiliary lemmas are omitted.}
+\caption{Logical structure of the proofs. An arrow from $A$ to $B$ indicates that $A$ is used to prove $B$. Boxes with a thick border are results of this paper, green boxes with a thin border are intermediate results, and gray boxes are from the literature. Some auxiliary lemmas are omitted.}
 \label{fig:structure}
 \end{figure}
 
-\emph{Nonexistence.} The quantile function $x(\alpha)$ of a fixed density $f$ satisfies the differential equation $x'f(x)=1$. Suppose that $x$ is explicit, and consider the last function introduced to write it. If the formula really contains this function, then $x$ and its derivatives are related by polynomial equations over the functions obtained before. So they can be seen as functions on an algebraic curve. A comparison of the exponents in the differential equation shows that $x'$ has no pole on this curve. But a function without pole on an algebraic curve is constant. It follows that $x$ did not need the last function. Removing all the functions one after the other, we find that $x$ is algebraic, and then a last argument gives a contradiction. When a parameter of the density varies, the differential equation is more complicated, but the method is the same.
+\emph{Nonexistence.} The quantile function $x(\alpha)$ of a fixed density $f$ satisfies the differential equation $x'f(x)=1$. Suppose that $x$ is explicit, and consider the last function introduced to write it. If the formula really contains this function, then $x$ and its derivatives are related by polynomial equations over the functions obtained before. So they can be seen as functions on an algebraic curve. A comparison of the exponents in the differential equation shows that $x'$ has no pole on this curve. But a function without pole on an algebraic curve is constant. It follows that $x$ can be written without the last function. Removing all the functions one after the other, we find that $x$ is algebraic, and then a last argument gives a contradiction. When a parameter of the density varies, the differential equation is more complicated, but the method is the same.
 
-Section~\ref{sec:example} shows this argument on an example, with nothing more than rational functions. It can be read independently, and it contains the main idea of the paper. Section~\ref{sec:tools} gives the tools for the general case, Section~\ref{sec:order} proves Theorem~\ref{thm:order} and part (i) of Theorem~\ref{thm:iv}, and Section~\ref{sec:noformula} proves Theorem~\ref{thm:general}. The algebraic quantiles are found in Section~\ref{sec:algebraic} by analytic continuation; this proves Theorem~\ref{thm:noformula} and part (ii) of Theorem~\ref{thm:iv}. The gamma distribution requires another argument (Section~\ref{sec:gamma}): as $p\to0$ the quantile is equivalent to $(\alpha\Gamma(1+p))^{1/p}$, up to exponentially small terms, and the result follows from a theorem of H\"older~\cite{Holder1886}: the function $\Gamma$ satisfies no algebraic differential equation.
+Section~\ref{sec:example} shows this argument on an example, with nothing more than rational functions. Section~\ref{sec:tools} gives the tools for the general case, Section~\ref{sec:order} proves Theorem~\ref{thm:order} and part (i) of Theorem~\ref{thm:iv}, and Section~\ref{sec:noformula} proves Theorem~\ref{thm:general}. The algebraic quantiles are found in Section~\ref{sec:algebraic} by analytic continuation; this proves Theorem~\ref{thm:noformula} and part (ii) of Theorem~\ref{thm:iv}. The gamma distribution requires another argument (Section~\ref{sec:gamma}): as $p\to0$ the quantile is equivalent to $(\alpha\Gamma(1+p))^{1/p}$, up to exponentially small terms, and the result follows from a theorem of H\"older~\cite{Holder1886}: the function $\Gamma$ satisfies no algebraic differential equation.
 
-\emph{Bounds and integrals.} Section~\ref{sec:ivproof} proves Theorem~\ref{thm:iv-bounds}; it uses only two inequalities on the normal distribution, and it is independent of the previous sections. Sections~\ref{sec:exact} and~\ref{sec:bounds} are about the median. Section~\ref{sec:illus} contains numerical illustrations, which are not used in the proofs, and Section~\ref{sec:open} some open questions.
+\emph{Bounds and integrals.} Section~\ref{sec:ivproof} proves Theorem~\ref{thm:iv-bounds}; it uses only two inequalities on the normal distribution, and it is independent of the previous sections. Sections~\ref{sec:exact} and~\ref{sec:bounds} are about the median. Section~\ref{sec:illus} illustrates the bounds and compares them with the known ones; it is not used in the proofs. Section~\ref{sec:open} contains some open questions.
 
-\emph{Prerequisites.} We do not suppose that the reader is a specialist of algebra or of complex analysis. Appendix~\ref{app:algebra} recalls, with examples, the notions of algebra which are used: fields, derivations, algebraic and transcendental functions, transcendence degree, algebraic curves, series with fractional exponents. Appendix~\ref{app:complex} does the same for complex analysis: poles, Cauchy's formula, analytic continuation.
+\emph{Prerequisites.} Appendix~\ref{app:algebra} recalls, with examples, the notions of algebra which are used: fields, derivations, algebraic and transcendental functions, transcendence degree, algebraic curves, series with fractional exponents. Appendix~\ref{app:complex} does the same for complex analysis: poles, Cauchy's formula, analytic continuation.
 
 \subsection{Related results}\label{subsec:known}
 
-\emph{Nonexistence of formulas.} Gerhold~\cite{Gerhold2013} proved that the implied volatility is not $D$-finite, which means that it satisfies no complete system of linear differential equations with polynomial coefficients. Quotients and compositions of $D$-finite functions are not $D$-finite in general, so this does not exclude all explicit expressions. The irreducibility of a differential equation, that is the impossibility to express its solutions with simpler functions, was proved for the first Painlev\'e equation by Nishioka~\cite{Nishioka1988} and Umemura~\cite{Umemura1990}; Propositions~\ref{prop:key-order} and~\ref{prop:key} below are statements of the same nature. For the Lambert function and other transcendental equations, see Rosenlicht~\cite{Rosenlicht1969} and Bronstein, Corless, Davenport, and Jeffrey~\cite{BronsteinEtAl2008}. Steinbrecher and Shaw~\cite{SteinbrecherShaw2008} studied the differential equations satisfied by the quantiles as functions of their order.
+\emph{Nonexistence of formulas.} Gerhold~\cite{Gerhold2013} proved that the implied volatility is not $D$-finite, jointly in the underlying, the strike and the price, which means that it satisfies no complete system of linear differential equations with polynomial coefficients in these variables. Quotients and compositions of $D$-finite functions are not $D$-finite in general, so this does not exclude all explicit expressions. The irreducibility of a differential equation, that is the impossibility to express its solutions with simpler functions, was proved for the first Painlev\'e equation by Nishioka~\cite{Nishioka1988} and Umemura~\cite{Umemura1990}; Propositions~\ref{prop:key-order} and~\ref{prop:key} below are statements of the same nature. For the Lambert function and other transcendental equations, see Rosenlicht~\cite{Rosenlicht1969} and Bronstein, Corless, Davenport, and Jeffrey~\cite{BronsteinEtAl2008}. Steinbrecher and Shaw~\cite{SteinbrecherShaw2008} studied the differential equations satisfied by the quantiles as functions of their order.
 
-\emph{Bounds for the implied volatility.} Tehranchi~\cite{Tehranchi2016} proved bounds which contain only $\Phi$, $\Phi^{-1}$ and elementary functions, and Choi, Huh, and Su~\cite{ChoiHuhSu2024} improved them; the point $w_0$ in Theorem~\ref{thm:iv-bounds} is one of their lower bounds. Choi, Huh, and Su also use the concavity of $\log c_k$, for $K\ge F$, in Newton's method, and Le Floc'h~\cite{LeFloch2026} uses both $\log c_k$ and $\log(1-c_k)$ in methods of higher order. In these two papers the iterations increase towards $v$, so they give lower bounds. The new point here is that the two functions, used at the same time and at any point, give bounds on both sides, with the exact length~\eqref{eq:KL}. The purpose of these papers is a fast computation, see also J\"ackel~\cite{Jackel2015}; ours is a proved enclosure, and we do not claim to be faster.
+\emph{Bounds for the implied volatility.} Tehranchi~\cite{Tehranchi2016} proved bounds which contain only $\Phi$, $\Phi^{-1}$ and elementary functions, and Choi, Huh, and Su~\cite{ChoiHuhSu2024} improved them; the point $w_0$ in Theorem~\ref{thm:iv-bounds} is one of their lower bounds. Choi, Huh, and Su prove the concavity of $\log c_k$, for $K\ge F$, and use it in Newton's method. Le~Floc'h~\cite{LeFloch2026} proves the concavity of $\log c_k$ and the convexity of $-\log(1-c_k)$, and uses both functions in methods of higher order; Proposition~\ref{prop:concave} below gives another proof of these two properties. In these two papers the iterations increase toward $v$, so they give lower bounds. Here the two functions are used at the same time and at any point, which gives bounds on both sides, with the exact length~\eqref{eq:KL}. The purpose of these papers, as of J\"ackel~\cite{Jackel2015}, is a fast computation; ours is a proved enclosure.
 
-\emph{Median of the gamma distribution and of related distributions.} For the median $m_p$ of the gamma distribution with shape $p$ and unit scale, Chen and Rubin~\cite{ChenRubin1986} proved that $p-\frac13<m_p<p$. Their conjecture on the monotonicity of $m_p-p$ was proved by Alm~\cite{Alm2003} and Alzer~\cite{Alzer2005}, and by Berg and Pedersen~\cite{BergPedersen2006,BergPedersen2008} for real $p$. Choi~\cite{Choi1994} studied the asymptotic expansion, and Lyon~\cite{Lyon2023,Lyon2026} gave sharp bounds and approximations, in particular
-\[
+\emph{Median of the gamma distribution and of related distributions.} For the median $m_p$ of the gamma distribution with shape $p$ and unit scale, Chen and Rubin~\cite{ChenRubin1986} proved that $p-\frac13<m_p<p$. Their conjecture on the monotonicity of $m_p-p$ was proved by Alm~\cite{Alm2003} and Alzer~\cite{Alzer2005}, and by Berg and Pedersen~\cite{BergPedersen2006,BergPedersen2008} for real $p$. Choi~\cite{Choi1994} studied the asymptotic expansion. Two upper bounds are more precise than $p$:
+\begin{equation}\label{eq:gamma-upper}
+m_p<p\,e^{-1/(3p)}\quad(p>0),\qquad\qquad m_p<p-1+\log2\quad(p>1).
+\end{equation}
+The first one is due to Berg and Pedersen~\cite{BergPedersen2006}, and the second one to Gaunt and Merkle~\cite{GauntMerkle2021}, after Choi~\cite{Choi1994} for the integers. Lyon~\cite{Lyon2023} proved
+\begin{equation}\label{eq:lyon}
 2^{-1/p}\Big(\log2-\frac13+p\Big)<m_p<2^{-1/p}\big(e^{-\gamma}+p\big)\qquad(p>0),
-\]
-where $\gamma$ is Euler's constant. These bounds do not contain the incomplete gamma function. Those of Theorem~\ref{thm:gig-bounds} contain it, but their distance tends to zero when $n$ increases. Proposition~\ref{prop:loc} below extends the theorem of Chen and Rubin to the generalized inverse Gaussian distribution, with a short proof. Gaunt and Merkle~\cite{GauntMerkle2021} and Gaunt and Ouimet~\cite{GauntOuimet2026} study the median of the generalized hyperbolic distribution, where the generalized inverse Gaussian distribution is the mixing distribution. For the numerical computation of the quantiles of the inverse Gaussian distribution, see Giner and Smyth~\cite{GinerSmyth2016}.
+\end{equation}
+where $\gamma$ is Euler's constant, which he had conjectured in~\cite{Lyon2021}; see also~\cite{Lyon2026}. These bounds do not contain the incomplete gamma function. Those of Theorem~\ref{thm:gig-bounds} contain it, but their distance tends to zero when $n$ increases. Proposition~\ref{prop:loc} below extends the theorem of Chen and Rubin to the generalized inverse Gaussian distribution, with a short proof. Gaunt and Merkle~\cite{GauntMerkle2021} and Gaunt and Ouimet~\cite{GauntOuimet2026} study the median of the generalized hyperbolic distribution, where the generalized inverse Gaussian distribution is the mixing distribution. For the numerical computation of the quantiles of the inverse Gaussian distribution, see Giner and Smyth~\cite{GinerSmyth2016}.
 
 \subsection{Notation}\label{subsec:notation}
 
-Table~\ref{tab:notation} contains the notation which is used in several sections. The other letters are defined in the section, or in the proof, in which they appear, and they are used only there.
+Table~\ref{tab:notation} contains the notation used in several sections. The other letters are defined where they appear, and they are used only there. The sign $\triangleq$ means ``equal by definition''.
 
 \begin{table}[!htb]
 \centering
@@ -403,7 +394,7 @@ $\sigma$ & volatility of the asset \\
 $k=\log(K/F)$ & strike on a logarithmic scale; $k=0$ means $K=F$ \\
 $c=e^{rT}C/F$ & observed price, in units of $e^{-rT}F$ \\
 $v=v(k,c)=\sigma\sqrt T$ & implied volatility: the unknown, such that $c_k(v)=c$ \\
-$w$ & any volatility $w>0$, chosen by the user \\
+$w$ & any volatility $w>0$ at which the price is computed \\
 $c_k(w)$ & Black--Scholes price~\eqref{eq:bs} computed with the volatility $w$, in units of $e^{-rT}F$ \\
 $c_{\min}=\max(0,1-e^k)$ & lowest possible price for the strike $k$ \\
 $\bar c,\ \bar c_k(w)$ & relative prices~\eqref{eq:relative}, between $0$ (lowest possible price) and $1$ (highest) \\
@@ -439,11 +430,11 @@ We take the simplest distribution of the family, $\GIG(0,1,1)$, whose density is
 \[
 f(x)=\frac{e^{-(x+1/x)/2}}{Z\,x},\qquad x>0 .
 \]
-Let $x(\alpha)$ be its quantile function. We show that $x(\alpha)$ is not a rational function of $e^\alpha$. This excludes only a very small class of formulas, but the proof of the general theorem follows exactly the same steps.
+Let $x(\alpha)$ be its quantile function. We show that $x(\alpha)$ is not a rational function of $e^\alpha$. This excludes only a small class of formulas, but the proof of the general theorem follows the same steps.
 
 \emph{The differential equation.} By definition $\int_0^{x(\alpha)}f(s)\dd s=\alpha$. We differentiate with respect to $\alpha$, and write $y=x'$: this gives $y\,f(x)=1$. The constant $Z$ disappears if we take the logarithmic derivative:
 \begin{equation}\label{eq:example}
-\frac{y'}y=-\ell(x)\,y,\qquad y=x',\qquad \ell(x)=\frac{f'(x)}{f(x)}=-\frac1x-\frac12+\frac1{2x^2} .
+\frac{y'}y=-\ell(x)\,y,\qquad y=x',\qquad \ell(x)\triangleq\frac{f'(x)}{f(x)}=-\frac1x-\frac12+\frac1{2x^2} .
 \end{equation}
 
 \emph{A change of variable.} Suppose that $x$ is a rational function of $t=e^\alpha$. Then so are $y$ and $y'$, because
@@ -461,11 +452,11 @@ We forget that $t$ is real, and look at these rational functions for all complex
 \emph{Conclusion.} The function $y$ is a rational function of $t$ which has no pole at all, even at $\infty$. Such a function is constant. Then $y'=0$, and~\eqref{eq:example} gives $\ell(x)=0$, since $y\ne0$. So $x$ is a solution of a polynomial equation with constant coefficients, and it is constant too. But a quantile function is not constant. This contradiction proves the claim. \qed
 
 \medskip
-Where did we use the function $e^\alpha$? Only for the exponents of a derivative. If $e^\alpha$ is replaced by $\log\alpha$, by the Lambert function or by another solution of an equation of order one, only this point changes. In the general case,
+The function $e^\alpha$ was used only for the exponents of a derivative. If $e^\alpha$ is replaced by $\log\alpha$, by the Lambert function or by another solution of an equation of order one, only this point changes. In the general case,
 \begin{itemize}
 \item the constants are replaced by all the functions which were obtained in the previous steps of the formula, and $e^\alpha$ by the last function;
 \item the complex sphere, on which $t$ moves, is replaced by an algebraic curve, because the last function may satisfy a polynomial equation with its derivative;
-\item the conclusion ``$x$ is constant'' becomes ``$x$ did not need the last function'', and we begin again with the previous function.
+\item the conclusion ``$x$ is constant'' becomes ``$x$ can be written without the last function'', and we begin again with the previous function.
 \end{itemize}
 The negative power of $x$ in the density is essential. It gives the contradiction at the zeros of $x$. For the exponential distribution $\ell(x)=-1$, there is no contradiction at a zero of exponent $1$, and the quantile function $-\log(1-\alpha)$ is explicit.
 
@@ -486,7 +477,7 @@ A function is \emph{explicit} on an interval if it coincides on some subinterval
 \end{enumerate}
 This is the definition of Section~\ref{subsec:main}: the chain is the list of the steps of the formula, and $\KK_i$ is the set of the functions which can be written with the first $i$ steps. The steps (a), (b), (c) are the types 1, 2, 3, and (d) is the inverse function in type~4. For example, for $e^{\sqrt\omega}$ the chain is $\mathbb C(\omega)\subset\mathbb C(\omega,\sqrt\omega)\subset\mathbb C(\omega,\sqrt\omega,e^{\sqrt\omega})$. To prove that a function is not explicit, one shows that it cannot appear for the first time at any step of any chain.
 
-Let us check that the functions listed in Section~\ref{subsec:main} are obtained in this way. Let $f\in \KK_i$. Step (b) gives $e^f$, $\log f$ and the antiderivatives of $f$, whose derivatives are $f'e^f$, $f'/f$ and $f$. It also gives the Lambert function $W(f)$, since $\theta e^\theta=f$ implies $f\,\theta'(1+\theta)=f'\theta$. Two steps (b) give $\Phi(f)$, whose derivative is $f'e^{-f^2/2}/\sqrt{2\pi}$. Step (c) gives $K_\nu(f)$ and the generalized hypergeometric functions of $f$ with constant parameters. In (c) the equation can be supposed homogeneous: if its right side is $h\ne0$, divide by $h$ and differentiate.
+We check that the functions listed in Section~\ref{subsec:main} are obtained in this way. Let $f\in \KK_i$. Step (b) gives $e^f$, $\log f$ and the antiderivatives of $f$, whose derivatives are $f'e^f$, $f'/f$ and $f$. It also gives the Lambert function $W(f)$, since $\theta e^\theta=f$ implies $f\,\theta'(1+\theta)=f'\theta$. Two steps (b) give $\Phi(f)$, whose derivative is $f'e^{-f^2/2}/\sqrt{2\pi}$. Step (c) gives $K_\nu(f)$ and the generalized hypergeometric functions of $f$ with constant parameters. In (c) the equation can be supposed homogeneous: if its right side is $h\ne0$, divide by $h$ and differentiate.
 
 \subsection{Functions on a curve}\label{subsec:vocabulary}
 
@@ -520,7 +511,7 @@ Let $x=x(\omega)$ be a function which satisfies a differential equation, and sup
 \begin{enumerate}
 \item[(P)] \emph{if $\KK$ is an algebraically closed differential field which contains $\overline{\KK_0}$, and if the solution $x$ and all its derivatives are algebraic over an extension of $\KK$ of transcendence degree at most $1$, then $x\in \KK$.}
 \end{enumerate}
-In words: such a solution cannot be written with one new transcendental function, unless it did not need it. Propositions~\ref{prop:key-order} and~\ref{prop:key} below prove this property for the quantiles.
+In words: if such a solution can be written with one new transcendental function, it can be written without it. Propositions~\ref{prop:key-order} and~\ref{prop:key} below prove this property for the quantiles.
 
 \begin{lemma}\label{lem:steps}
 Let $\KK_i\subset \KK_{i+1}$ be as in one of the steps \textup{(a)}, \textup{(b)}, \textup{(c)}, and let $x$ be a solution of an equation with the property \textup{(P)}. If $x$ is algebraic over $\KK_{i+1}$, then $x$ is algebraic over $\KK_i$.
@@ -570,7 +561,7 @@ Let $a\in \FF$, $a\ne0$.
 Over a finite value of $\theta$, the left side has a pole of order at most $1$, and as $\theta\to\infty$ it is $O(1/\theta)$. If $Q$ had a pole, $\partial Q$ would have a pole of order larger than $1$ over a finite value of $\theta$, or $\theta\,\partial Q$ would be unbounded as $\theta\to\infty$. So $Q$ has no pole, $Q\in \KK$, and $w=-j\theta+(p-1)\,\partial a/a$ and $\partial y_j/y_j=-(p-1)\,\partial a/a$.
 \begin{itemize}
 \item If $j\ge2$, let $z=y_{j-1}/y_j$. As $y_j=(\partial-\theta+(p-1)\,\partial a/a)\,y_{j-1}$, we get $\partial z=1+\theta z$, that is $D_{-1}z=1$, against~(2).
-\item If $j=1$, let $z=\partial a/a$. Then $\partial z/z=-p\,z$. Since $S(a)$ is a polynomial of degree $2$ in $\theta$, $a$ has neither zero nor pole over the finite values of $\theta$, so there $z$ has at most a pole of order less than $1$. If $z$ had a zero or a pole there, $\partial z/z$ would have a pole of order exactly $1$, and $-p\,z$ would not. So $z$ has neither zero nor pole over the finite values of $\theta$. As $\theta\to\infty$, $a$ or $1/a$ grows like a power of $\theta$, so $z$ has a zero. Thus $z$ has a zero and no pole, which is impossible by $(\ast)$.
+\item If $j=1$, let $z=\partial a/a$. Then $\partial z/z=-p\,z$. Since $S(a)$ is a polynomial of degree $2$ in $\theta$, $a$ has neither zero nor pole over the finite values of $\theta$, so there $z$ has at most a pole of order less than $1$. If $z$ had a zero or a pole there, $\partial z/z$ would have a pole of order exactly $1$, and $-p\,z$ would not. So $z$ has neither zero nor pole over the finite values of $\theta$. As $\theta\to\infty$, $a$ or $1/a$ grows like a power of $\theta$, so $z$ has a zero. Thus $z$ has a zero and no pole, which is impossible by $(\ast)$.\qedhere
 \end{itemize}
 \end{proof}
 
@@ -582,7 +573,7 @@ In this section the density $f=x^{p-1}e^{S(x)}$ of~\eqref{eq:class} is fixed, an
 
 Let $D=\mathrm d/\mathrm d\alpha$, $x=x_\alpha$ and $y=Dx$. By the definition of the quantile, $y\,f(x)$ is a nonzero constant. Taking the logarithmic derivative,
 \begin{equation}\label{eq:order-ode}
-\frac{Dy}y=-\ell(x)\,y,\qquad \ell(x)=\frac{f'(x)}{f(x)}=\frac{p-1}x+S'(x).
+\frac{Dy}y=-\ell(x)\,y,\qquad \ell(x)\triangleq\frac{f'(x)}{f(x)}=\frac{p-1}x+S'(x).
 \end{equation}
 The coefficients of $\ell$ are constants. Let $r\ge1$ and $-q\le-1$ be the highest and the lowest exponents in $S$. By~\eqref{eq:order-ode}, all the derivatives of $x$ are rational functions of $x$ and $y$.
 
@@ -661,12 +652,12 @@ In this section the order $\alpha$ is fixed, and the density depends on a parame
 
 Let $f$ be as in~\eqref{eq:class}, and let $S=\sum_is_i(\omega)x^i$. We denote by $r\ge1$ the highest exponent in $S$, and by $-q\le-1$ the lowest one. Let $\KK_0=\mathbb C(\omega)$, so that $\overline{\KK_0}$ is the field of the algebraic functions of $\omega$ (on some interval where the functions considered are analytic). Let $\mathcal A=\overline{\KK_0}[x,x^{-1}]$ be the set of the polynomials in $x$ and $1/x$ with coefficients in $\overline{\KK_0}$. The functions
 \[
-\ell_x=\frac1f\,\frac{\partial f}{\partial x}=\frac{p-1}x+\frac{\partial S}{\partial x},\qquad
-\ell_\omega=\frac1f\,\frac{\partial f}{\partial\omega}=\frac{\partial S}{\partial\omega}
+\ell_x\triangleq\frac1f\,\frac{\partial f}{\partial x}=\frac{p-1}x+\frac{\partial S}{\partial x},\qquad
+\ell_\omega\triangleq\frac1f\,\frac{\partial f}{\partial\omega}=\frac{\partial S}{\partial\omega}
 \]
 are in $\mathcal A$. So are the functions $\gamma_j=\frac1f\,\partial_\omega^jf$, where $\partial_\omega=\partial/\partial\omega$. Let $e_1<e_2$ be the end points of $I$ and
 \begin{equation}\label{eq:Gdef}
-G(x,\omega)=\int_{e_1}^xf(s,\omega)\dd s-\alpha\int_{e_1}^{e_2}f(s,\omega)\dd s ,\qquad\text{so that}\qquad G(x_\alpha(\omega),\omega)=0 .
+G(x,\omega)\triangleq\int_{e_1}^xf(s,\omega)\dd s-\alpha\int_{e_1}^{e_2}f(s,\omega)\dd s ,\qquad\text{so that}\qquad G(x_\alpha(\omega),\omega)=0 .
 \end{equation}
 
 \begin{lemma}\label{lem:linear}
@@ -685,7 +676,7 @@ where $\beta$ is a combination of the values of $Rf$ at $e_1$ and $e_2$. The val
 
 Let $x=x(\omega)$ be a function such that $G(x(\omega),\omega)=0$, let $D=\mathrm d/\mathrm d\omega$ and
 \begin{equation}\label{eq:Lambda}
-\Lambda=\frac{D\big(f(x(\omega),\omega)\big)}{f(x(\omega),\omega)}=\ell_\omega(x)+\ell_x(x)\,Dx .
+\Lambda\triangleq\frac{D\big(f(x(\omega),\omega)\big)}{f(x(\omega),\omega)}=\ell_\omega(x)+\ell_x(x)\,Dx .
 \end{equation}
 Let $g_j(\omega)$ be the value of $\frac1f\partial_\omega^jG$ at $x=x(\omega)$. Then $g_0=0$. Differentiating the product $g_j\,f(x(\omega),\omega)$ and using Lemma~\ref{lem:linear}, we get
 \begin{equation}\label{eq:ode}
@@ -710,7 +701,7 @@ So (I) corresponds to $x$ near $\infty$ or near $0$, where $S$ is infinite, and 
 \begin{lemma}\label{lem:formal}
 There is a nonzero $H\in\mathcal H$ such that $\partial_xH+\ell_xH=1$; in case \textup{(II)} we choose $H=(x-x_0)+\cdots$. Moreover
 \[
-Y:=\sum_{j=0}^na_j(\partial_\omega+\ell_\omega)^jH-R
+Y\triangleq\sum_{j=0}^na_j(\partial_\omega+\ell_\omega)^jH-R
 \]
 satisfies $\partial_xY+\ell_xY=0$, and in case \textup{(I)}, $Y=0$.
 \end{lemma}
@@ -825,7 +816,7 @@ Let $\mathcal E(x,\omega)$ and $\mathcal M(\omega)$ be the two functions of Lemm
 So $x(\omega)$ is an algebraic function without zero, pole or branch point in $\Omega$. Then $x(\omega^e)$ is a rational function of $\omega$ for some $e\ge1$, whose only zeros and poles are $0$ and $\infty$, and $x=A\,\omega^\nu$.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:noformula} and of Theorem~\ref{thm:iv}, part (ii)}\label{subsec:proofs}
+\subsection{Proof of Theorem~\ref{thm:noformula}, of Theorem~\ref{thm:iv}, part (ii), and of Corollary~\ref{cor:iv-order}}\label{subsec:proofs}
 
 \emph{Proof of Theorem~\ref{thm:noformula}.} The function $X=X_{p,\alpha}(\omega)$ is the quantile of $\GIG(p,\omega,\omega)$, whose density is proportional to $x^{p-1}e^{-\omega(x+1/x)/2}$. This is of the form~\eqref{eq:class}, with $s_1=s_{-1}=-\frac\omega2$. If $X$ is explicit on some interval, it is algebraic by Theorem~\ref{thm:general}, and $X=A\,\omega^\nu$ by Proposition~\ref{prop:algebraic}. As $\omega\to\infty$ the distribution concentrates at the maximum $x=1$ of $-(x+1/x)$, so $X\to1$. Hence $X=1$ for all $\omega>0$, which means that
 \[
@@ -833,11 +824,23 @@ So $x(\omega)$ is an algebraic function without zero, pole or branch point in $\
 \]
 If $p>0$, the left side is bounded as $\omega\to0$ and the integral on the right side tends to $\infty$, a contradiction. The case $p<0$ is the same after the change of variable $x\mapsto1/x$. So $p=0$, and by the same change of variable the left side is half of the integral on the right: $\alpha=\frac12$. This proves (ii). Conversely, for $p=0$ this shows that $X_{0,1/2}=1$, which is (i) by~\eqref{eq:scale}. \qed
 
-\emph{Proof of Theorem~\ref{thm:iv}, part} (ii). For $k>0$ we have $\bar c=c$, so by~\eqref{eq:iv-X} the function $\mathcal X:=v(k,c)^2/(2k)$ is equal to $X_{1/2,c}(\frac k2)$. So by Theorem~\ref{thm:noformula}, $v(k,c)$ is not an explicit function of $k$ on any interval contained in $(0,\infty)$.
+\emph{Proof of Theorem~\ref{thm:iv}, part} (ii). For $k>0$ we have $\bar c=c$, so by~\eqref{eq:iv-X} the function $\mathcal X\triangleq v(k,c)^2/(2k)$ is equal to $X_{1/2,c}(\frac k2)$. So by Theorem~\ref{thm:noformula}, $v(k,c)$ is not an explicit function of $k$ on any interval contained in $(0,\infty)$.
 
 For fixed $c$, the function $v(k,c)$ is analytic in $k$ on the whole interval $e^k>1-c$, by the implicit function theorem, because the right side of~\eqref{eq:bs} is an analytic function of $(k,v)$ with a positive derivative in $v$. So $\mathcal X$, as a function of $\omega=\frac k2$, satisfies the equation~\eqref{eq:ode} of the distribution $\GIG(\frac12,\omega,\omega)$ also for $k<0$. If $v(\cdot,c)$ were explicit on some interval contained in $(-\infty,0)$, the proof of Theorem~\ref{thm:general}, which only uses~\eqref{eq:ode}, would show that $\mathcal X$ is algebraic there, hence everywhere by analytic continuation of the algebraic relation, against the case $k>0$.
 
 Finally, one can use the strike $K$ as variable instead of $k$: since $K=Fe^k$ and $k=\log(K/F)$, a function is explicit in $K$ if and only if it is explicit in $k$. \qed
+
+\emph{Proof of Corollary~\ref{cor:iv-order}.} In the price variable, $v_c=1/\phi(d_1)$, where $d_{1,2}=-k/v\pm v/2$ and $\phi=\Phi'$. Differentiation gives
+\[
+v^3 v_{cc}=\big(v^4/4-k^2\big)v_c^2 .
+\]
+In the strike variable, $\partial_k c_k(v)=-e^k\Phi(d_2)$ at fixed $v$. As $\phi(d_1)=e^k\phi(d_2)$, implicit differentiation gives $v_k=\Phi(d_2)/\phi(d_2)$. The derivative of $\Phi(t)/\phi(t)$ is $1+t\Phi(t)/\phi(t)$. Thus
+\[
+v_{kk}=
+\left(1+\left(-\frac{k}{v}-\frac v2\right)v_k\right)
+\left(-\frac1v+\left(\frac{k}{v^2}-\frac12\right)v_k\right).
+\]
+Since $v>0$, clearing denominators gives the required equation. An equation of order zero or one would give an explicit function in the sense of Definition~\ref{def:explicit}, contrary to Theorem~\ref{thm:iv}. \qed
 
 \section{The Gamma Distribution}\label{sec:gamma}
 
@@ -870,7 +873,7 @@ As $P_d\ne0$, this requires $d\ge1$, and $h$ satisfies an algebraic differential
 
 This section proves Theorem~\ref{thm:iv-bounds}. It is elementary, and independent of the previous sections, except for the simple relation~\eqref{eq:parity}. Let $\phi=\Phi'$ be the density of the standard normal distribution, and let
 \[
-M(t)=\frac{\Phi(-t)}{\phi(t)},\qquad t\in\mathbb R,
+M(t)\triangleq\frac{\Phi(-t)}{\phi(t)},\qquad t\in\mathbb R,
 \]
 be the \emph{Mills ratio}. It is positive, and $M'(t)=t\,M(t)-1$, because $\phi'(t)=-t\,\phi(t)$.
 
@@ -923,6 +926,8 @@ where a prime denotes the derivative in $v$. By~\eqref{eq:bs}, $c_k=\Phi(a)-e^k\
 c_k(v)=\phi(a)\,\big(M(-a)-M(b)\big),\qquad 1-c_k(v)=\phi(a)\,\big(M(a)+M(b)\big).
 \end{equation}
 Moreover $c_k'(v)=\phi(a)\,a'+e^k\,\phi(b)\,b'=\phi(a)\,(a'+b')=\phi(a)$, which is~\eqref{eq:vega}.
+
+The next proposition is known: the concavity was proved by Choi, Huh, and Su~\cite{ChoiHuhSu2024}, and both parts by Le~Floc'h~\cite{LeFloch2026}. We give a short proof with the Mills ratio, because its formulas~\eqref{eq:m1m2} are used again below.
 
 \begin{proposition}\label{prop:concave}
 On $(0,\infty)$, the function $v\mapsto\log c_k(v)$ is strictly concave, and the function $v\mapsto-\log\big(1-c_k(v)\big)$ is strictly convex.
@@ -987,30 +992,30 @@ and the bracket is $m_1'm_2'\,\Big(\!-\frac{c_k(w)}{m_1}+\frac{1-c_k(w)}{m_2}\Bi
 
 \section{An Exact Formula with Integrals for the Median}\label{sec:exact}
 
-This section and the next one are about the median of the generalized inverse Gaussian distribution. We begin with an exact formula.
+This section and the next one are about the median of the generalized inverse Gaussian distribution.
 
 \subsection{The formula}\label{subsec:thm-exact}
 
-An integral in which the parameters appear in the integrand is not one of the operations allowed in Section~\ref{subsec:main}. With such integrals, exact formulas exist, and this is not new: Schadner~\cite{Schadner2026b} gave integral formulas for the quantiles of many distributions, including the gamma and the generalized inverse Gaussian distributions, and for the implied volatility. In these formulas the integral is taken along an infinite path in the complex plane. For the median we give a formula on a circle, whose centre and radius are explicit.
+An integral in which the parameters appear in the integrand is not one of the operations allowed in Section~\ref{subsec:main}. With such integrals, exact formulas are known: Schadner~\cite{Schadner2026b} gave integral formulas for the quantiles of many distributions, including the gamma and the generalized inverse Gaussian distributions, and for the implied volatility. They come from integrals along unbounded contours in the complex plane. For the median we give a formula on a circle, whose center and radius are explicit.
 
 \begin{mainresult}
 \begin{theorem}[Integral formula for the median]\label{thm:exact}
 Let $X\sim\GIG(p,a,b)$ with $p>0$, $a>0$ and $b\ge0$; the case $b=0$ is the gamma distribution. Let $f$ be its density~\eqref{eq:density} and $F_X(x)=\int_0^xf(s)\dd s$ its distribution function, which is also defined for complex $x$ with $\operatorname{Re}x>0$. For $q\in\mathbb R$ put
 \begin{equation}\label{eq:T}
-\psi(q)=\frac{q+\sqrt{q^2+ab}}a .
+\psi(q)\triangleq\frac{q+\sqrt{q^2+ab}}a .
 \end{equation}
 Let $\mathcal C$ be the circle in the complex plane which has the segment from $\psi(p-1)$ to $\psi(p+\frac12)$ as a diameter. The median of $X$ is
 \begin{equation}\label{eq:exact}
 m=\oint_{\mathcal C}\frac{x\dd x}{F_X(x)-\frac12}\bigg/\oint_{\mathcal C}\frac{\mathrm dx}{F_X(x)-\frac12}
 =x_{\mathcal C}+\varrho\;\frac{\displaystyle\int_0^\pi\operatorname{Re}\frac{e^{2i\vartheta}}{F_X(x_{\mathcal C}+\varrho e^{i\vartheta})-\frac12}\dd\vartheta}{\displaystyle\int_0^\pi\operatorname{Re}\frac{e^{i\vartheta}}{F_X(x_{\mathcal C}+\varrho e^{i\vartheta})-\frac12}\dd\vartheta},
 \end{equation}
-where $x_{\mathcal C}$ and $\varrho$ are the centre and the radius of $\mathcal C$.
+where $x_{\mathcal C}$ and $\varrho$ are the center and the radius of $\mathcal C$.
 \end{theorem}
 \end{mainresult}
 
 The case $p<0$ follows from $1/X\sim\GIG(-p,b,a)$. The point $\psi(p-1)$ is the mode, by~\eqref{eq:mean}. For the inverse Gaussian distribution a simpler circle can be used, and only $\Phi$ and elementary functions appear. Let $u=\lambda/\mu$ and
 \begin{equation}\label{eq:G}
-G_u(z)=\Phi\Big(\frac{z-u}{\sqrt z}\Big)-e^{2u}\,\Phi\Big(-\frac{z+u}{\sqrt z}\Big)-\frac12 ;
+G_u(z)\triangleq\Phi\Big(\frac{z-u}{\sqrt z}\Big)-e^{2u}\,\Phi\Big(-\frac{z+u}{\sqrt z}\Big)-\frac12 ;
 \end{equation}
 then the median of $\IG(\mu,\lambda)$ is
 \begin{equation}\label{eq:exact-ig}
@@ -1022,21 +1027,21 @@ z_\vartheta=u+\frac{1+e^{i\vartheta}}2 .
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=.97\textwidth]{figures/fig_circle.pdf}
-\caption{The integral formula. Colours give the argument of the function in the complex plane: at a zero all the colours meet. Left: $F_X-\frac12$ for the gamma distribution with shape $3$. Right: $G_u$ for the inverse Gaussian distribution with $u=\lambda/\mu=1$. The circle encloses one zero only, and this zero gives the median.}
+\caption{The integral formula. Colors give the argument of the function in the complex plane: at a zero all the colors meet. White curves: level lines of the modulus. Left: $F_X-\frac12$ for the gamma distribution with shape $3$. Right: $G_u$ for the inverse Gaussian distribution with $u=\lambda/\mu=1$. The circle encloses one zero only, and this zero gives the median.}
 \label{fig:circle}
 \end{figure}
 
-The integrand contains the distribution function $F_X$, which is itself an integral if $p\ne\pm\frac12$. This cannot be avoided. Let $h(s,\omega)$ be a holonomic function of the two variables; for example, a product of algebraic functions and of exponentials of rational functions. By a theorem of Zeilberger~\cite{Zeilberger1990}, an integral $\int_\gamma h(s,\omega)\dd s$ over a fixed path satisfies a linear differential equation in $\omega$ with polynomial coefficients, provided that one can differentiate under the integral sign and that the boundary terms vanish. So it is explicit, and by Theorem~\ref{thm:noformula} it is not equal to $X_{p,\alpha}$ if $p\ne0$: a single integral of this type never gives the median. Such integrals must be nested, as in~\eqref{eq:exact}.
+The integrand contains the distribution function $F_X$, which is itself an integral if $p\ne\pm\frac12$. A single integral is not enough. Let $h(s,\omega)$ be a holonomic function of the two variables; for example, a product of algebraic functions and of exponentials of rational functions. By a theorem of Zeilberger~\cite{Zeilberger1990}, an integral $\int_\gamma h(s,\omega)\dd s$ over a fixed path satisfies a linear differential equation in $\omega$ with polynomial coefficients, provided that one can differentiate under the integral sign and that the boundary terms vanish. So it is explicit, and by Theorem~\ref{thm:noformula} it is not equal to $X_{p,\alpha}$ if $p\ne0$.
 
-Integral formulas like~\eqref{eq:exact} go back to Delves and Lyness~\cite{DelvesLyness1967} and Burniston and Siewert~\cite{BurnistonSiewert1973}; Ullisch~\cite{Ullisch2020} solved the geometric goat problem with a quotient like~\eqref{eq:exact}. What is new here is the explicit circle around the median. By~\eqref{eq:schadner}, formula~\eqref{eq:exact-ig} also gives the implied volatility for every strike $K\ne F$ and the relative price $\bar c=\frac12$: $v^2=4z$, with $u=\frac{|k|}2$.
+Integral formulas like~\eqref{eq:exact} go back to Delves and Lyness~\cite{DelvesLyness1967} and Burniston and Siewert~\cite{BurnistonSiewert1973}; Ullisch~\cite{Ullisch2020} solved the geometric goat problem with a quotient like~\eqref{eq:exact}. The explicit circle around the median is new. By~\eqref{eq:schadner}, formula~\eqref{eq:exact-ig} also gives the implied volatility for every strike $K\ne F$ and the relative price $\bar c=\frac12$: $v^2=4z$, with $u=\frac{|k|}2$.
 
-\emph{The idea.} If $H$ is an analytic function with a single zero $m$ in a disc, bounded by the circle $\mathcal C$, then Cauchy's formula shows that the integrals of $x/H(x)$ and of $1/H(x)$ on $\mathcal C$ are proportional to $m$ and to $1$, with the same factor. So their quotient is $m$ (Appendix~\ref{app:cauchy}). The difficulty is to prove that the circle contains the median and no other zero of $F_X-\frac12$, for all the values of the parameters. For this we show that the median is between two explicit points, and that the density has a positive real part in the disc.
+\emph{The idea.} If $H$ is an analytic function with a single zero $m$ in a disk, bounded by the circle $\mathcal C$, then Cauchy's formula shows that the integrals of $x/H(x)$ and of $1/H(x)$ on $\mathcal C$ are proportional to $m$ and to $1$, with the same factor. So their quotient is $m$ (Appendix~\ref{app:cauchy}). The difficulty is to prove that the circle contains the median and no other zero of $F_X-\frac12$, for all the values of the parameters. For this we show that the median is between two explicit points, and that the density has a positive real part in the disk.
 
 \subsection{Notation}
 
 In this section $p>0$, $a>0$ and $b\ge0$, and we put $A=\frac a2$, $B=\frac b2$ and
 \[
-\varphi(x)=Ax-\frac Bx .
+\varphi(x)\triangleq Ax-\frac Bx .
 \]
 The function $\varphi$ is increasing on $(0,\infty)$, and $\varphi(\psi(q))=q$ whenever $\psi(q)>0$. For $b=0$ we have $\psi(q)=\max(q,0)/A$.
 
@@ -1070,9 +1075,9 @@ h'(s_0+t)+h'(s_0-t)=\frac{6A\,t^4}{s_0^2-t^2}+3B\Big(\frac1{(s_0+t)^4}+\frac1{(s
 because the sum of the first two fractions in the bracket is at least $2(s_0^2-t^2)^{-2}$. So $h(s_0+t)>h(s_0-t)$ for $0<t<s_0$, and $\PP(\Xi>s_0)>\PP(\Xi<s_0)$.
 \end{proof}
 
-\subsection{The density on the disc}\label{subsec:disc}
+\subsection{The density on the disk}\label{subsec:disc}
 
-Let $x_0=\psi(p-1)$, $x_1=\psi(p+\frac12)$, and let $\Delta$ be the open disc with diameter $(x_0,x_1)$. By Proposition~\ref{prop:loc}, $m\in\Delta$. The density~\eqref{eq:density} extends to an analytic function for $\operatorname{Re}x>0$.
+Let $x_0=\psi(p-1)$, $x_1=\psi(p+\frac12)$, and let $\Delta$ be the open disk with diameter $(x_0,x_1)$. By Proposition~\ref{prop:loc}, $m\in\Delta$. The density~\eqref{eq:density} extends to an analytic function for $\operatorname{Re}x>0$.
 
 \begin{lemma}\label{lem:arg}
 We have $|\arg f(x)|<\frac\pi2$ for all $x\in\Delta$.
@@ -1097,7 +1102,7 @@ The second inequality holds because $|x|\le x_1$, and the third one because $\va
 \subsection{Proof of Theorem~\ref{thm:exact}}\label{subsec:proof-exact}
 
 \begin{lemma}\label{lem:disc}
-Let $\Delta$ be an open disc centred on the real axis, and let $H$ be analytic in $\Delta$ and continuous on $\overline\Delta$, with $\operatorname{Re}H'>0$ in $\Delta$ and $H(m)=0$ for some $m\in\Delta$. Then $m$ is the only zero of $H$ in $\overline\Delta$, and the function $\mathcal K(x)=(x-m)/H(x)$, with $\mathcal K(m)=1/H'(m)$, is analytic in $\Delta$ and continuous on $\overline\Delta$, with a positive real part.
+Let $\Delta$ be an open disk centered on the real axis, and let $H$ be analytic in $\Delta$ and continuous on $\overline\Delta$, with $\operatorname{Re}H'>0$ in $\Delta$ and $H(m)=0$ for some $m\in\Delta$. Then $m$ is the only zero of $H$ in $\overline\Delta$, and the function $\mathcal K(x)=(x-m)/H(x)$, with $\mathcal K(m)=1/H'(m)$, is analytic in $\Delta$ and continuous on $\overline\Delta$, with a positive real part.
 \end{lemma}
 
 \begin{proof}
@@ -1108,7 +1113,7 @@ For $x\in\overline\Delta$, $x\ne m$, the segment from $m$ to $x$ is in $\Delta$,
 has a positive real part. So it is not zero, and its inverse $\mathcal K(x)$ also has a positive real part.
 \end{proof}
 
-By Lemma~\ref{lem:arg}, Lemma~\ref{lem:disc} applies to $H=F_X-\frac12$ on the disc $\Delta$ of Section~\ref{subsec:disc}, whose boundary is $\mathcal C$. (If $b=0$ and $p\le1$, then $0\in\mathcal C$, and $H$ is continuous at $0$.) Since $1/H(x)=\mathcal K(x)/(x-m)$, Cauchy's formula gives
+By Lemma~\ref{lem:arg}, Lemma~\ref{lem:disc} applies to $H=F_X-\frac12$ on the disk $\Delta$ of Section~\ref{subsec:disc}, whose boundary is $\mathcal C$. (If $b=0$ and $p\le1$, then $0\in\mathcal C$, and $H$ is continuous at $0$.) Since $1/H(x)=\mathcal K(x)/(x-m)$, Cauchy's formula gives
 \[
 \oint_{\mathcal C}\frac{x\dd x}{H(x)}=2\pi i\,m\,\mathcal K(m),\qquad \oint_{\mathcal C}\frac{\mathrm dx}{H(x)}=2\pi i\,\mathcal K(m),
 \]
@@ -1122,7 +1127,7 @@ Let $X\sim\IG(\mu,\lambda)$, $u=\lambda/\mu$ and $Z=\lambda/X$. Then $Z\sim\GIG(
 \end{equation}
 So the median of $X$ is $m=\lambda/z_*$, where $z_*$ is the real zero of $G_u$. By~\eqref{eq:ig-bounds}, which is proved in Section~\ref{sec:bounds} independently of the present one, $u<z_*<u+1$.
 
-The derivative of $G_u$ is the density of $Z$, given by~\eqref{eq:density} with $p=\frac12$, $a=1$ and $b=u^2$. In the disc $\Delta'$ with diameter $(u,u+1)$ we have $u<|z|<u+1$, so $0<\varphi(|z|)<\varphi(u+1)=\frac{2u+1}{2(u+1)}$, and $\sin\chi\le\frac1{2u+1}$ for $\chi=|\arg z|$. By~\eqref{eq:arg},
+The derivative of $G_u$ is the density of $Z$, given by~\eqref{eq:density} with $p=\frac12$, $a=1$ and $b=u^2$. In the disk $\Delta'$ with diameter $(u,u+1)$ we have $u<|z|<u+1$, so $0<\varphi(|z|)<\varphi(u+1)=\frac{2u+1}{2(u+1)}$, and $\sin\chi\le\frac1{2u+1}$ for $\chi=|\arg z|$. By~\eqref{eq:arg},
 \[
 |\arg G_u'(z)|\le\frac\chi2+\varphi(|z|)\sin\chi\le\frac\pi4+\frac1{2(u+1)}<\frac\pi2 ,\qquad z\in\Delta' .
 \]
@@ -1130,14 +1135,14 @@ So Lemma~\ref{lem:disc} applies to $G_u$ on $\Delta'$, and~\eqref{eq:exact-ig} i
 
 \section{Explicit Bounds for the Median}\label{sec:bounds}
 
-The median has no explicit formula, but it can be enclosed between two explicit functions, which are as close to each other as one wants. The bounds below depend on an integer $n\ge0$: a larger $n$ gives a smaller interval, and requires more computation.
+The median can be enclosed between two explicit functions, which are as close to each other as one wants. The bounds below depend on an integer $n\ge0$: a larger $n$ gives a smaller interval, and requires more computation.
 
 \subsection{Chord and tangent}\label{subsec:chord}
 
 Let $G$ be an increasing function with derivative $g>0$, and let $x_0^-<x_0^+$ be two points such that $G(x_0^-)<0<G(x_0^+)$. In the applications $G=F_X-\frac12$ for a distribution function $F_X$. So its zero is the median, and $x_0^-$ and $x_0^+$ are a first lower bound and a first upper bound of the median, which are known in advance. Each step replaces them by closer bounds: for $n\ge1$ we define
 \begin{equation}\label{eq:steps}
-x_n^+=\frac{x_{n-1}^-\,G(x_{n-1}^+)-x_{n-1}^+\,G(x_{n-1}^-)}{G(x_{n-1}^+)-G(x_{n-1}^-)},\qquad
-x_n^-=\max\Big(x_{n-1}^-,\;x_n^+-\frac{G(x_n^+)}{g(x_n^+)}\Big) .
+x_n^+\triangleq\frac{x_{n-1}^-\,G(x_{n-1}^+)-x_{n-1}^+\,G(x_{n-1}^-)}{G(x_{n-1}^+)-G(x_{n-1}^-)},\qquad
+x_n^-\triangleq\max\Big(x_{n-1}^-,\;x_n^+-\frac{G(x_n^+)}{g(x_n^+)}\Big) .
 \end{equation}
 The point $x_n^+$ is the zero of the chord of the graph of $G$ between $x_{n-1}^-$ and $x_{n-1}^+$, and the other point is the zero of the tangent at $x_n^+$. If $G$ is concave, they are on the two sides of the zero of $G$ (Figure~\ref{fig:error}, left). Each step requires two new values of $G$ and one value of $g$.
 
@@ -1152,12 +1157,12 @@ The point $x_n^+$ is the zero of the chord of the graph of $G$ between $x_{n-1}^
 
 We begin with the inverse Gaussian distribution. In this case the function $G$ contains only $\Phi$ and elementary functions, and the first interval is given by rational functions of $\mu$ and $\lambda$. For $\beta>0$ and $u>0$ let
 \begin{equation}\label{eq:rho}
-\rho_\beta(u)=\frac12-\frac{\frac12-\kappa}{1+\beta u},\qquad \kappa=\Phi^{-1}(\tfrac34)^2=0.4549\dots
+\rho_\beta(u)\triangleq\frac12-\frac{\frac12-\kappa}{1+\beta u},\qquad \kappa\triangleq\Phi^{-1}(\tfrac34)^2=0.4549\dots
 \end{equation}
 Two values of $\beta$ are used:
 \begin{equation}\label{eq:constants}
-\beta_-=24\big(\tfrac12-\kappa\big)=1.0815\dots,\qquad
-\beta_+=\frac{1}{\frac12-\kappa}\Big(\frac{\sqrt\kappa}{2\,\Phi'(\sqrt\kappa)}-1\Big)=1.3595\dots
+\beta_-\triangleq24\big(\tfrac12-\kappa\big)=1.0815\dots,\qquad
+\beta_+\triangleq\frac{1}{\frac12-\kappa}\Big(\frac{\sqrt\kappa}{2\,\Phi'(\sqrt\kappa)}-1\Big)=1.3595\dots
 \end{equation}
 
 \begin{mainresult}
@@ -1201,7 +1206,7 @@ let $x_n^-$ and $x_n^+$ be the points given by $n$ steps~\eqref{eq:steps} of the
 \end{theorem}
 \end{mainresult}
 
-For fixed $p$ and $n$ the bounds are explicit functions of $a$ and $b$ (see the end of Section~\ref{subsec:proof-gig}). So no explicit function is equal to the median, but explicit functions approximate it as well as one wants. For $p<0$ one uses $1/X\sim\GIG(-p,b,a)$.
+For fixed $p$ and $n$ the bounds are explicit functions of $a$ and $b$ (see the end of Section~\ref{subsec:proof-gig}). For $p<0$ one uses $1/X\sim\GIG(-p,b,a)$.
 
 \subsection{Proof for the whole family}\label{subsec:proof-gig}
 
@@ -1251,7 +1256,7 @@ z=u+\rho(u),\qquad y=2\sqrt z,\qquad s=\frac{z-u}{\sqrt z}=\frac\rho{\sqrt z},\q
 \]
 Then $s+t=y$ and $t^2-s^2=4u$, so $e^{2u}\phi(t)=\phi(s)$. By~\eqref{eq:cdfZ},
 \[
-\Delta(u):=-G_u(z)=\Phi(-s)+\phi(s)M(t)-\tfrac12 ,
+\Delta(u)\triangleq-G_u(z)=\Phi(-s)+\phi(s)M(t)-\tfrac12 ,
 \]
 and $\Delta(u)>0$ if and only if $z<z_*$, that is $\rho<r$. A prime denotes a derivative in $u$. Since $tt'-ss'=2$,
 \begin{equation}\label{eq:Delta}
@@ -1310,7 +1315,7 @@ So $\psi(\frac16)<z_0^-<z_*<z_0^+<\psi(\frac12)$, and Lemma~\ref{lem:step} appli
 
 \section{Illustrations}\label{sec:illus}
 
-The figures and the numbers of this section illustrate the results. They were computed with high precision, and they are not used in the proofs. The \emph{gap} between a lower and an upper bound is the ratio of the two bounds minus $1$; it is given in percent.
+The numbers of this section were computed with high precision. They are not used in the proofs. The \emph{gap} between a lower and an upper bound is the ratio of the two bounds minus $1$; it is given in percent.
 
 \subsection{The implied volatility}\label{subsec:illus-iv}
 
@@ -1323,10 +1328,10 @@ The figures and the numbers of this section illustrate the results. They were co
 
 Consider first the strike $K=1.2\,F$ and the price $c=0.05$. The first point is $w_0=0.19988$, and Table~\ref{tab:steps} gives the bounds after $n$ evaluations of the price. Two evaluations give four exact decimals, and three evaluations give sixteen.
 
-Figure~\ref{fig:iv} shows what happens for the other prices and for the other strikes.
+Figure~\ref{fig:iv} shows the gap for the other prices and the other strikes.
 \begin{itemize}
 \item \emph{All prices.} The bounds are closer for large prices than for small prices. On the left, for $n=1$, the bounds of Choi, Huh, and Su are closer than ours, except for very small prices. For $n=2$ ours are closer, except in a small interval near $c=0.17$, where those of Choi, Huh, and Su are almost exact.
-\item \emph{All strikes.} On the right, the curves are almost horizontal when $K$ tends to $F$, and they decrease for large strikes. So the precision does not depend much on the strike, and it is the worst for $K$ close to $F$ and extremely small prices. Over all strikes and all prices, the largest gaps that we have found are $2.1\,\%$, $0.97\cdot10^{-3}\,\%$ and $6.4\cdot10^{-14}\,\%$ for $n=2,3,4$. For $n=1$ the gap can approach $100\,\%$, but only for extremely small prices. If the relative price $\bar c$ is at least $0.1\,\%$, the largest gaps are $39\,\%$, $0.43\,\%$ and $1.2\cdot10^{-6}\,\%$ for $n=1,2,3$.
+\item \emph{All strikes.} On the right, the curves are almost horizontal when $K$ tends to $F$, and they decrease for large strikes. The largest gaps are for $K$ close to $F$ and extremely small prices. Over all strikes and all prices, the largest gaps that we have found are $2.1\,\%$, $0.97\cdot10^{-3}\,\%$ and $6.4\cdot10^{-14}\,\%$ for $n=2,3,4$. For $n=1$ the gap can approach $100\,\%$, but only for extremely small prices. If the relative price $\bar c$ is at least $0.1\,\%$, the largest gaps are about $41\,\%$, $0.48\,\%$ and $1.8\cdot10^{-6}\,\%$ for $n=1,2,3$.
 \end{itemize}
 
 \subsection{Convergence when $n$ increases}\label{subsec:conv}
@@ -1365,15 +1370,15 @@ $3$ & \multicolumn{2}{l}{the first $33$ decimals are the same} & $3.5\cdot10^{-3
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=.97\textwidth]{figures/fig_convergence.pdf}
-\caption{Gap between the two bounds after $n$ steps, in percent (logarithmic scale). In both panels, the solid blue lines are our bounds and the orange lines are the known bounds, which do not depend on $n$. Right: our method is started from two different intervals, the one of Chen and Rubin and the one of Lyon. Dashed: bisection from the first interval, with the same number of evaluations.}
+\caption{Gap between the two bounds after $n$ steps, in percent (logarithmic scale). In both panels, the solid blue lines are our bounds and the orange lines are the known bounds, which do not depend on $n$. Left: Tehranchi~\cite{Tehranchi2016} (dotted), Choi, Huh, and Su~\cite{ChoiHuhSu2024} (solid). Right: Lyon~\eqref{eq:lyon} (dotted), and the best of the known bounds, that is $p-\frac13$, \eqref{eq:gamma-upper} and~\eqref{eq:lyon} (solid). Our method is started from two different intervals, the one of Chen and Rubin and the one given by the best of the known bounds. Dashed: bisection from the first interval, with the same number of evaluations.}
 \label{fig:convergence}
 \end{figure}
 
-In the three examples of Table~\ref{tab:steps}, the number of exact digits is multiplied by about three at each step. For the inverse Gaussian distribution one passes from $2$ digits to $6$, then $19$, then $60$. For this distribution the last column holds for all the parameters $\mu$ and $\lambda$, and it is not far from the truth: the largest gaps over all values of $\lambda/\mu$ are approximately $2.6\cdot10^{-3}$, $6.1\cdot10^{-7}$, $4.1\cdot10^{-20}$ and $1.3\cdot10^{-59}$ for $n=0,1,2,3$. They are attained for $\lambda/\mu$ between $0.3$ and $0.5$, and the gap tends to zero when $\lambda/\mu$ tends to $0$ or to $\infty$ (Figure~\ref{fig:error}, right).
+In the three examples of Table~\ref{tab:steps}, the number of exact digits is multiplied by about three at each step. For the inverse Gaussian distribution one passes from $2$ digits to $6$, then $19$, then $60$. For this distribution the last column holds for all the parameters $\mu$ and $\lambda$; the largest gaps over all values of $\lambda/\mu$ are approximately $2.6\cdot10^{-3}$, $6.1\cdot10^{-7}$, $4.1\cdot10^{-20}$ and $1.3\cdot10^{-59}$ for $n=0,1,2,3$. They are attained for $\lambda/\mu$ between $0.3$ and $0.5$, and the gap tends to zero when $\lambda/\mu$ tends to $0$ or to $\infty$ (Figure~\ref{fig:error}, right).
 
-Figure~\ref{fig:convergence} shows the same convergence together with the known bounds. On the left, for the same option as in Table~\ref{tab:steps}, the gap is $133\,\%$ for Tehranchi and $3.5\,\%$ for Choi, Huh, and Su. Ours is $14\,\%$ after one evaluation of the price, and $0.0016\,\%$ after two. On the right, for the gamma distribution with $p=2$, we start from a worse interval than that of Lyon, $20\,\%$ against $8.5\,\%$, and one step is enough to do better, $0.05\,\%$. For $p>\frac13$ one can also start from the intersection of the interval of Lyon with $[p-\frac13,p]$, since the distribution function is concave there; this gives $0.016\,\%$ and then $5\cdot10^{-11}\,\%$. The usual bisection, with the same number of evaluations, only halves the interval each time.
+Figure~\ref{fig:convergence} shows the same convergence together with the known bounds. On the left, for the same option as in Table~\ref{tab:steps}, the gap is $133\,\%$ for Tehranchi and $3.5\,\%$ for Choi, Huh, and Su. Ours is $14\,\%$ after one evaluation of the price, and $0.0016\,\%$ after two. On the right, for the gamma distribution with $p=2$, the gap is $20\,\%$ for Chen and Rubin, $8.5\,\%$ for Lyon, and $1.5\,\%$ for the best of the known bounds, which are the lower bound of Lyon and the upper bound of Berg and Pedersen. From the interval of Chen and Rubin, one step gives $0.05\,\%$. For $p>\frac13$ one can also start from the best of the known bounds, which are between $p-\frac13$ and $p$, since the distribution function is concave there; this gives $0.0017\,\%$ and then $6\cdot10^{-14}\,\%$. Bisection, with the same number of evaluations, only halves the interval each time.
 
-\subsection{The simplest bounds for the inverse Gaussian distribution}
+\subsection{The rational bounds for the inverse Gaussian distribution}
 
 \begin{figure}[!htb]
 \centering
@@ -1382,7 +1387,7 @@ Figure~\ref{fig:convergence} shows the same convergence together with the known 
 \label{fig:rational}
 \end{figure}
 
-For $n=0$, Theorem~\ref{thm:ig-bounds} gives two simple fractions, one below the median and one above,
+For $n=0$, Theorem~\ref{thm:ig-bounds} gives two rational functions, one below the median and one above,
 \[
 \frac{\lambda}{u+\rho_+(u)}<m<\frac{\lambda}{u+\rho_-(u)},\qquad u=\frac\lambda\mu .
 \]
@@ -1398,19 +1403,19 @@ By~\eqref{eq:schadner}, known bounds for the implied volatility at the relative 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_family.pdf}
-\caption{Left: the median of $\GIG(p,\omega,\omega)$; in orange, the only case which has an explicit formula. Centre: gap between the bounds of Theorem~\ref{thm:gig-bounds} for this distribution, for $n=0$ (dashed) and $n=1$ (solid). Right: gap between the bounds of the median of the gamma distribution; Chen and Rubin~\cite{ChenRubin1986} (which is our case $n=0$), Lyon~\cite{Lyon2023}, and Theorem~\ref{thm:gig-bounds}.}
+\caption{Left: the median of $\GIG(p,\omega,\omega)$; in orange, the only case which has an explicit formula. Center: gap between the bounds of Theorem~\ref{thm:gig-bounds} for this distribution, for $n=0$ (dashed) and $n=1$ (solid). Right: gap between the bounds of the median of the gamma distribution; Chen and Rubin~\cite{ChenRubin1986} (gray), which is our case $n=0$; Lyon~\eqref{eq:lyon} (dotted); the best of the known bounds, that is $p-\frac13$, \eqref{eq:gamma-upper} and~\eqref{eq:lyon} (orange), with a jump at $p=1$ because the second bound in~\eqref{eq:gamma-upper} holds for $p>1$; and Theorem~\ref{thm:gig-bounds} (blue).}
 \label{fig:family}
 \end{figure}
 
-In Figure~\ref{fig:family}, left, the only explicit median is the horizontal line $m=1$, for $p=0$. The curves of $p$ and $-p$ are symmetric, because the medians of $\GIG(p,\omega,\omega)$ and $\GIG(-p,\omega,\omega)$ are inverse to each other. All these curves are smooth, and nothing suggests that only one of them has a formula.
+In Figure~\ref{fig:family}, left, the only explicit median is the horizontal line $m=1$, for $p=0$. The curves of $p$ and $-p$ are symmetric, because the medians of $\GIG(p,\omega,\omega)$ and $\GIG(-p,\omega,\omega)$ are inverse to each other.
 
-For the generalized inverse Gaussian distribution we do not know other bounds, and the central panel shows only ours. For $n=0$ the gap is the largest when $\omega\to0$, which is the case of the gamma distribution: $200\,\%$, $50\,\%$, $20\,\%$ and $7\,\%$ for $p=\frac12,1,2,5$. For $n=1$ its maxima over $\omega$ are $12\,\%$, $1.1\,\%$, $0.18\,\%$ and $0.022\,\%$. So the bounds are good for large $p$ or large $\omega$, and one more step is useful for small $p$ and $\omega$.
+For the generalized inverse Gaussian distribution we do not know other bounds, and the central panel shows only ours. For $n=0$ the gap is the largest when $\omega\to0$, which is the case of the gamma distribution: $200\,\%$, $50\,\%$, $20\,\%$ and $7\,\%$ for $p=\frac12,1,2,5$. For $n=1$ its maxima over $\omega$ are $12\,\%$, $1.1\,\%$, $0.18\,\%$ and $0.022\,\%$. A second step is useful for small $p$ and $\omega$.
 
-For the gamma distribution (right), the bounds of Lyon are closer than those of Chen and Rubin, from which we start. For $p=1$ the gaps are $15\,\%$ and $50\,\%$, and for $p=5$ they are $3.8\,\%$ and $7.1\,\%$. After one step our gap is $0.61\,\%$ for $p=1$ and $0.0025\,\%$ for $p=5$, but the bounds then contain the incomplete gamma function, which is not the case of those of Lyon.
+For the gamma distribution (right), we start from the bounds of Chen and Rubin, whose gap is $20\,\%$ for $p=2$ and $7.1\,\%$ for $p=5$. The known bounds~\eqref{eq:gamma-upper} and~\eqref{eq:lyon} are closer: the best of them give $1.5\,\%$ for $p=2$ and $0.23\,\%$ for $p=5$. For large $p$ the upper bound of Berg and Pedersen is the most precise. After one step our gap is $0.05\,\%$ for $p=2$ and $0.0025\,\%$ for $p=5$, but our bounds then contain the incomplete gamma function, and the known ones do not.
 
 \subsection{The integral formula}
 
-The formulas~\eqref{eq:exact} and~\eqref{eq:exact-ig} are exact, but the integrals must be computed. The integrand is a smooth periodic function of the angle, so the sum over $N$ equally spaced points converges very fast, at a geometric rate (Figure~\ref{fig:integral}). With $16$ points the error is less than $10^{-7}\,\%$ in all the cases of the figure except $\lambda/\mu=0.1$, where it is $0.01\,\%$. The convergence is slower when $\lambda/\mu$ is small, because the circle then passes close to the point $z=0$, where $G_u$ is singular.
+The formulas~\eqref{eq:exact} and~\eqref{eq:exact-ig} are exact; the integrals are computed numerically. The integrand is a smooth periodic function of the angle, so the sum over $N$ equally spaced points converges very fast, at a geometric rate (Figure~\ref{fig:integral}). With $16$ points the error is less than $10^{-7}\,\%$ in all the cases of the figure except $\lambda/\mu=0.1$, where it is $0.01\,\%$. The convergence is slower when $\lambda/\mu$ is small, because the circle then passes close to the point $z=0$, where $G_u$ is singular.
 
 \begin{figure}[!htb]
 \centering
@@ -1424,7 +1429,7 @@ The formulas~\eqref{eq:exact} and~\eqref{eq:exact-ig} are exact, but the integra
 \begin{enumerate}
 \item \emph{Uniform precision for the implied volatility.} In Theorem~\ref{thm:iv-bounds} the constant $A$ depends on $k$ and $c$. The computations of Section~\ref{subsec:illus-iv} suggest that after $n\ge2$ steps the relative distance between the bounds is less than a number $\delta_n$ which does not depend on $k$ and $c$, with $\delta_2\approx2.1\cdot10^{-2}$ and $\delta_3\approx9.7\cdot10^{-6}$. Can one prove it?
 \item \emph{Other variables.} If only the forward price $F$ varies, then $k$ and $c$ vary together. Is the implied volatility an explicit function of $F$?
-\item \emph{Formulas with the function $\Gamma$.} Theorem~\ref{thm:gamma} does not exclude a formula for the median $m_p$ of the gamma distribution which contains $\Gamma(p)$. Is there one? The proof shows that $\big(\frac12\Gamma(1+p)\big)^{1/p}$ is the first term of a convergent expansion for small $p$.
+\item \emph{Formulas with the function $\Gamma$.} Theorem~\ref{thm:gamma} does not exclude a formula for the median $m_p$ of the gamma distribution which contains $\Gamma(p)$. Does one exist? The proof shows that $\big(\frac12\Gamma(1+p)\big)^{1/p}$ is the first term of a convergent expansion for small $p$.
 \item \emph{Quantile function of the gamma distribution.} Theorem~\ref{thm:order} does not apply to the gamma distribution, for which $S$ has no negative power. For fixed $p$, its quantile function $\alpha\mapsto x_\alpha$ is explicit if $p=\frac12$, and also if $p$ is a positive integer: then $1-\alpha=e^{-x}\sum_{j<p}x^j/j!$, so that $(1-\alpha)\,x^{p-1}x'=(p-1)!\sum_{j<p}x^j/j!$, an equation of order one. For $p=2$ the solution is the Lambert function. Is it explicit for other values of $p$?
 \item \emph{Other densities.} Do Theorems~\ref{thm:order} and~\ref{thm:general} have analogues for the densities $x^{p-1}e^{S(x)}$ where $S$ is a polynomial in $x$ only? Some cases are explicit, as the truncated normal distribution. The beta and Student distributions, as functions of their exponents, are not covered either.
 \end{enumerate}
@@ -1433,7 +1438,7 @@ The formulas~\eqref{eq:exact} and~\eqref{eq:exact-ig} are exact, but the integra
 
 \section{Some Notions of Algebra}\label{app:algebra}
 
-This appendix recalls the notions used in Sections~\ref{sec:tools} to~\ref{sec:noformula}, with examples. It contains no new result. The functions depend on a variable $\omega$, and they are considered on a small interval, or on a small disc, where they are defined and analytic.
+This appendix recalls the notions used in Sections~\ref{sec:tools} to~\ref{sec:noformula}, with examples. It contains no new result. The functions depend on a variable $\omega$, and they are considered on a small interval, or on a small disk, where they are defined and analytic.
 
 \subsection{Fields and derivations}\label{app:field}
 
@@ -1457,7 +1462,7 @@ The set $\overline \KK$ of all the functions which are algebraic over $\KK$ is a
 
 \subsection{Transcendence degree}\label{app:degree}
 
-Several functions $y_1,\dots,y_m$ are \emph{algebraically independent} over $\KK$ if no nonzero polynomial $P$ with coefficients in $\KK$ satisfies $P(y_1,\dots,y_m)=0$. The \emph{transcendence degree} of a field $\LL$ over $\KK$ is the largest number of independent elements that one can find in $\LL$. It plays the role of the dimension of a vector space, and it counts how many really new functions are in $\LL$. Over $\KK=\mathbb C(\omega)$:
+Several functions $y_1,\dots,y_m$ are \emph{algebraically independent} over $\KK$ if no nonzero polynomial $P$ with coefficients in $\KK$ satisfies $P(y_1,\dots,y_m)=0$. The \emph{transcendence degree} of a field $\LL$ over $\KK$ is the largest number of independent elements that one can find in $\LL$. It plays the role of the dimension of a vector space, and it counts the independent new functions of $\LL$. Over $\KK=\mathbb C(\omega)$:
 \begin{itemize}
 \item $\KK(\sqrt\omega)$ has the degree $0$, since all its elements are algebraic;
 \item $\KK(e^\omega)$ has the degree $1$, and $\KK(e^\omega,e^{2\omega},\sqrt{1+e^\omega})$ also, because the two last functions are algebraic over $\KK(e^\omega)$;
@@ -1495,7 +1500,7 @@ Near a special point, an algebraic function of $t$ is not a series in $t-t_0$, b
 \[
 \sqrt{t^3+1}=t^{3/2}\Big(1+\frac1{2t^3}-\frac1{8t^6}+\cdots\Big).
 \]
-By a theorem of Puiseux this is general: every function which is algebraic over $\FF(t)$, where $\FF$ is an algebraically closed field, is a series in decreasing powers of $t^{1/e}$ for some integer $e\ge1$, with coefficients in $\FF$. In Section~\ref{subsec:stepd} this is used with $t=\xi$, and the coefficients are functions of $\theta$. There, a function depends on two new variables, $\theta$ and $\xi$. We consider first the largest power of $\xi$, and then the behaviour in $\theta$ of its coefficient. So we never need the geometry of surfaces.
+By a theorem of Puiseux this is general: every function which is algebraic over $\FF(t)$, where $\FF$ is an algebraically closed field, is a series in decreasing powers of $t^{1/e}$ for some integer $e\ge1$, with coefficients in $\FF$. In Section~\ref{subsec:stepd} this is used with $t=\xi$, and the coefficients are functions of $\theta$. There, a function depends on two new variables, $\theta$ and $\xi$. We consider first the largest power of $\xi$, and then the behavior in $\theta$ of its coefficient. So the geometry of surfaces is not needed.
 
 \section{Some Notions of Complex Analysis}\label{app:complex}
 
@@ -1511,7 +1516,7 @@ Let $\mathcal C$ be a circle, and let $\mathcal K$ be analytic inside and contin
 \[
 \oint_{\mathcal C}\frac{\mathcal K(x)}{x-m}\dd x=2\pi i\,\mathcal K(m).
 \]
-The integral on the circle knows the value at the point $m$. Section~\ref{sec:exact} uses this to find a zero. Suppose that $H$ has only one zero $m$ in the disc, and that $H'(m)\ne0$. Then $H(x)=(x-m)/\mathcal K(x)$, where $\mathcal K$ is analytic, and the formula gives
+The integral on the circle determines the value at the point $m$. Section~\ref{sec:exact} uses this to find a zero. Suppose that $H$ has only one zero $m$ in the disk, and that $H'(m)\ne0$. Then $H(x)=(x-m)/\mathcal K(x)$, where $\mathcal K$ is analytic, and the formula gives
 \[
 \oint_{\mathcal C}\frac{\mathrm dx}{H(x)}=2\pi i\,\mathcal K(m),\qquad
 \oint_{\mathcal C}\frac{x\dd x}{H(x)}=2\pi i\,m\,\mathcal K(m).
@@ -1520,7 +1525,7 @@ The unknown factor $\mathcal K(m)$ disappears in the quotient, which is equal to
 
 \subsection{Analytic continuation}\label{app:continuation}
 
-An analytic function which is known near a point can often be extended along a path, by successive discs. The result can depend on the path. The basic example is the logarithm: if one starts at $\omega=1$ with $\log1=0$ and follows a circle around $0$, one comes back to $\omega=1$ with the value $2\pi i$. In the same way $\sqrt\omega$ comes back with the opposite sign. We say that $0$ is a \emph{branch point}.
+An analytic function which is known near a point can often be extended along a path, by successive disks. The result can depend on the path. The basic example is the logarithm: if one starts at $\omega=1$ with $\log1=0$ and follows a circle around $0$, one comes back to $\omega=1$ with the value $2\pi i$. In the same way $\sqrt\omega$ comes back with the opposite sign. We say that $0$ is a \emph{branch point}.
 
 To avoid several values, one can replace $\Omega=\mathbb C\setminus\{0\}$ by a surface $\widetilde\Omega$ on which one remembers how many times the path has turned around $0$. A point of $\widetilde\Omega$ is a pair $(r,\vartheta)$ with $r>0$ and $\vartheta\in\mathbb R$; it is above the point $re^{i\vartheta}$, and $\vartheta$ and $\vartheta+2\pi$ give different points. This surface is the \emph{universal covering} of $\Omega$. On it, $\log\omega=\log r+i\vartheta$ and $\sqrt\omega$ are functions with one value.
 
@@ -1534,13 +1539,13 @@ Three facts are used in Section~\ref{sec:algebraic}.
 \section*{Declarations}
 
 \paragraph{Code and data availability.}
-No data were used. The programs which produce the figures and the numerical illustrations are available from the author on request.
+No data were used. The manuscript source and the program which produces the figures and the numerical illustrations are available at \url{https://github.com/AdrienPortier/implied-volatility-gig-nonexistence}.
 
 \paragraph{Funding.}
 This work received no external funding.
 
 \paragraph{Use of AI tools.}
-Claude Opus~5.5 (Anthropic) assisted in the preparation of the proofs, programs and text. ChatGPT (OpenAI) assisted with the differential-order result and the revision.
+Claude Opus~5.5 (Anthropic) assisted in the preparation of this work, including the proofs, the programs and the text. The author assumes responsibility for all content.
 
 \begin{thebibliography}{99}
 
@@ -1553,6 +1558,11 @@ Bernoulli \textbf{9} (2003), 351--371.
 H.~Alzer,
 \emph{Proof of the Chen--Rubin conjecture},
 Proc. Roy. Soc. Edinburgh Sect. A \textbf{135} (2005), 677--688.
+
+\bibitem{BentataYor2008}
+A.~Bentata and M.~Yor,
+\emph{From {B}lack--{S}choles and {D}upire formulae to last passage times of local martingales. {P}art {A}: The infinite time horizon},
+preprint (2008), \texttt{arXiv:0806.0239}.
 
 \bibitem{BergPedersen2006}
 C.~Berg and H.~L.~Pedersen,
@@ -1649,6 +1659,11 @@ F.~Le~Floc'h,
 \emph{Faster monotone implied volatility solver},
 preprint (2026), \texttt{arXiv:2605.22427}.
 
+\bibitem{Lyon2021}
+R.~F.~Lyon,
+\emph{On closed-form tight bounds and approximations for the median of a gamma distribution},
+PLoS ONE \textbf{16} (2021), e0251626.
+
 \bibitem{Lyon2023}
 R.~F.~Lyon,
 \emph{Tight bounds for the median of a gamma distribution},
@@ -1658,6 +1673,11 @@ PLoS ONE \textbf{18} (2023), e0288601.
 R.~F.~Lyon,
 \emph{Analytic and optimized approximations to the median of the gamma distribution},
 preprint (2026), \texttt{arXiv:2611.14429}.
+
+\bibitem{MadanRoynetteYor2008}
+D.~Madan, B.~Roynette, and M.~Yor,
+\emph{Option prices as probabilities},
+Finance Res. Lett. \textbf{5} (2008), 79--87.
 
 \bibitem{Nishioka1988}
 K.~Nishioka,
