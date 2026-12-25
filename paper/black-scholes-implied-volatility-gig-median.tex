@@ -96,7 +96,7 @@ k\triangleq\log\frac KF,\qquad c\triangleq\frac{e^{rT}C}F,\qquad v\triangleq\sig
 \end{equation}
 Here $k$ is the log-strike (log-moneyness), $c$ is the normalized price in units of $e^{-rT}F$, and $v$ is the total volatility. Equation~\eqref{eq:bs-usual} then becomes
 \begin{equation}\label{eq:bs}
-c=c_k(v),\qquad\text{where}\qquad c_k(v)\triangleq\Phi\Big(-\frac kv+\frac v2\Big)-e^k\,\Phi\Big(-\frac kv-\frac v2\Big) .
+c=c_k(v),\qquad\text{where}\qquad c_k(v)\triangleq\Phi\left(-\frac kv+\frac v2\right)-e^k\,\Phi\left(-\frac kv-\frac v2\right) .
 \end{equation}
 Every arbitrage-free call option has a unique implied volatility. Indeed, $S_T$ is positive with mean $F$, so $\max(F-K,0)<\EE[\max(S_T-K,0)]<F$; for every strike, the normalized call price satisfies the no-arbitrage bounds
 \begin{equation}\label{eq:arbitrage}
@@ -132,7 +132,7 @@ With Definition~\ref{def:explicit} in place, we can state our main nonexistence 
 \begin{theorem}[No explicit formula for implied volatility]\label{thm:iv}
 Let $F>0$ be the forward price of an asset, $K>0$ the strike, $T>0$ the maturity, and $C$ the call price at interest rate $r$. Put $k\triangleq\log(K/F)$ and $c\triangleq e^{rT}C/F$. Assume $\max(0,1-e^k)<c<1$. Let $v(k,c)\triangleq\sigma\sqrt T$ be the total implied volatility, the unique $v>0$ such that the Black--Scholes price equals $c$:
 \[
-c=\Phi\Big(-\frac kv+\frac v2\Big)-e^k\,\Phi\Big(-\frac kv-\frac v2\Big),
+c=\Phi\left(-\frac kv+\frac v2\right)-e^k\,\Phi\left(-\frac kv-\frac v2\right),
 \]
 where $\Phi$ is the standard normal distribution function.
 \begin{enumerate}
@@ -193,8 +193,8 @@ Definition~\ref{def:explicit} admits $\Phi^{-1}$, so the classical formula at th
 
 The proof of Theorem~\ref{thm:iv} relies on a probabilistic interpretation of the Black--Scholes price. The generalized inverse Gaussian distribution $\GIG(p,a,b)$, with $p\in\mathbb{R}$ and $a,b>0$, has density
 \begin{equation}\label{eq:density}
-f(x)\triangleq\frac{1}{Z}\,x^{p-1}\exp\Big(-\frac12\Big(ax+\frac bx\Big)\Big),\qquad x>0,\qquad
-Z\triangleq2\Big(\frac ba\Big)^{p/2}K_p\big(\sqrt{ab}\big),
+f(x)\triangleq\frac{1}{Z}\,x^{p-1}\exp\left(-\frac12\left(ax+\frac bx\right)\right),\qquad x>0,\qquad
+Z\triangleq2\left(\frac ba\right)^{p/2}K_p\big(\sqrt{ab}\big),
 \end{equation}
 where $K_p$ is the modified Bessel function of the second kind; see J{\o}rgensen~\cite{Jorgensen1982}. The family includes several classical distributions. The inverse Gaussian distribution $\IG(\mu,\lambda)$, with mean $\mu$ and shape $\lambda$, is $\GIG(-\frac12,\lambda/\mu^2,\lambda)$, the distribution of the first passage time of a Brownian motion with positive drift. The reciprocal inverse Gaussian distribution corresponds to $p=\frac12$, and the hyperbola distribution to $p=0$. The density~\eqref{eq:density} remains integrable for $b=0$ if $p>0$ and for $a=0$ if $p<0$; these limiting cases are the gamma distribution with shape $p$ and the inverse gamma distribution with shape $-p$.
 
@@ -204,7 +204,7 @@ It is well known that, as a function of total variance $v^2$, the Black--Scholes
 \end{equation}
 which lie in $\oointerval{0}{1}$. In our notation, for any strike $K\ne F$, let $Y$ follow the inverse Gaussian distribution with mean $1$ and shape $|k|/2$. Then
 \begin{equation}\label{eq:schadner}
-\PP\Big(\frac1Y\le\frac{v^2}{2|k|}\Big)=\bar c_k(v) .
+\PP\left(\frac1Y\le\frac{v^2}{2|k|}\right)=\bar c_k(v) .
 \end{equation}
 Thus $v(k,c)^2/(2|k|)$ is the quantile at level $\bar c$ of $1/Y$. When the option price varies, the distribution is fixed and the quantile order varies; when the strike varies, the shape parameter of the distribution varies. Schadner refers to~\eqref{eq:schadner} as an explicit solution by treating the inverse Gaussian quantile function as known. By Theorem~\ref{thm:order} below, however, this quantile function admits no explicit formula.
 
@@ -255,7 +255,7 @@ The proofs do not depend on special properties of the generalized inverse Gaussi
 \begin{equation}\label{eq:class}
 f(x)=x^{p-1}e^{S(x)},
 \end{equation}
-up to a normalizing constant, where $S$ is a polynomial in $x$ and $1/x$. For $\GIG(p,a,b)$ we have $S(x)=-\frac12(ax+\frac bx)$. One may either fix the density and vary the quantile order, or fix the order and vary a parameter in the density.
+up to a normalizing constant, where $S$ is a polynomial in $x$ and $1/x$. For $\GIG(p,a,b)$ we have $S(x)=-\frac12\big(ax+\frac bx\big)$. One may either fix the density and vary the quantile order, or fix the order and vary a parameter in the density.
 
 \begin{mainresult}
 \begin{theorem}[The order varies]\label{thm:order}
@@ -492,7 +492,7 @@ In particular, an element with no poles must lie in $\KK$, generalizing the fact
 
 Suppose now that $\KK$ and $\LL$ carry a derivation $D$ with $D(\KK)\subset \KK$. Termwise differentiation gives
 \begin{equation}\label{eq:Dseries}
-D\Big(\sum a_n\zeta^n\Big)=\sum D(a_n)\,\zeta^n+\Big(\sum n\,a_n\zeta^{n-1}\Big)D\zeta .
+D\left(\sum a_n\zeta^n\right)=\sum D(a_n)\,\zeta^n+\left(\sum n\,a_n\zeta^{n-1}\right)D\zeta .
 \end{equation}
 The first sum differentiates the coefficients (which need not be constants), and the second differentiates the powers of $\zeta$. Denote by $\delta$ the order of $D\zeta$. Then for every nonzero $z\in\LL$,
 \begin{equation}\label{eq:orders}
@@ -609,7 +609,7 @@ Hence $x=a+\cdots$ with $a\in \FF\setminus\{0\}$.
 
 \emph{We have $a\in \KK$.} Suppose that $a\notin \KK$. Then $y=g\,(\partial a)\xi+\cdots$ with $\partial a\ne0$, and equating coefficients of $\xi$ in~\eqref{eq:order-ode} via~\eqref{eq:lead} yields
 \[
-\frac{\partial(\partial a)}{\partial a}+\theta=-\ell(a)\,\partial a,\qquad\text{that is,}\qquad \frac{\partial(\partial a)}{\partial a}+(p-1)\,\frac{\partial a}a=-\partial\Big(S(a)+\frac{\theta^2}2\Big).
+\frac{\partial(\partial a)}{\partial a}+\theta=-\ell(a)\,\partial a,\qquad\text{that is,}\qquad \frac{\partial(\partial a)}{\partial a}+(p-1)\,\frac{\partial a}a=-\partial\left(S(a)+\frac{\theta^2}2\right).
 \]
 In the notation of~(3), this reads $y_2=(\partial+\theta+w)\,\partial a=0$, which is impossible.
 
@@ -628,7 +628,7 @@ where $Da,D^2a\in\KK$ and omitted terms have lower degree in $\xi$. Compare coef
 \medskip
 \emph{Implied volatility and quantiles.} We now verify~\eqref{eq:schadner} for every $k\ne0$. Assume first that $k>0$, so $\bar c_k=c_k$. Putting $u=k/2$ and $z=v^2/4$ gives $-\frac kv\pm\frac v2=\frac{\pm z-u}{\sqrt z}$, and~\eqref{eq:bs} becomes
 \begin{equation}\label{eq:bs-ig}
-c_k(v)=\Phi\Big(\frac{z-u}{\sqrt z}\Big)-e^{2u}\,\Phi\Big(-\frac{z+u}{\sqrt z}\Big).
+c_k(v)=\Phi\left(\frac{z-u}{\sqrt z}\right)-e^{2u}\,\Phi\left(-\frac{z+u}{\sqrt z}\right).
 \end{equation}
 If $X\sim\IG(\mu,\lambda)$ with $\lambda/\mu=u$, then the right-hand side is the distribution function of $Z=\lambda/X$ (Shuster~\cite{Shuster1968}; see also~\cite{FolksChhikara1978}): it tends to $0$ as $z\to0^+$ and its derivative with respect to $z$ is the density of $\GIG(\frac12,1,u^2)$. Since $Z/u$ and $1/Y$ both follow $\GIG(\frac12,u,u)$, this proves~\eqref{eq:schadner}.
 
@@ -638,7 +638,7 @@ Now let $k<0$. Since $\Phi(-t)=1-\Phi(t)$, \eqref{eq:bs} gives $1-c_k(v)=e^k\,\b
 \end{equation}
 Thus the relative price is invariant under $k\mapsto -k$, and~\eqref{eq:schadner} for $k<0$ reduces to the case $-k>0$. Combining~\eqref{eq:schadner} with~\eqref{eq:scale} yields, for all $k\ne0$,
 \begin{equation}\label{eq:iv-X}
-\frac{v(k,c)^2}{2|k|}=X_{1/2,\bar c}\Big(\frac{|k|}2\Big).
+\frac{v(k,c)^2}{2|k|}=X_{1/2,\bar c}\left(\frac{|k|}2\right).
 \end{equation}
 
 \emph{Proof of Theorem~\ref{thm:iv}, part} (i). Fix $k\ne0$. By~\eqref{eq:iv-X}, $\bar c\mapsto v(k,c)^2/(2|k|)$ is the quantile function of $\GIG(\frac12,\frac{|k|}2,\frac{|k|}2)$, whose density has the form~\eqref{eq:class} with constant coefficients. By Theorem~\ref{thm:order}, it is not explicit on any interval. Since~\eqref{eq:relative} expresses $\bar c$ as an affine function of $c$ with constant coefficients, $c\mapsto v(k,c)$ is not explicit on any interval either. \qed
@@ -689,7 +689,7 @@ The forms $\Omega_1$ and $\Omega_2$ are invariant. Moreover, $\dd\Omega_1=0$ and
 \begin{proof}
 By (F2), $\mathcal L(\dd\eta/\eta)=\dd(D\eta/\eta)$ and $\mathcal L(\ell_*(\theta)\dd\theta)=\dd(\ell_*(\theta)\,D\theta)$. Hence $\mathcal L\Omega_1=\dd\big(D\eta/\eta+\ell_*(\theta)\,D\theta\big)=0$ by~\eqref{eq:qstep}. Next,
 \[
-\mathcal L\Big(\frac{\dd\theta}\eta\Big)=\frac{\dd(D\theta)}\eta-\frac{D\eta}{\eta^2}\dd\theta=(Dg)\Big(\frac{\dd\eta}\eta+\ell_*(\theta)\dd\theta\Big)=(Dg)\,\Omega_1 ,
+\mathcal L\left(\frac{\dd\theta}\eta\right)=\frac{\dd(D\theta)}\eta-\frac{D\eta}{\eta^2}\dd\theta=(Dg)\left(\frac{\dd\eta}\eta+\ell_*(\theta)\dd\theta\right)=(Dg)\,\Omega_1 ,
 \]
 and $\mathcal L(g\,\Omega_1)=(Dg)\,\Omega_1$, so $\mathcal L\Omega_2=0$. The form $\Omega_1$ is closed because $\ell_*(\theta)\dd\theta$ depends on one variable. Finally, $\dd(\dd\theta/\eta)=-\eta^{-2}\dd\eta\wedge\dd\theta=-\Omega_1\wedge\dd\theta/\eta=-\Omega_1\wedge\Omega_2$, and $\dd(g\,\Omega_1)=0$.
 \end{proof}
@@ -783,7 +783,7 @@ The first equality reads
 \end{equation}
 By Lemma~\ref{lem:logforms}, $S(x)-S_*(\theta)\in\KK$. Since $S$ is nonconstant, $x$ is algebraic over $\KK(\theta)$, and $\dd x=(\partial x)\dd\theta$, where $\partial$ is the derivation of $\overline{\KK(\theta)}$ that vanishes on $\KK$ and satisfies $\partial\theta=1$. The second equality in~\eqref{eq:equal-forms} becomes
 \[
-\Big(\frac{\partial x}y-\frac{c_4}\eta\Big)\dd\theta=(\alpha+c_3-c_4g)\,\Omega_1 .
+\left(\frac{\partial x}y-\frac{c_4}\eta\right)\dd\theta=(\alpha+c_3-c_4g)\,\Omega_1 .
 \]
 The forms $\dd\theta$ and $\Omega_1$ are linearly independent, so both coefficients vanish and $y=\eta\,\partial x/c_4$. Both sides of~\eqref{eq:first-forms} are zero, and substituting $y$ gives
 \begin{equation}\label{eq:log-derivative}
@@ -821,7 +821,7 @@ By induction, $x$ is algebraic over $\mathbb C(\alpha)$. Consider the forms of t
 
 Suppose that $f(\varphi(t))\,\varphi'(t)=c\,e^{-t^2/2}$ with $\varphi$ algebraic and nonconstant. Taking logarithmic derivatives,
 \[
-\frac{\mathrm d}{\mathrm dt}\Big(S(\varphi)+\frac{t^2}2\Big)=-\frac{\varphi''}{\varphi'}-(p-1)\frac{\varphi'}\varphi .
+\frac{\mathrm d}{\mathrm dt}\left(S(\varphi)+\frac{t^2}2\right)=-\frac{\varphi''}{\varphi'}-(p-1)\frac{\varphi'}\varphi .
 \]
 Lemma~\ref{lem:logforms}, applied to the field $\mathbb C(t,\varphi,\varphi')$ over $\mathbb C$, shows that both sides are zero. Hence $S(\varphi)+t^2/2$ and $\varphi^{p-1}\varphi'$ are constants, and the second one is nonzero. If $p=0$, then $\varphi$ is an exponential function of $t$, which is not algebraic. If $p\ne0$, then $\varphi^p$ is a nonconstant affine function of $t$, and $S(\varphi)$ is a quadratic polynomial in $\varphi^p$. Since $\varphi$ takes all values in some disk, $S(x)=Ax^{2p}+Bx^p+C$ with $A\ne0$. Conversely, if $S$ has this form, then $2p$ is an integer, and $\varphi$ defined by $\sqrt{-2A}\,\big(\varphi^p+\frac B{2A}\big)=t$ is algebraic. It satisfies $S(\varphi)=-\frac{t^2}2+\mathrm{const}$ and $\varphi^{p-1}\varphi'=\mathrm{const}$, so $f$ is equivalent to $e^{-t^2/2}$, and $x_\alpha^p$ is an affine function of $\Phi^{-1}(\beta_0+\beta_1\alpha)$. If $A<0$, the constants are real. If $A>0$, they are complex, and the branch of $\Phi^{-1}$ takes imaginary values. \qed
 
@@ -891,7 +891,7 @@ Because $g_j$ equals $-D^jx$ plus a polynomial in lower-order derivatives with c
 
 For example, for $\GIG(p,\omega,\omega)$ the linear equation derives from the modified Bessel equation, the order is $2$, and putting $V=\omega\,Dx/x$ yields
 \[
-\omega\,DV=p\,(1-V^2)+\frac\omega2\Big(x(1+V)^2-\frac{(1-V)^2}x\Big).
+\omega\,DV=p\,(1-V^2)+\frac\omega2\left(x(1+V)^2-\frac{(1-V)^2}x\right).
 \]
 
 \subsection{Formal antiderivatives of the density}\label{subsec:formal}
@@ -1075,7 +1075,7 @@ where the $A_j$ are polynomials, not all zero. By analytic continuation, \eqref{
 
 Now let $F$ decrease to $C_T$. Then $k$ stays bounded and $c=C_T/F\to1$, so $v(F)\to\infty$. By~\eqref{eq:bs},
 \[
-1-c_k(v)=\Phi\Big(\frac kv-\frac v2\Big)+e^k\,\Phi\Big(-\frac kv-\frac v2\Big),
+1-c_k(v)=\Phi\left(\frac kv-\frac v2\right)+e^k\,\Phi\left(-\frac kv-\frac v2\right),
 \]
 and $\log\Phi(-t)\sim-t^2/2$ as $t\to\infty$. Hence $\log(1-c_k(v))\sim-v^2/8$ uniformly for bounded $k$. Since $1-c=(F-C_T)/F$,
 \begin{equation}\label{eq:forward-asymptotics}
@@ -1123,7 +1123,7 @@ is analytic near $(0,0)$. It satisfies $\Theta(p,X(p))=0$ for all small $p>0$. W
 
 By~\eqref{eq:X}, $(p,x)$ can be used as coordinates in place of $(p,X)$. In these coordinates, $\mathfrak D=\partial_p+H\,\partial_x$ with $H=\mathfrak D\chi$. To compute $H$, apply $\mathfrak D$ to $\log X=\log x+\frac1p\log M(p,x)$ and use $x\,\partial_xM=p\,(e^{-x}-M)$, which follows from~\eqref{eq:M}. This gives
 \begin{equation}\label{eq:H}
-H=x\,e^x\Big(b\,M+\frac{M\log M}{p^2}-\frac{\partial_pM}p\Big).
+H=x\,e^x\left(b\,M+\frac{M\log M}{p^2}-\frac{\partial_pM}p\right).
 \end{equation}
 The identity $\Theta\equiv0$ becomes
 \begin{equation}\label{eq:gamma-identity}
@@ -1155,7 +1155,7 @@ We use a theorem of Ostrowski~\cite{Ostrowski1946}: if functions $J_1,\dots,J_m$
 \]
 Since $p$ is irrational, the functions $x^{m+ip}(\log x)^je^{lx}$, with integers $m,i,j,l$ and $j\ge0$, have pairwise different growth as $x\to\infty$. Hence $x$, $\log x$, $x^p$, and $e^x$ are algebraically independent over $\mathbb C$. We expand $h$ in powers of $e^{-x}$ with coefficients in $\mathbb C(x,\log x,x^p)$, and then the coefficient of $e^{-x}$ in powers of $x^p$ with coefficients in $\mathbb C(x,\log x)$. Differentiation maps the term $a\,x^{ip}e^{-lx}$ to $\big(\frac{\mathrm da}{\mathrm dx}+(\frac{ip}x-l)\,a\big)\,x^{ip}e^{-lx}$. The terms with $i=l=1$ give $a\in\mathbb C(x,\log x)$ such that
 \begin{equation}\label{eq:risch}
-\frac{\mathrm da}{\mathrm dx}+\Big(\frac px-1\Big)a=\frac1x\sum_{j=0}^nc_j(\log x)^j .
+\frac{\mathrm da}{\mathrm dx}+\left(\frac px-1\right)a=\frac1x\sum_{j=0}^nc_j(\log x)^j .
 \end{equation}
 Consider $a$ as a rational function of $\log x$ over $\mathbb C(x)$. The derivative of a monic irreducible polynomial $\varpi$ in $\log x$ over $\mathbb C(x)$ is a polynomial of lower degree. It is nonzero: if $\varpi=(\log x)^\mu+b\,(\log x)^{\mu-1}+\cdots$, the coefficient of $(\log x)^{\mu-1}$ in the derivative is $\mathrm db/\mathrm dx+\mu/x$, and it does not vanish because $1/x$ has no rational antiderivative. Therefore, if the denominator of $a$ were divisible by $\varpi^\nu$ with $\nu\ge1$ maximal, that of $\mathrm da/\mathrm dx$ would be divisible by $\varpi^{\nu+1}$, contrary to~\eqref{eq:risch}. Hence $a$ is a polynomial in $\log x$. Let $a_m\in\mathbb C(x)\setminus\{0\}$ be its leading coefficient. Comparing coefficients of $(\log x)^m$ gives
 \[
@@ -1242,7 +1242,7 @@ In our proofs, the coefficients $a_n$ are not complex numbers but elements of $\
 
 Near a ramification point, an algebraic function of $t$ need not be a power series in $t-t_0$, but it always expands in a fractional root of $t-t_0$. For instance, as $t\to\infty$,
 \[
-\sqrt{t^3+1}=t^{3/2}\Big(1+\frac1{2t^3}-\frac1{8t^6}+\cdots\Big).
+\sqrt{t^3+1}=t^{3/2}\left(1+\frac1{2t^3}-\frac1{8t^6}+\cdots\right).
 \]
 By Puiseux's theorem, this holds in complete generality: every function algebraic over $\FF(t)$ (for an algebraically closed field $\FF$) expands as a series in decreasing powers of $t^{1/e}$ for some integer $e\ge1$, with coefficients in $\FF$. In Section~\ref{subsec:stepd} we apply this with $t=\xi$ and coefficients algebraic over $\KK(\theta)$, analyzing first the leading power of $\xi$ and then the dependence of its coefficient on $\theta$, thereby avoiding algebraic surface geometry.
 
