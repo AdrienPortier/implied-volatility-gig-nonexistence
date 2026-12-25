@@ -45,6 +45,12 @@ The implied volatility nevertheless satisfies an algebraic differential equation
   </picture>
 </p>
 
+**Classes of functions.** The diagram compares these results with what was known. Gerhold ([arXiv:1211.4978](https://arxiv.org/abs/1211.4978), 2013) proved that the implied volatility is not D-finite jointly in the spot price, the strike, and the option price.
+
+![Classes of functions: known functions on the left, results of this paper on the right](assets/function_classes.png)
+
+> Made for this page. Classes of functions, from the largest to the smallest. Left: known functions and results. Right (blue): results of the manuscript. Each function is placed in the smallest of these classes in which it is known to lie. A cross marks a function that is proved not to belong to the class.
+
 ![The implied volatility as a function of the price and of the strike](assets/fig_volatility.png)
 
 > Figure 1 of the manuscript. The implied volatility. Left: as a function of the price, for four strikes. Center: as a function of the strike, for three prices. Right: as a function of the forward price, for three prices. The cases which have an explicit formula are in orange: the curve $K=F$ on the left, single points on the other two panels.
@@ -68,13 +74,16 @@ Explicit two-sided bounds with cubic convergence for Black–Scholes implied vol
 | Script | What it does |
 | :--- | :--- |
 | [`make_figures.py`](paper/figures/make_figures.py) | Computes and draws Figures 1 and 2 of the manuscript. The proof structure is drawn by [`proof_structure.tex`](paper/figures/proof_structure.tex). |
+| [`function_classes.py`](figures/function_classes.py) | Draws the diagram of the classes of functions on this page. It needs LaTeX. |
 | [`check_classification.py`](verification/check_classification.py) | Checks the formulas of Theorem&nbsp;1.9, the criterion of the theorem for 108 pairs (<i>p</i>, <i>S</i>), and two formulas used for the forward price and the gamma distribution. |
 
 ```sh
 cd paper/figures
 python -m pip install numpy scipy mpmath matplotlib
 python make_figures.py
-cd ../../verification
+cd ../../figures
+python function_classes.py
+cd ../verification
 python -m pip install -r requirements.txt
 python check_classification.py
 ```
