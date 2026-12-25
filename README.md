@@ -2,6 +2,7 @@
 
 **Adrien Portier**
 
+[![alphaXiv](https://img.shields.io/badge/alphaXiv-2612.implied--volatility--gig-1f6feb.svg)](https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/black-scholes-implied-volatility-gig-median.pdf)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
@@ -94,6 +95,7 @@ latexmk -pdf black-scholes-implied-volatility-gig-median.tex
   title  = {Nonexistence of Explicit Formulas for the {B}lack--{S}choles Implied Volatility and for the Median of the Generalized Inverse {G}aussian Distribution},
   author = {Portier, Adrien},
   year   = {2026},
-  note   = {Preprint}
+  howpublished = {alphaXiv preprint},
+  url    = {https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles}
 }
 ```
