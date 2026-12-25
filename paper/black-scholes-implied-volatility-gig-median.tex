@@ -279,7 +279,7 @@ Let $I\subset\oointerval{0}{\infty}$ be an interval, bounded or not, let $p\in\m
 \begin{enumerate}
 \item[\textup{(i)}] the linear equation
 \begin{equation}\label{eq:rational}
-v'(x)+\Big(\frac{p-1}x+S'(x)\Big)v(x)=1
+v'(x)+\left(\frac{p-1}x+S'(x)\right)v(x)=1
 \end{equation}
 has a solution $v$ that is a polynomial in $x$ and $1/x$;
 \item[\textup{(ii)}] $p\ne0$ and $S(x)=Ax^{2p}+Bx^p+C$ with $A\ne0$;
@@ -749,7 +749,7 @@ D(S(x))=S'(x)\,y=Dh\triangleq\kappa\in\KK .
 
 \emph{Conclusion of the second case.} Since $x$ is transcendental over $\KK$, $S'(x)\ne0$, so $\kappa\ne0$ and $y=\kappa/S'(x)$. Taking logarithmic derivatives and using~\eqref{eq:order-ode} gives
 \[
-\frac{D\kappa}{\kappa^2}=\Big(\frac{S''}{S'^2}-\frac{p-1}{x\,S'}-1\Big)(x) .
+\frac{D\kappa}{\kappa^2}=\left(\frac{S''}{S'^2}-\frac{p-1}{x\,S'}-1\right)(x) .
 \]
 The left-hand side lies in $\KK$, and $x$ is transcendental over $\KK$, so the rational function on the right-hand side is a constant. Hence $S''-(p-1)S'/x=c'\,S'^2$ for some $c'\in\mathbb C$. Suppose that $c'\ne0$, and let $e'\le e$ be the lowest and highest exponents of $S'$. Comparing highest exponents gives $2e\le e-1$, so $e\le-1$, and in fact $e\le-2$ because $S'$ contains no term in $1/x$. Comparing lowest exponents gives $2e'\ge e'-1$, so $e'\ge-1$, a contradiction. Thus $c'=0$ and $S'(x)=\beta x^{p-1}$ with $\beta\ne0$, where $p$ is a nonzero integer. Then $v=x^{1-p}/\beta$ satisfies~\eqref{eq:rational}.
 \end{proof}
@@ -841,7 +841,7 @@ with $\kappa\in\mathbb C$. Let $t_0\in\mathbb C\setminus\{0\}$, and consider a b
 
 \emph{Proof of Theorem~\ref{thm:strikes}.} For $k'\ne0$, let $\omega_{k'}=|k'|/2$ and
 \[
-f_{k'}(x)=x^{-1/2}\exp\Big(-\frac{\omega_{k'}}2\Big(x+\frac1x\Big)\Big).
+f_{k'}(x)=x^{-1/2}\exp\left(-\frac{\omega_{k'}}2\left(x+\frac1x\right)\right).
 \]
 By~\eqref{eq:iv-X}, $v(k',c)^2/(2|k'|)$ is the quantile of order $\bar c$ of the distribution with density proportional to $f_{k'}$, where $\bar c$ is an affine function of $c$. Applying $v(k',\cdot)$ to a function already obtained therefore amounts to algebraic operations and one step of the fifth type of Theorem~\ref{thm:relative} with $f_*=f_{k'}$. For $k'=0$, it amounts to algebraic operations and $\Phi^{-1}$. We apply Theorem~\ref{thm:relative} to $f=f_k$ and $\mathcal S=\{f_{k'}:k'\ne0,\ |k'|\ne|k|\}$. Condition~(i) fails by Lemma~\ref{lem:rational}, since $S$ contains powers of both signs, and condition~(iii) fails. By Lemma~\ref{lem:monomial}, $f_k$ is not equivalent to $e^{-t^2/2}$, because $S(at^s)$ contains powers of both signs. Suppose that $f_k$ is equivalent to $f_{k'}$. Lemma~\ref{lem:monomial} with $p=p_*=\frac12$ gives $s=1$, and comparing the coefficients of $t$ and of $1/t$ in $S(at)-S_*(t)$ gives $\omega_k\,a=\omega_{k'}$ and $\omega_k/a=\omega_{k'}$. Hence $\omega_k^2=\omega_{k'}^2$ and $|k'|=|k|$, which is excluded. \qed
 
