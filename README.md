@@ -2,9 +2,8 @@
 
 **Adrien Portier**
 
-[![alphaXiv](https://img.shields.io/badge/alphaXiv-2612.implied--volatility--gig-1f6feb.svg)](https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles)
-[![DOI](https://img.shields.io/badge/DOI-10.83249%2F1pzr--hz37-007ec6.svg)](https://doi.org/10.83249/1pzr-hz37)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/black-scholes-implied-volatility-gig-median.pdf)
+[![alphaXiv](https://img.shields.io/badge/alphaXiv-10.83249%2F1pzr--hz37-9a2036.svg)](https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 The implied volatility is the volatility which gives the observed price of an option in the Black–Scholes formula. It is computed numerically, and no formula for it is known except at the money. The same holds for the median of the generalized inverse Gaussian distribution, which contains the inverse Gaussian and the gamma distributions. The [manuscript](paper/black-scholes-implied-volatility-gig-median.pdf) proves that neither quantity has an explicit formula, in a sense that includes all the classical special functions, and classifies the densities of the form $x^{p-1}e^{S(x)}$ whose quantile function is explicit. Explicit two-sided bounds and a circular contour integral formula are treated in the companion repository [`implied-volatility-gig-bounds`](https://github.com/AdrienPortier/implied-volatility-gig-bounds). This repository contains the [LaTeX source](paper/black-scholes-implied-volatility-gig-median.tex), the figures, and the verification script.
