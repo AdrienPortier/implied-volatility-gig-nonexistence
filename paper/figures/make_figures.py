@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import mpmath as mp
 from scipy.optimize import brentq
 from scipy.special import wofz
-from scipy.stats import norm
+from scipy.stats import chi2, norm
 
 DOSSIER = os.path.dirname(os.path.abspath(__file__))
 ENCRE, GRIS, TRAIT = "#191919", "#666666", "#d9d9d9"
@@ -339,26 +339,55 @@ def vol_implicite(k, c):
 
 
 def figure_volatilite():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 3.0), layout="constrained")
+    fig, (a, b, d) = plt.subplots(1, 3, figsize=(7.4, 2.75), layout="constrained")
     for q, col in ((.5, BLEUS[1]), (1, ORANGE), (1.5, BLEUS[2]), (3, BLEUS[3])):
         c0 = max(0, 1 - q)
         c = np.concatenate([c0 + np.geomspace(1e-9, .02, 50), np.linspace(c0 + .025, .95, 90)])
         v = [vol_implicite(np.log(q), x) for x in c]
-        a.plot(np.r_[c0, c], np.r_[0, v], color=col, lw=2, label="$K/F=%g$" % q)
-    a.legend(frameon=False, fontsize=8.5, loc="upper left", handlelength=1.6, labelspacing=.3)
-    a.set(xlim=(0, 1), ylim=(0, 4.2), xlabel="price $c$", ylabel=r"volatility $v=\sigma\sqrt{T}$", title="The strike is fixed")
-    a.set_xticks([0, .25, .5, .75, 1], ["0", "0.25", "0.5", "0.75", "1"])
+        a.plot(np.r_[c0, c], np.r_[0, v], color=col, lw=2, ls="--" if q == 1 else "-", label="$K/F=%g$" % q)
+    a.legend(frameon=False, fontsize=8, loc="upper left", handlelength=2.2, labelspacing=.25, borderaxespad=.1)
+    a.set(xlim=(0, 1), ylim=(0, 4.2), xlabel="price $c$", ylabel=r"volatility $v=\sigma\sqrt{T}$", title="The price varies")
+    a.set_xticks([0, .5, 1], ["0", "0.5", "1"])
     for c, col, nom in ((.6, BLEUS[3], "$c=0.6$"), (.3, BLEUS[2], "$c=0.3$"), (.1, BLEUS[1], "$c=0.1$")):
         q = np.concatenate([1 - c + np.geomspace(1e-6, .03, 40), np.linspace(1 - c + .035, 3, 120)])
         v = [vol_implicite(np.log(x), c) for x in q]
         b.plot(np.r_[1 - c, q], np.r_[0, v], color=col, lw=2)
-        b.text(3.04, v[-1], nom, ha="left", va="center", **TEXTE)
+        b.text(3.12, v[-1], nom, ha="left", va="center", **TEXTE)
         b.plot([1], [2 * norm.ppf((1 + c) / 2)], "o", ms=6, color=ORANGE, mec="white", mew=1, zorder=3)
-    b.annotate("$K=F$: formula", (1, 2 * norm.ppf(.65)), (1.25, .22), ha="left", va="center",
+    b.annotate("$K=F$: formula", (1, 2 * norm.ppf(.55)), (1.35, .1), ha="left", va="center",
                arrowprops=dict(arrowstyle="-", color=GRIS, lw=.6), **TEXTE)
-    b.set(xlim=(0, 3.55), ylim=(0, 2.9), xlabel="strike $K/F$", title="The price is fixed")
+    b.set(xlim=(0, 4.25), ylim=(0, 2.9), xlabel="strike $K/F$", title="The strike varies")
     b.set_xticks([0, 1, 2, 3])
+    for c, col in ((.6, BLEUS[3]), (.3, BLEUS[2]), (.1, BLEUS[1])):     # c = exp(rT) C / K, x = F / K
+        x = np.concatenate([c + np.geomspace(1e-7, .03, 60), np.linspace(c + .04, c + .97, 100), c + 1 - np.geomspace(.025, 1e-6, 40)])
+        v = [vol_implicite(-np.log(y), c / y) for y in x]
+        d.plot(np.r_[x, c + 1], np.r_[v, 0], color=col, lw=2)
+        d.plot([1], [2 * norm.ppf((1 + c) / 2)], "o", ms=6, color=ORANGE, mec="white", mew=1, zorder=3)
+    d.text(.03, .55, "$c_K=0.1$", ha="left", va="center", **TEXTE)
+    d.text(.45, 3.55, "$0.3$", ha="left", va="center", **TEXTE)
+    d.text(.77, 3.55, "$0.6$", ha="left", va="center", **TEXTE)
+    d.set(xlim=(0, 1.7), ylim=(0, 5), xlabel="forward price $F/K$", title="The forward price varies")
+    d.set_xticks([0, .5, 1, 1.5], ["0", "0.5", "1", "1.5"])
     enregistrer(fig, "fig_volatility")
+
+
+# ---------- quantile functions of the chi-squared distribution ----------
+def figure_chi2():
+    fig, ax = plt.subplots(figsize=(4.7, 3.1), layout="constrained")
+    u = np.concatenate([np.linspace(1e-4, .95, 300), np.linspace(.9505, .995, 60)])
+    for nu in range(1, 7):
+        formule = nu == 1 or nu % 2 == 0
+        q = chi2.ppf(u, nu)
+        ax.plot(u, q, color=ORANGE if formule else BLEUS[3], lw=1.8, ls="--" if formule else "-")
+        ax.text(.968, chi2.ppf(.95, nu), r"$\nu=%d$" % nu, ha="left", va="center", **TEXTE)
+    ax.plot([], [], color=ORANGE, lw=1.8, ls="--", label="explicit formula")
+    ax.plot([], [], color=BLEUS[3], lw=1.8, label="no explicit formula")
+    ax.legend(frameon=False, fontsize=8.5, loc="upper left", handlelength=2.4)
+    for l in ax.lines[:6]:
+        x, y = l.get_data(); g = x <= .95; l.set_data(x[g], y[g])
+    ax.set(xlim=(0, 1.08), ylim=(0, 13), xlabel=r"order $\alpha$", ylabel=r"quantile $x_\alpha$")
+    ax.set_xticks([0, .25, .5, .75, .95], ["0", "0.25", "0.5", "0.75", "0.95"])
+    enregistrer(fig, "fig_chi2")
 
 
 # ---------- the two tangents ----------
@@ -580,7 +609,7 @@ def figure_integrale():
     mp.mp.dps = 60
 
 
-FIGURES = dict(volatility=figure_volatilite, newton=figure_newton, circle=figure_cercle, bounds=figure_bornes,
+FIGURES = dict(volatility=figure_volatilite, chi2=figure_chi2, newton=figure_newton, circle=figure_cercle, bounds=figure_bornes,
                iv=figure_iv, rational=figure_rationnelles_fin, convergence=figure_convergence, family=figure_famille,
                integral=figure_integrale)
 

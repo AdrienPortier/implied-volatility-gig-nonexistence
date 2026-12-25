@@ -70,12 +70,12 @@
 \maketitle
 
 \begin{abstract}
-We prove that two classical quantities admit no explicit formula: Black--Scholes implied volatility and the median of the generalized inverse Gaussian distribution. For every strike different from the forward price, implied volatility is not an explicit function of the option price; likewise, for every fixed normalized price, it is not an explicit function of the strike. In both cases, the minimal order of an algebraic differential equation satisfied by implied volatility is two. Here an explicit formula means an expression built in finitely many steps from algebraic operations, elementary functions, antiderivatives, Bessel and hypergeometric functions, the standard normal distribution function and its inverse, and more generally solutions of first-order algebraic differential equations and linear differential equations of arbitrary order. In this broad sense, our result resolves the question posed by S.~Gerhold in \emph{Can there be an explicit formula for implied volatility?} (Appl. Math. E-Notes, 2013). The proof relies on the fact that implied volatility is, up to a simple transformation, a quantile of an inverse Gaussian distribution (W.~Schadner, arXiv:2604.24480, 2026). More generally, we classify the quantiles of all densities proportional to $x^{p-1}e^{S(x)}$, where $S$ is a polynomial in $x$ and $1/x$ containing both positive and negative powers, as well as those of the gamma distribution. On the constructive side, for every strike and every arbitrage-free price, a single evaluation of the Black--Scholes price at any trial volatility yields both a lower and an upper bound for implied volatility, and iterating this enclosure roughly triples the number of exact digits at each step. Analogous certified bounds, together with an exact contour integral formula on a bounded circle, are established for the median.
+We prove that two classical quantities admit no explicit formula: Black--Scholes implied volatility and the median of the generalized inverse Gaussian distribution. For every strike different from the forward price, implied volatility is not an explicit function of the option price. It is not an explicit function of the strike, of the price of the underlying asset, or of the interest rate either. Admitting the implied volatility at all other strikes as a known function of the price does not yield a formula. As a function of the option price or of the strike, implied volatility satisfies an algebraic differential equation of order two and none of lower order. Here an explicit formula means an expression built in finitely many steps from algebraic operations, elementary functions, antiderivatives, Bessel and hypergeometric functions, the standard normal distribution function and its inverse, and more generally solutions of first-order algebraic differential equations and linear differential equations of arbitrary order. In this broad sense, our result resolves the question posed by S.~Gerhold in \emph{Can there be an explicit formula for implied volatility?} (Appl. Math. E-Notes, 2013). The proof relies on the fact that implied volatility is, up to a simple transformation, a quantile of an inverse Gaussian distribution (W.~Schadner, arXiv:2604.24480, 2026). More generally, we determine for which densities proportional to $x^{p-1}e^{S(x)}$, where $S$ is a polynomial in $x$ and $1/x$, the quantile function is explicit. For the $\chi^2$ distribution with $\nu$ degrees of freedom, this holds if and only if $\nu=1$ or $\nu$ is even. As a function of its shape parameter, a quantile of the gamma distribution has no explicit formula, even if the gamma function is admitted. On the constructive side, for every strike and every arbitrage-free price, a single evaluation of the Black--Scholes price at any trial volatility yields both a lower and an upper bound for implied volatility, and iterating this enclosure roughly triples the number of exact digits at each step. Analogous certified bounds, together with an exact contour integral formula on a bounded circle, are established for the median.
 \end{abstract}
 
-\noindent\textbf{Keywords.} Implied volatility, Black--Scholes model, closed-form expression, quantile, median, generalized inverse Gaussian distribution, inverse Gaussian distribution, gamma distribution, differential algebra.
+\noindent\textbf{Keywords.} Implied volatility, Black--Scholes model, closed-form expression, quantile, median, generalized inverse Gaussian distribution, inverse Gaussian distribution, gamma distribution, chi-squared distribution, differential algebra.
 
-\noindent\textbf{MSC 2020.} 91G20; 60E05; 62E15; 12H05; 33B20.
+\noindent\textbf{MSC 2020.} 91G20; 60E05; 62E15; 12H05; 12H20; 33B20.
 
 \section{Introduction}\label{sec:intro}
 
@@ -126,7 +126,7 @@ The question concerns functions rather than individual numbers. For fixed values
 
 \subsection{The implied volatility has no explicit formula}\label{subsec:noiv}
 
-With Definition~\ref{def:explicit} in place, we can state our main nonexistence result for Black--Scholes implied volatility. Away from the money, no explicit formula exists either as a function of the option price at fixed strike or as a function of the strike at fixed normalized price.
+With Definition~\ref{def:explicit} in place, we can state our main nonexistence result for Black--Scholes implied volatility. Away from the money, no explicit formula exists as a function of the option price, of the strike, or of the forward price, when the other data are fixed.
 
 \begin{mainresult}
 \begin{theorem}[No explicit formula for implied volatility]\label{thm:iv}
@@ -138,13 +138,39 @@ where $\Phi$ is the standard normal distribution function.
 \begin{enumerate}
 \item[\textup{(i)}] \textup{(The price varies.)} For every strike $K\ne F$, the implied volatility is not an explicit function of the option price: $c\mapsto v(k,c)$ is not explicit, in the sense of Definition~\ref{def:explicit}, on any interval.
 \item[\textup{(ii)}] \textup{(The strike varies.)} For every $c\in\oointerval{0}{1}$, $k\mapsto v(k,c)$ is not explicit on any open subinterval of $k>\log(1-c)$.
+\item[\textup{(iii)}] \textup{(The forward price varies.)} Let $K$, $T$, $r$, and $C$ be fixed. Then $v\big(\log(K/F),\,e^{rT}C/F\big)$ is not an explicit function of $F$ on any open subinterval of $e^{rT}C<F<e^{rT}C+K$.
 \end{enumerate}
 \end{theorem}
 \end{mainresult}
 
-The theorem applies equally to put options. In part~(i), put--call parity at fixed strike shifts the price by a constant. In part~(ii), the call price divided by the discounted forward is held fixed; the corresponding strike result for puts holds when the put price divided by the discounted strike is held fixed, since this relative put price equals $c_{-k}(v)$.
+The theorem applies equally to put options. In part~(i), put--call parity at fixed strike shifts the price by a constant. Moreover, the put price in units of $e^{-rT}K$ equals $c_{-k}(v)$, with $-k=\log(F/K)$. Parts~(ii) and~(iii) therefore hold for puts, with the roles of $F$ and $K$ exchanged.
 
-At the money ($K=F$), the Black--Scholes equation inverts directly to the classical formula $v(0,c)=2\,\Phi^{-1}\big(\frac{1+c}2\big)$. By Theorem~\ref{thm:iv}, no analogous expression exists for any other strike, even though the graphs look qualitatively similar (Figure~\ref{fig:volatility}).
+In terms of the spot price $S_0$ of the asset, $F=S_0e^{rT}$. The theorem then covers all the data of an option.
+
+\begin{corollary}[Each variable separately]\label{cor:variables}
+Let $\sigma(C,K,S_0,r,T)$ be the implied volatility of a call option on an asset with spot price $S_0$ and forward price $F=S_0e^{rT}$. Fix all variables but one, and let the remaining one vary in an interval on which the price is arbitrage-free. Then $\sigma$ is not an explicit function
+\begin{enumerate}
+\item[\textup{(i)}] of the option price $C$ if $K\ne F$;
+\item[\textup{(ii)}] of the strike $K$, of the spot price $S_0$, or of the interest rate $r$;
+\item[\textup{(iii)}] of the maturity $T$ if $r\ne0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Here $c=C/S_0$ and $k=\log(K/S_0)-rT$. The variable $C$ corresponds to Theorem~\ref{thm:iv}(i), and $S_0$ to Theorem~\ref{thm:iv}(iii). When $K$, $r$, or $T$ varies, $c$ is fixed, and $k$ is an affine function of $\log K$, of $r$, or of $T$ with nonzero slope. Since $\sigma=v(k,c)/\sqrt T$, an explicit formula for $\sigma$ would give an explicit formula for $k\mapsto v(k,c)$, contrary to Theorem~\ref{thm:iv}(ii).
+\end{proof}
+
+If $r=0$, then $k$ and $c$ do not depend on $T$, and $\sigma=v(k,c)/\sqrt T$ is explicit in $T$ for a trivial reason. If $K=F$, the classical formula $v(0,c)=2\,\Phi^{-1}\big(\frac{1+c}2\big)$ applies.
+
+At the money ($K=F$), the Black--Scholes equation inverts directly to the classical formula $v(0,c)=2\,\Phi^{-1}\big(\frac{1+c}2\big)$. By Theorem~\ref{thm:iv}, no analogous expression exists for any other strike, even though the graphs look qualitatively similar (Figure~\ref{fig:volatility}). The formula at the money uses the function $\Phi^{-1}$, which is itself the solution of an inversion problem. One may therefore ask whether the implied volatility at one strike becomes explicit when the implied volatility at other strikes is admitted as a known function. The answer is negative.
+
+\begin{mainresult}
+\begin{theorem}[One strike gives no formula for another]\label{thm:strikes}
+Let $k\ne0$. Add to Definition~\ref{def:explicit} a fifth type of step: applying the function $c\mapsto v(k',c)$, for any real $k'$ with $|k'|\ne|k|$, to a function already obtained. Then $c\mapsto v(k,c)$ still cannot be obtained from $c$ and constants in finitely many steps, on any interval.
+\end{theorem}
+\end{mainresult}
+
+The strikes with $k'=-k$ are excluded because $v(-k,c)=v\big(k,1-e^k(1-c)\big)$, by~\eqref{eq:parity} below.
 
 \begin{corollary}[Minimal differential order]\label{cor:iv-order}
 At fixed $k\ne0$, the minimal order of a nonzero polynomial-coefficient algebraic differential equation for $c\mapsto v(k,c)$ is two. At any fixed $c\in\oointerval{0}{1}$, the minimal order for $k\mapsto v(k,c)$ on any open subinterval of its domain is also two.
@@ -159,7 +185,7 @@ Two features of Theorem~\ref{thm:iv} and Corollary~\ref{cor:iv-order} merit emph
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=.97\textwidth]{figures/fig_volatility.pdf}
-\caption{The implied volatility $v(k,c)$. Left: as a function of the price $c$ for four strikes; each curve is the inverse of the Black--Scholes formula, and the curve for $K/F=\frac12$ starts at the lower arbitrage bound $c=\frac12$. Right: as a function of the strike for three prices. The cases that admit an explicit formula are shown in orange: the curve $K=F$ on the left, and single points on the right.}
+\caption{The implied volatility $v(k,c)$. Left: as a function of the price $c$ for four strikes; each curve is the inverse of the Black--Scholes formula, and the curve for $K/F=\frac12$ starts at the lower arbitrage bound $c=\frac12$. Center: as a function of the strike for three values of $c$. Right: as a function of the forward price for three values of $c_K=e^{rT}C/K$; the volatility tends to $\infty$ as $F$ decreases to $e^{rT}C$. The cases that admit an explicit formula are shown in orange: the dashed curve $K=F$ on the left, and single points on the other two panels.}
 \label{fig:volatility}
 \end{figure}
 
@@ -282,11 +308,17 @@ Up to scale, the gamma distribution depends only on shape $p$, and a stronger ob
 
 \begin{mainresult}
 \begin{theorem}[Quantiles of the gamma distribution]\label{thm:gamma}
-Let $\alpha\in\oointerval{0}{1}$ be fixed. For $p>0$, let $x_\alpha(p)$ be the quantile of order $\alpha$ of the gamma distribution with shape $p$ and unit scale, whose density is $x^{p-1}e^{-x}/\Gamma(p)$ on $\oointerval{0}{\infty}$; for $\alpha=\frac12$, this is the median. The function $p\mapsto x_\alpha(p)$ satisfies no algebraic differential equation, that is, no equation $P(p,x,x',\dots,x^{(n)})=0$ where $P$ is a nonzero polynomial. In particular, it is not explicit, in the sense of Definition~\ref{def:explicit}, on any interval.
+Let $\alpha\in\oointerval{0}{1}$ be fixed. For $p>0$, let $x_\alpha(p)$ be the quantile of order $\alpha$ of the gamma distribution with shape $p$ and unit scale, whose density is $x^{p-1}e^{-x}/\Gamma(p)$ on $\oointerval{0}{\infty}$; for $\alpha=\frac12$, this is the median. Let $\mathcal B$ be the field of meromorphic functions on a connected open set $U\subset\mathbb C$ that contains $\cointerval{0}{\infty}$. On any interval, the function $p\mapsto x_\alpha(p)$ satisfies no algebraic differential equation with coefficients in $\mathcal B$, that is, no equation $P(x,x',\dots,x^{(n)})=0$ where $P$ is a nonzero polynomial with coefficients in $\mathcal B$. In particular, it is not explicit, in the sense of Definition~\ref{def:explicit}, on any interval, even if all functions of $\mathcal B$ are admitted as known functions of $p$.
 \end{theorem}
 \end{mainresult}
 
-The same conclusion holds for the inverse gamma distribution by inversion, and for the $\chi^2$ distribution as a function of the degrees of freedom $2p$. At isolated values of $p$, the median $m_p=x_{1/2}(p)$ can have a simple expression, such as $m_1=\log2$ or $m_{1/2}=\frac12\Phi^{-1}(\frac34)^2$; Theorem~\ref{thm:gamma} rules out any such expression valid on an interval of $p$. It leaves open whether a formula involving $\Gamma(p)$ exists, since $\Gamma$ itself is not explicit in the sense of Definition~\ref{def:explicit}.
+The field $\mathcal B$ contains the rational functions of $p$, the gamma function $\Gamma(p)$, its derivatives, and the Riemann zeta function. Hence no formula for the median of the gamma distribution can be built from $\Gamma(p)$ and the operations of Definition~\ref{def:explicit}. This does not contradict the approximations in the literature. By~\eqref{eq:chi} below, for small $p$,
+\[
+x_\alpha(p)=X+\frac{X^2}{p+1}+O(X^3),\qquad X=\big(\alpha\,\Gamma(1+p)\big)^{1/p},
+\]
+and each partial sum of this expansion is explicit once $\Gamma$ is admitted.
+
+The same conclusion holds for the inverse gamma distribution by inversion, and for the $\chi^2$ distribution as a function of the degrees of freedom $2p$. At isolated values of $p$, the median $m_p=x_{1/2}(p)$ can have a simple expression, such as $m_1=\log2$ or $m_{1/2}=\frac12\Phi^{-1}(\frac34)^2$; Theorem~\ref{thm:gamma} rules out any such expression valid on an interval of $p$.
 
 \subsection{A general theorem}\label{subsec:general}
 
@@ -310,7 +342,47 @@ Let $I$, $p$, and $S$ be as in Theorem~\ref{thm:order}, with $I$ and $p$ fixed, 
 
 By Theorem~\ref{thm:order}, for all $p\in\mathbb R$ and $a,b>0$, the quantile function of $\GIG(p,a,b)$ has no explicit formula in $\alpha$---even for the hyperbola distribution, whose median is explicit. Combined with~\eqref{eq:schadner}, this yields Theorem~\ref{thm:iv}(i). By Theorem~\ref{thm:general}, transcendental functions offer no help when a parameter varies: either the quantile is algebraic (as occurs by symmetry or scaling), or it admits no explicit formula at all. This yields Theorem~\ref{thm:noformula} and hence Theorem~\ref{thm:iv}(ii). Note also that the class~\eqref{eq:class} includes all powers $X^{1/n}$ ($n\ge1$) of $X\sim\GIG(p,a,b)$, as well as truncations of these distributions to fixed intervals.
 
-The presence of a negative power of $x$ is necessary in both theorems. The exponential distribution has the explicit quantile function $-\log(1-\alpha)$, and the absolute value of a standard normal random variable has quantile function $\Phi^{-1}\big(\frac{1+\alpha}2\big)$. Similarly, $N(\omega,1)$ restricted to $\oointerval{0}{\infty}$ has density proportional to $e^{\omega x-x^2/2}$ and quantile $\omega-\Phi^{-1}\big((1-\alpha)\Phi(\omega)\big)$, which is explicit yet transcendental in $\omega$.
+The presence of a negative power of $x$ is necessary in both theorems. The exponential distribution has the explicit quantile function $-\log(1-\alpha)$, and the absolute value of a standard normal random variable has quantile function $\Phi^{-1}\big(\frac{1+\alpha}2\big)$. Similarly, $N(\omega,1)$ restricted to $\oointerval{0}{\infty}$ has density proportional to $e^{\omega x-x^2/2}$ and quantile $\omega-\Phi^{-1}\big((1-\alpha)\Phi(\omega)\big)$, which is explicit yet transcendental in $\omega$. When the order varies, the next theorem shows that these examples are typical. It covers all polynomials in $x$ and $1/x$.
+
+\begin{mainresult}
+\begin{theorem}[Complete classification when the order varies]\label{thm:class}
+Let $I\subset\oointerval{0}{\infty}$ be an interval, bounded or not, let $p\in\mathbb R$, and let $S$ be any polynomial in $x$ and $1/x$. Let $x_\alpha$ be the quantile of order $\alpha$ of the distribution on $I$ whose density is proportional to $x^{p-1}e^{S(x)}$. The function $\alpha\mapsto x_\alpha$ is explicit on some subinterval of $\oointerval{0}{1}$ if and only if one of the following conditions holds:
+\begin{enumerate}
+\item[\textup{(i)}] the linear equation
+\begin{equation}\label{eq:rational}
+v'(x)+\Big(\frac{p-1}x+S'(x)\Big)v(x)=1
+\end{equation}
+has a solution $v$ that is a polynomial in $x$ and $1/x$;
+\item[\textup{(ii)}] $p\ne0$ and $S(x)=Ax^{2p}+Bx^p+C$ with $A\ne0$;
+\item[\textup{(iii)}] $p=0$ and $S$ is constant.
+\end{enumerate}
+In case~\textup{(i)}, $(\alpha+\alpha_0)\,x_\alpha'=v(x_\alpha)$ for some constant $\alpha_0$. In case~\textup{(ii)}, $x_\alpha^p$ is an affine function of $\Phi^{-1}(\beta_0+\beta_1\alpha)$, where $\beta_0$ and $\beta_1$ are constants. In case~\textup{(iii)}, $x_\alpha=e^{\beta_0+\beta_1\alpha}$.
+\end{theorem}
+\end{mainresult}
+
+Condition~(i) is a finite computation: if $S$ contains powers of both signs, no such $v$ exists; if all exponents of $S$ are nonnegative and the largest one is $r\ge1$, then $v$ can exist only if $p$ is an integer and $p\ge r$ (Lemma~\ref{lem:rational}). The case of negative exponents reduces to this one by $x\mapsto1/x$. For the gamma distribution, the conclusion is as follows.
+
+\begin{corollary}[Gamma and $\chi^2$ distributions, the order varies]\label{cor:chi2}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(i)}] The quantile function $\alpha\mapsto x_\alpha$ of the gamma distribution with shape $p>0$ is explicit on some interval if and only if $p=\frac12$ or $p$ is a positive integer.
+\item[\textup{(ii)}] The quantile function of the $\chi^2$ distribution with $\nu\in\{1,2,3,\dots\}$ degrees of freedom is explicit on some interval if and only if $\nu=1$ or $\nu$ is even.
+\item[\textup{(iii)}] Let $p>0$, and let $r\ge1$ be an integer. The quantile function of the distribution on $\oointerval{0}{\infty}$ with density proportional to $x^{p-1}e^{-x^r}$ is explicit on some interval if and only if $p/r=\frac12$ or $p/r$ is a positive integer.
+\end{enumerate}
+\end{corollary}
+
+For shape $p=\frac12$, the formula is $x_\alpha=\frac12\,\Phi^{-1}\big(\frac{1+\alpha}2\big)^2$. For an integer $p\ge1$, $1-\alpha=e^{-x}\sum_{j<p}x^j/j!$ with $x=x_\alpha$, and the first-order equation is
+\[
+(1-\alpha)\,x^{p-1}x'=(p-1)!\sum_{j=0}^{p-1}\frac{x^j}{j!};
+\]
+for $p=2$, its solution is expressed with the Lambert $W$ function. By contrast, the quantile function of the $\chi^2$ distribution with three degrees of freedom has no explicit formula, and neither does that of the Maxwell distribution, whose density is proportional to $x^2e^{-x^2/2}$ (Figure~\ref{fig:chi2}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.62\textwidth]{figures/fig_chi2.pdf}
+\caption{Quantile functions of the $\chi^2$ distribution with $\nu=1,\dots,6$ degrees of freedom. The dashed orange curves have an explicit formula; the solid blue curves, for $\nu=3$ and $\nu=5$, have none (Corollary~\ref{cor:chi2}).}
+\label{fig:chi2}
+\end{figure}
 
 \subsection{Summary of the results}\label{subsec:summary}
 
@@ -328,7 +400,7 @@ Two further results address the median of these distributions: an exact integral
 \midrule
 At the money\newline $K=F$ & \textbf{Yes:} $v=2\,\Phi^{-1}\big(\frac{1+c}2\big)$ (classical). & --- & --- \\
 \addlinespace
-Away from the money\newline $K\ne F$ & \textbf{No,} in neither price nor strike (Theorem~\ref{thm:iv}; non-$D$-finite by Gerhold~\cite{Gerhold2013}). & Unbounded contour (Schadner~\cite{Schadner2026b}); bounded circle for $\bar c=\frac12$ (Section~\ref{subsec:thm-exact}). & Fixed bounds (Tehranchi~\cite{Tehranchi2016}; Choi, Huh, and Su~\cite{ChoiHuhSu2024}); lower iterations (\cite{ChoiHuhSu2024}, Le~Floc'h~\cite{LeFloch2026}). Two-sided bounds from one evaluation, arbitrarily tight after $n$ steps (Theorem~\ref{thm:iv-bounds}). \\
+Away from the money\newline $K\ne F$ & \textbf{No,} in none of the variables $C$, $K$, $F$, $r$ (Theorem~\ref{thm:iv}, Corollary~\ref{cor:variables}), nor from other strikes (Theorem~\ref{thm:strikes}). Non-$D$-finite by Gerhold~\cite{Gerhold2013}. & Unbounded contour (Schadner~\cite{Schadner2026b}); bounded circle for $\bar c=\frac12$ (Section~\ref{subsec:thm-exact}). & Fixed bounds (Tehranchi~\cite{Tehranchi2016}; Choi, Huh, and Su~\cite{ChoiHuhSu2024}); lower iterations (\cite{ChoiHuhSu2024}, Le~Floc'h~\cite{LeFloch2026}). Two-sided bounds from one evaluation, arbitrarily tight after $n$ steps (Theorem~\ref{thm:iv-bounds}). \\
 \midrule[\heavyrulewidth]
 \multicolumn{4}{@{}l}{\textbf{2. Median $m$ of the generalized inverse Gaussian distribution $\GIG(p,a,b)$}} \\
 \midrule
@@ -342,14 +414,14 @@ Inverse Gaussian $\IG(\mu,\lambda)$\newline $p=-\frac12$, $a=\frac{\lambda}{\mu^
 \addlinespace
 Reciprocal inverse Gaussian\newline $p=\frac12$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{12.0cm}@{}}{Distribution of $1/X$ for $X\sim\IG(\mu,\lambda)$, with median $1/m$; same results as for $p=-\frac12$.} \\
 \addlinespace
-Gamma, shape $p$\newline $p>0$, $b=0$ & \textbf{No,} not in $p$ (Theorem~\ref{thm:gamma}). & Unbounded contour (Schadner~\cite{Schadner2026b}); bounded circle (Theorem~\ref{thm:exact}). & $p-\frac13<m<p$ (Chen and Rubin~\cite{ChenRubin1986}); sharper fixed bounds (\cite{BergPedersen2006,GauntMerkle2021,Lyon2023}). For $p>\frac13$, arbitrarily tight after $n$ steps (Theorem~\ref{thm:gig-bounds}). \\
+Gamma, shape $p$\newline $p>0$, $b=0$ & \textbf{No,} not in $p$, even with $\Gamma$ (Theorem~\ref{thm:gamma}). Quantiles in $\alpha$: only for $p=\frac12,1,2,3,\dots$ (Corollary~\ref{cor:chi2}). & Unbounded contour (Schadner~\cite{Schadner2026b}); bounded circle (Theorem~\ref{thm:exact}). & $p-\frac13<m<p$ (Chen and Rubin~\cite{ChenRubin1986}); sharper fixed bounds (\cite{BergPedersen2006,GauntMerkle2021,Lyon2023}). For $p>\frac13$, arbitrarily tight after $n$ steps (Theorem~\ref{thm:gig-bounds}). \\
 \addlinespace
-$\chi^2_\nu$\newline $p=\frac\nu2$, $a=1$, $b=0$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{12.0cm}@{}}{Special case of the gamma distribution; same results in the degrees of freedom $\nu$.} \\
+$\chi^2_\nu$\newline $p=\frac\nu2$, $a=1$, $b=0$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{12.0cm}@{}}{Special case of the gamma distribution; same results in the degrees of freedom $\nu$. The quantile function is explicit in $\alpha$ only for $\nu=1$ and for even $\nu$ (Corollary~\ref{cor:chi2}).} \\
 \addlinespace
 Inverse gamma, shape $s$\newline $p=-s<0$, $a=0$ & \multicolumn{3}{>{\raggedright\arraybackslash}p{12.0cm}@{}}{Distribution of $1/X$ for gamma $X$ of shape $s$, with median $1/m$; same results as for the gamma distribution.} \\
 \bottomrule
 \end{tabular}
-\caption{Overview of our results alongside the existing literature. In Part~2, the family has density~\eqref{eq:density}; the nonexistence results hold for quantiles of all orders $\alpha\in\oointerval{0}{1}$, whereas the circular contour formulas and iterative bounds apply to the median. Here $\psi(q)=\frac1a\big(q+\sqrt{q^2+ab}\big)$, and $\rho_-$, $\rho_+$ are the rational functions of $\lambda/\mu$ in Theorem~\ref{thm:ig-bounds}. Gamma bounds are stated for unit scale ($a=2$).}
+\caption{Overview of our results alongside the existing literature. In Part~2, the family has density~\eqref{eq:density}; the nonexistence results in the parameters hold for quantiles of all orders $\alpha\in\oointerval{0}{1}$, whereas the circular contour formulas and iterative bounds apply to the median. Here $\psi(q)=\frac1a\big(q+\sqrt{q^2+ab}\big)$, and $\rho_-$, $\rho_+$ are the rational functions of $\lambda/\mu$ in Theorem~\ref{thm:ig-bounds}. Gamma bounds are stated for unit scale ($a=2$).}
 \label{tab:results}
 \end{table}
 
@@ -364,17 +436,19 @@ The paper divides naturally into two largely independent parts---nonexistence pr
 \label{fig:structure}
 \end{figure}
 
-\emph{Nonexistence.} The quantile function $x(\alpha)$ of a fixed density $f$ satisfies the differential equation $x'f(x)=1$. Suppose that $x$ is explicit, and consider the last function introduced to express it. If this final function appears nontrivially, then $x$ and its derivatives satisfy polynomial relations over the field generated by the preceding steps, and may therefore be viewed as functions on an algebraic curve. Comparing orders of zeros and poles in the differential equation shows that $x'$ has no pole anywhere on this curve. Because a function without poles on an algebraic curve lies in the base field, $x$ can be written without the final function. Peeling off the steps one after another reduces $x$ to an algebraic function, from which a final obstruction yields a contradiction. When a parameter of the density varies, the differential equation has higher order, but the elimination strategy is the same.
+\emph{Nonexistence.} The quantile function $x(\alpha)$ of a fixed density $f$ satisfies the differential equation $x'f(x)=1$. Suppose that $x$ is explicit, and consider the last function introduced to express it. If this final function appears nontrivially, then $x$ and its derivatives satisfy polynomial relations over the field generated by the preceding steps, and may therefore be viewed as functions on an algebraic curve. Comparing orders of zeros and poles in the differential equation shows that $x'$ has no pole anywhere on this curve. Because a function without poles on an algebraic curve lies in the base field, $x$ can be written without the final function. Peeling off the steps one after another reduces $x$ to an algebraic function, from which a final obstruction yields a contradiction. When a parameter of the density varies, the differential equation has higher order, but the elimination strategy is the same. When $S$ contains powers of only one sign, the comparison of orders no longer suffices, since explicit cases exist. It is replaced by two differential forms attached to each quantile function and invariant under the derivation. If one quantile function appears in a formula for another, the invariant forms of the two functions are linear combinations of each other with constant coefficients. This determines all explicit cases.
 
-Section~\ref{sec:example} illustrates this argument on an elementary example using only rational functions. Section~\ref{sec:tools} develops the general differential-algebraic tools, Section~\ref{sec:order} proves Theorem~\ref{thm:order} and Theorem~\ref{thm:iv}(i), and Section~\ref{sec:noformula} proves Theorem~\ref{thm:general}. Algebraic quantiles are classified in Section~\ref{sec:algebraic} via analytic continuation, completing the proofs of Theorem~\ref{thm:noformula} and Theorem~\ref{thm:iv}(ii). The gamma distribution requires a separate argument (Section~\ref{sec:gamma}): as $p\to0^+$, the quantile agrees with $(\alpha\Gamma(1+p))^{1/p}$ up to exponentially small terms, and Theorem~\ref{thm:gamma} follows from H\"older's theorem~\cite{Holder1886} that $\Gamma$ satisfies no algebraic differential equation.
+Section~\ref{sec:example} illustrates this argument on an elementary example using only rational functions. Section~\ref{sec:tools} develops the general differential-algebraic tools, and Section~\ref{sec:order} proves Theorem~\ref{thm:order} and Theorem~\ref{thm:iv}(i). Section~\ref{sec:class} proves Theorems~\ref{thm:class} and~\ref{thm:strikes} and Corollary~\ref{cor:chi2}. Section~\ref{sec:noformula} proves Theorem~\ref{thm:general}. Algebraic quantiles are classified in Section~\ref{sec:algebraic} via analytic continuation, completing the proofs of Theorem~\ref{thm:noformula} and Theorem~\ref{thm:iv}(ii) and~(iii). The gamma distribution requires a separate argument (Section~\ref{sec:gamma}). Near $p=0$, the quantile is a power series in $X=(\alpha\Gamma(1+p))^{1/p}$ whose coefficients are analytic in $p$. Its successive derivatives involve the integrals $\int_0^xs^{p-1}(\log s)^je^{-s}\dd s$, $j=0,1,2,\dots$, which are algebraically independent by a theorem of Ostrowski~\cite{Ostrowski1946}.
 
-\emph{Bounds and integral formulas.} Section~\ref{sec:ivproof} proves Theorem~\ref{thm:iv-bounds} using only two elementary inequalities for the normal Mills ratio; it is independent of Sections~\ref{sec:example}--\ref{sec:gamma}. Sections~\ref{sec:exact} and~\ref{sec:bounds} establish the circular contour representation and iterative bounds for the median. Section~\ref{sec:illus} presents numerical illustrations and comparisons with existing bounds; it is not used in any proof. Section~\ref{sec:open} collects open questions.
+\emph{Bounds and integral formulas.} Section~\ref{sec:ivproof} proves Theorem~\ref{thm:iv-bounds} using only two elementary inequalities for the normal Mills ratio; it is independent of Sections~\ref{sec:example}--\ref{sec:gamma}. Sections~\ref{sec:exact} and~\ref{sec:bounds} establish the circular contour representation and iterative bounds for the median. Section~\ref{sec:illus} presents numerical illustrations and comparisons with existing bounds; it is not used in any proof.
+
+\emph{Scope.} When a parameter varies, Theorem~\ref{thm:general} requires powers of both signs in $S$. The beta and Student distributions, as functions of their shape parameters, are not of the form~\eqref{eq:class} and are not treated here.
 
 \emph{Prerequisites.} To keep the paper self-contained, Appendix~\ref{app:algebra} reviews with examples the algebraic notions used in Sections~\ref{sec:tools}--\ref{sec:noformula} (fields, derivations, algebraic and transcendental functions, transcendence degree, algebraic curves, and Puiseux series), and Appendix~\ref{app:complex} does the same for complex analysis (poles, Cauchy's integral formula, and analytic continuation).
 
 \subsection{Related results}\label{subsec:known}
 
-\emph{Nonexistence of formulas.} Gerhold~\cite{Gerhold2013} proved that implied volatility is not $D$-finite jointly in the underlying price, strike, and option price, meaning that it satisfies no complete system of linear differential equations with polynomial coefficients in these variables. Because quotients and compositions of $D$-finite functions need not be $D$-finite, this does not exclude all explicit expressions. The irreducibility of a differential equation---the impossibility of expressing its solutions in terms of simpler functions---was proved for the first Painlev\'e equation by Nishioka~\cite{Nishioka1988} and Umemura~\cite{Umemura1990}; Propositions~\ref{prop:key-order} and~\ref{prop:key} below are results of the same nature. For the Lambert $W$ function and related transcendental equations, see Rosenlicht~\cite{Rosenlicht1969} and Bronstein, Corless, Davenport, and Jeffrey~\cite{BronsteinEtAl2008}. Steinbrecher and Shaw~\cite{SteinbrecherShaw2008} studied the differential equations satisfied by quantiles as functions of their order.
+\emph{Nonexistence of formulas.} Gerhold~\cite{Gerhold2013} proved that implied volatility is not $D$-finite jointly in the underlying price, strike, and option price, meaning that it satisfies no complete system of linear differential equations with polynomial coefficients in these variables. Because quotients and compositions of $D$-finite functions need not be $D$-finite, this does not exclude all explicit expressions. The irreducibility of a differential equation---the impossibility of expressing its solutions in terms of simpler functions---was proved for the first Painlev\'e equation by Nishioka~\cite{Nishioka1988} and Umemura~\cite{Umemura1990}; Propositions~\ref{prop:key-order} and~\ref{prop:key} below are results of the same nature. For the Lambert $W$ function and related transcendental equations, see Rosenlicht~\cite{Rosenlicht1969} and Bronstein, Corless, Davenport, and Jeffrey~\cite{BronsteinEtAl2008}. Steinbrecher and Shaw~\cite{SteinbrecherShaw2008} studied the differential equations satisfied by quantiles as functions of their order. Differential forms invariant under a derivation were used by Ax~\cite{Ax1971} and Rosenlicht~\cite{Rosenlicht1976} to prove algebraic independence. For the second-order equations $x''=x'f(x)$ with $f$ rational, Freitag, Jaoui, Marker, and Nagloo~\cite{FreitagEtAl2023} gave a criterion of irreducibility (strong minimality), and classified the algebraic relations between the solutions when it holds. The equation of a quantile function is $x''=-(x')^2f'(x)/f(x)$. Section~\ref{sec:class} determines when its solutions are explicit and when a solution of one such equation is algebraic over solutions of others.
 
 \emph{Bounds for the implied volatility.} Tehranchi~\cite{Tehranchi2016} established bounds involving only $\Phi$, $\Phi^{-1}$, and elementary functions, and Choi, Huh, and Su~\cite{ChoiHuhSu2024} sharpened them; the initial point $w_0$ in Theorem~\ref{thm:iv-bounds} is one of their lower bounds. Choi, Huh, and Su proved the concavity of $\log c_k$ for $K\ge F$ and applied it in Newton's method. Le~Floc'h~\cite{LeFloch2026} proved both the concavity of $\log c_k$ and the convexity of $-\log(1-c_k)$ and used them in higher-order root-finders; Proposition~\ref{prop:concave} below gives a concise Mills-ratio proof of both properties. In those two papers, the iterates increase toward $v$, yielding lower bounds. Here both functions are applied simultaneously from any trial point, yielding two-sided enclosures with exact width~\eqref{eq:KL}. Whereas those papers---like J\"ackel~\cite{Jackel2015}---target fast numerical evaluation, our emphasis is on certified enclosures.
 
@@ -487,7 +561,7 @@ A function is \emph{explicit} on an interval if it coincides on some subinterval
 \item[(c)] $y,y',\dots,y^{(n-1)}$, where $y$ is a solution of a linear differential equation of order $n$ with coefficients in $\KK_i$; or
 \item[(d)] $\theta=\Phi^{-1}(f)$ and $\xi=e^{\theta^2/2}$, where $f\in \KK_i$.
 \end{enumerate}
-This formalizes Definition~\ref{def:explicit}: the chain records the steps of a formula, and $\KK_i$ consists of all functions obtainable in the first $i$ steps. Steps~(a), (b), and~(c) correspond to types~1, 2, and~3, while~(d) accounts for the inverse normal function in type~4. For instance, $e^{\sqrt\omega}$ corresponds to the chain $\mathbb C(\omega)\subset\mathbb C(\omega,\sqrt\omega)\subset\mathbb C(\omega,\sqrt\omega,e^{\sqrt\omega})$. To prove that a function is not explicit, we show that it can never appear for the first time at any step of any such chain.
+The functions are complex-valued, and $\Phi^{-1}$ denotes any analytic branch of the inverse of the entire function $\Phi$. This formalizes Definition~\ref{def:explicit}: the chain records the steps of a formula, and $\KK_i$ consists of all functions obtainable in the first $i$ steps. Steps~(a), (b), and~(c) correspond to types~1, 2, and~3, while~(d) accounts for the inverse normal function in type~4. For instance, $e^{\sqrt\omega}$ corresponds to the chain $\mathbb C(\omega)\subset\mathbb C(\omega,\sqrt\omega)\subset\mathbb C(\omega,\sqrt\omega,e^{\sqrt\omega})$. To prove that a function is not explicit, we show that it can never appear for the first time at any step of any such chain.
 
 Let us verify that all functions listed after Definition~\ref{def:explicit} arise in this way. Let $f\in \KK_i$. Step~(b) yields $e^f$, $\log f$, and antiderivatives of $f$, whose derivatives are $f'e^f$, $f'/f$, and $f$. It also yields the Lambert function $W(f)$, since $\theta e^\theta=f$ implies $f\,\theta'(1+\theta)=f'\theta$. Two steps of type~(b) yield $\Phi(f)$, whose derivative is $f'e^{-f^2/2}/\sqrt{2\pi}$. Step~(c) yields $K_\nu(f)$ and generalized hypergeometric functions of $f$ with constant parameters. In~(c) the linear equation may be assumed homogeneous: if its right-hand side is $h\ne0$, dividing by $h$ and differentiating eliminates it.
 
@@ -659,6 +733,208 @@ Thus the relative price is invariant under $k\mapsto -k$, and~\eqref{eq:schadner
 \end{equation}
 
 \emph{Proof of Theorem~\ref{thm:iv}, part} (i). Fix $k\ne0$. By~\eqref{eq:iv-X}, $\bar c\mapsto v(k,c)^2/(2|k|)$ is the quantile function of $\GIG(\frac12,\frac{|k|}2,\frac{|k|}2)$, whose density has the form~\eqref{eq:class} with constant coefficients. By Theorem~\ref{thm:order}, it is not explicit on any interval. Since~\eqref{eq:relative} expresses $\bar c$ as an affine function of $c$ with constant coefficients, $c\mapsto v(k,c)$ is not explicit on any interval either. \qed
+
+\section{The Order Varies: Complete Classification}\label{sec:class}
+
+This section proves Theorems~\ref{thm:class} and~\ref{thm:strikes} and Corollary~\ref{cor:chi2}. As in Section~\ref{sec:order}, the density is fixed and the order $\alpha$ varies, but $S$ may contain powers of only one sign. The comparison of orders in Proposition~\ref{prop:key-order} is then not sufficient: if $S(0)$ is finite, $x$ may vanish at a place where $D$ lowers orders. We use differential forms instead. They also treat all quantile functions, including $\Phi^{-1}$, in the same way.
+
+\subsection{Differential forms}\label{subsec:forms}
+
+Let $\KK\subset\LL$ be fields, where $\LL$ is generated over $\KK$ by finitely many elements. A \emph{differential form} of $\LL$ over $\KK$ is a finite sum $\sum_jz_j\dd w_j$ with $z_j,w_j\in\LL$. The computation rules are the usual ones: $\dd(z+w)=\dd z+\dd w$, $\dd(zw)=z\dd w+w\dd z$, and $\dd a=0$ for $a\in\KK$. The elements of $\KK$ are treated as constants, even when they are functions of $\alpha$. For instance, if $\KK=\overline{\mathbb C(\alpha)}$ and $\LL=\KK(x)$, then $\dd(\alpha x^2)=2\alpha x\dd x$. We need three facts; see Rosenlicht~\cite{Rosenlicht1976} for the first two and Stichtenoth~\cite[Chapter~4]{Stichtenoth2009} for the third.
+\begin{enumerate}
+\item[(F1)] Elements $w_1,\dots,w_m$ of $\LL$ are algebraically independent over $\KK$ if and only if $\dd w_1,\dots,\dd w_m$ are linearly independent over $\LL$. In particular, $\dd w=0$ if and only if $w$ is algebraic over $\KK$. The dimension of the space of forms over $\LL$ is the transcendence degree of $\LL$ over $\KK$.
+\item[(F2)] A derivation $D$ of $\LL$ with $D(\KK)\subset\KK$ acts on forms by
+\[
+\mathcal L(z\dd w)=(Dz)\dd w+z\dd(Dw).
+\]
+Hence $\mathcal L(\dd w)=\dd(Dw)$, and $\mathcal L(z\,\omega)=(Dz)\,\omega+z\,\mathcal L\omega$ for every form $\omega$.
+\item[(F3)] If the transcendence degree is $1$ and $\KK$ is algebraically closed, then at each place with local parameter $\zeta$, a form is a Laurent series in $\zeta$ times $\dd\zeta$. If $w$ has a pole of order $\mu\ge1$, then $\dd w$ has a pole of order $\mu+1$. For every $w\ne0$, the form $\dd w/w$ has at most a simple pole.
+\end{enumerate}
+A form $\omega$ is \emph{invariant} if $\mathcal L\omega=0$. If $\omega\ne0$ and $z\,\omega$ are invariant, then (F2) gives $Dz=0$.
+
+\begin{lemma}\label{lem:logforms}
+Let $\KK$ be algebraically closed, $z\in\LL$, $w_1,\dots,w_m\in\LL\setminus\{0\}$, and $c_1,\dots,c_m\in\KK$. If $\dd z=\sum_jc_j\dd w_j/w_j$, then $z\in\KK$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $z\notin\KK$. Then $z$ is transcendental over $\KK$ and belongs to a transcendence basis $z,t_2,\dots,t_d$ of $\LL$. Let $\KK'$ be the algebraic closure of $\KK(t_2,\dots,t_d)$ and $\LL'=\KK'\LL$. The relation persists over $\KK'$, the transcendence degree of $\LL'$ over $\KK'$ is $1$, and $z\notin\KK'$. By~$(\ast)$, $z$ has a pole. At this place, $\dd z$ has a pole of order at least $2$, whereas the right-hand side has at most a simple pole, a contradiction.
+\end{proof}
+
+\subsection{The two invariant forms of a quantile function}\label{subsec:invariant}
+
+Let $f_*(t)=t^{p_*-1}e^{S_*(t)}$, where $p_*\in\mathbb R$ and $S_*$ is a nonconstant polynomial in $t$ and $1/t$ with complex coefficients, and put $\ell_*=f_*'/f_*$. Let $\KK$ be a differential field and $g\in\KK$. We apply to $g$ a branch of the inverse of an antiderivative of $f_*$. The result $\theta$ satisfies $f_*(\theta)\,D\theta=Dg$. With $\eta\triangleq1/f_*(\theta)$,
+\begin{equation}\label{eq:qstep}
+D\theta=(Dg)\,\eta,\qquad D\eta=-\ell_*(\theta)\,(Dg)\,\eta^2 .
+\end{equation}
+The step from $\KK$ to $\KK(\theta,\eta)$ is the common form of all inversions of this paper. The function $\Phi^{-1}$ corresponds to $p_*=1$ and $S_*(t)=-\frac{t^2}2-\frac12\log(2\pi)$; then $\eta=\sqrt{2\pi}\,\xi$ in the notation of~\eqref{eq:quantile-step}. For the quantile function $x=x_\alpha$ itself, we include the normalizing constant of the density in $S$. Then $g=\alpha$, $\theta=x$, and $\eta=y=Dx$, and~\eqref{eq:qstep} is~\eqref{eq:order-ode}.
+
+Define two forms of $\KK(\theta,\eta)$ over $\KK$ by
+\begin{equation}\label{eq:Omega}
+\Omega_1\triangleq\frac{\dd\eta}\eta+\ell_*(\theta)\dd\theta,\qquad \Omega_2\triangleq\frac{\dd\theta}\eta-g\,\Omega_1 .
+\end{equation}
+
+\begin{lemma}\label{lem:invariant}
+The forms $\Omega_1$ and $\Omega_2$ are invariant. Moreover, $\dd\Omega_1=0$ and $\dd\Omega_2=-\Omega_1\wedge\Omega_2$.
+\end{lemma}
+
+\begin{proof}
+By (F2), $\mathcal L(\dd\eta/\eta)=\dd(D\eta/\eta)$ and $\mathcal L(\ell_*(\theta)\dd\theta)=\dd(\ell_*(\theta)\,D\theta)$. Hence $\mathcal L\Omega_1=\dd\big(D\eta/\eta+\ell_*(\theta)\,D\theta\big)=0$ by~\eqref{eq:qstep}. Next,
+\[
+\mathcal L\Big(\frac{\dd\theta}\eta\Big)=\frac{\dd(D\theta)}\eta-\frac{D\eta}{\eta^2}\dd\theta=(Dg)\Big(\frac{\dd\eta}\eta+\ell_*(\theta)\dd\theta\Big)=(Dg)\,\Omega_1 ,
+\]
+and $\mathcal L(g\,\Omega_1)=(Dg)\,\Omega_1$, so $\mathcal L\Omega_2=0$. The form $\Omega_1$ is closed because $\ell_*(\theta)\dd\theta$ depends on one variable. Finally, $\dd(\dd\theta/\eta)=-\eta^{-2}\dd\eta\wedge\dd\theta=-\Omega_1\wedge\dd\theta/\eta=-\Omega_1\wedge\Omega_2$, and $\dd(g\,\Omega_1)=0$.
+\end{proof}
+
+For the quantile function $x$, we denote these forms by
+\begin{equation}\label{eq:omega}
+\omega_1=\frac{\dd y}y+\ell(x)\dd x=\frac{\dd y}y+(p-1)\frac{\dd x}x+\dd S(x),\qquad \omega_2=\frac{\dd x}y-\alpha\,\omega_1 .
+\end{equation}
+
+\subsection{Transcendence degree one}\label{subsec:degree-one}
+
+\begin{lemma}\label{lem:rational}
+Let $S$ be a nonconstant polynomial in $x$ and $1/x$, and suppose that~\eqref{eq:rational} has a solution $v$ that is a polynomial in $x$ and $1/x$. Then all nonzero exponents of $S$ have the same sign. If they are positive and $r$ is the largest one, then $p$ is an integer and $p\ge r$. For $S(x)=\beta x^r+\mathrm{const}$ with $r\ge1$ and $\beta\ne0$, a solution exists if and only if $p/r$ is a positive integer.
+\end{lemma}
+
+\begin{proof}
+Let $j_0\le j_1$ be the lowest and highest exponents in $v$. If $S$ has the highest exponent $r\ge1$, the term of exponent $r-1+j_1$ in $S'v$ is not canceled in~\eqref{eq:rational}, so $r-1+j_1=0$ and $j_1=1-r$. If $S$ also has the lowest exponent $-q\le-1$, the same argument gives $j_0=1+q>j_1$, which is impossible. If all exponents of $S$ are nonnegative, the lowest exponent on the left-hand side is $j_0-1\le-r<0$, with coefficient $(j_0+p-1)$ times that of $x^{j_0}$ in $v$. It must vanish, so $p=1-j_0\ge r$. For $S=\beta x^r+\mathrm{const}$, the exponents of $v$ are $1-r,1-2r,\dots$, the coefficient of $x^{1-(i+1)r}$ is $(ir-p)/(r\beta)$ times that of $x^{1-ir}$, and the recurrence stops if and only if $p=ir$ for some $i\ge1$.
+\end{proof}
+
+\begin{proposition}\label{prop:key-class}
+Let $S$ be nonconstant, let $\KK$ be an algebraically closed differential field containing $\overline{\mathbb C(\alpha)}$, and let $x\ne0$ and $y=Dx\ne0$ satisfy~\eqref{eq:order-ode}. If $x$ and $y$ are algebraic over an extension of $\KK$ of transcendence degree at most $1$ and if $x\notin\KK$, then~\eqref{eq:rational} has a solution $v$ that is a polynomial in $x$ and $1/x$.
+\end{proposition}
+
+\begin{proof}
+Set $\LL=\KK(x,y)$, a differential field of transcendence degree $1$ over $\KK$. If $\omega_1=0$, then $\dd S(x)=-\dd y/y-(p-1)\dd x/x$, so $S(x)\in\KK$ by Lemma~\ref{lem:logforms}, and $x\in\KK$, a contradiction. Hence $\omega_1\ne0$. By (F1), $\omega_2=c\,\omega_1$ for some $c\in\LL$, and $Dc=0$ because both forms are invariant. Thus
+\begin{equation}\label{eq:prop-forms}
+\dd x=(\alpha+c)\,y\,\omega_1 .
+\end{equation}
+
+\emph{First case: $c\in\KK$.} Put $v=(\alpha+c)\,y$. It is nonzero by~\eqref{eq:prop-forms}, and since $\alpha+c\in\KK$, $\omega_1=\dd v/v+\ell(x)\dd x$. Equation~\eqref{eq:prop-forms} becomes $\dd x=\dd v+\ell(x)\,v\dd x$. In terms of the derivation $\mathrm d/\mathrm dx$ of $\LL$ over $\KK$,
+\[
+\frac{\mathrm dv}{\mathrm dx}+\ell(x)\,v=1 .
+\]
+The average of the conjugates of $v$ over $\KK(x)$ satisfies the same equation, so we may assume $v\in\KK(x)$. If $v$ had a pole of order $\nu\ge1$ at a point $x_0\in\KK\setminus\{0\}$, then $\mathrm dv/\mathrm dx$ would have a pole of order $\nu+1$ there, whereas $\ell(x)\,v$ would have a pole of order at most $\nu$. Hence $v$ is a polynomial in $x$ and $1/x$ with coefficients in $\KK$. Let $\pi:\KK\to\mathbb C$ be a $\mathbb C$-linear map with $\pi(1)=1$. Since the coefficients of $\ell$ lie in $\mathbb C$, applying $\pi$ to the coefficients of $v$ gives a solution with coefficients in $\mathbb C$.
+
+\emph{Second case: $c\notin\KK$.} We show that $D(S(x))\in\KK$. Let $k=\{a\in\KK:Da=0\}$. This field is algebraically closed, because an element of $\KK$ that is algebraic over $k$ has derivative $0$. Since $c$ is transcendental over $\KK$, the field $\LL$ is a finite extension of $\KK(c)$. Let $\LL'\supset\LL$ be a finite Galois extension of $\KK(c)$. The derivation $D$ extends uniquely to $\LL'$ and commutes with the Galois automorphisms. Let $\mathcal C=\{u\in\LL':Du=0\}$. On $\KK(c)$, $D$ acts on the coefficients of numerator and denominator, so the elements of $\KK(c)$ with derivative $0$ are those of $k(c)$. Applying $D$ to the minimal polynomial over $\KK(c)$ of an element of $\mathcal C$ shows that its coefficients lie in $k(c)$. Therefore $\mathcal C$ is algebraic over $k(c)$. Moreover, elements of $\mathcal C$ that are linearly independent over $k(c)$ remain so over $\KK(c)$, and $\mathcal C$ is a finite extension of $k(c)$.
+
+\emph{Averaging.} By (F1), $\omega_1=c_1\dd c$ with $c_1\in\LL$. Both $\omega_1$ and $\dd c$ are invariant, so $c_1\in\mathcal C$. Let $\mathcal G$ be the Galois group of $\LL'$ over $\KK(\mathcal C)$. Every $\tau\in\mathcal G$ fixes $c$ and $c_1$, and hence $\omega_1$. By~\eqref{eq:omega}, $\dd\big(S(x)-\tau(S(x))\big)$ is a combination of forms $\dd w/w$, so $S(x)-\tau(S(x))\in\KK$ by Lemma~\ref{lem:logforms}. Let $T$ be the average of $\tau(S(x))$ over $\tau\in\mathcal G$. Then
+\begin{equation}\label{eq:average}
+T\in\KK(\mathcal C),\qquad S(x)-T\in\KK .
+\end{equation}
+
+\emph{The poles of $T$.} Consider a place of $\LL'$ where $T$ has a pole, with local parameter $\zeta$ and $\delta=\ord D\zeta$. By~\eqref{eq:average}, $S(x)$ has a pole of some order $\mu\ge1$ there. If $\delta\le0$, then $D(S(x))$ has order $-\mu+\delta-1$ by~\eqref{eq:orders}, whereas $Dy/y$ and $Dx/x$ have order at least $\delta-1$. This contradicts~\eqref{eq:order-ode}, which reads $D(S(x))=-Dy/y-(p-1)\,Dx/x$. Thus $\delta\ge1$, and $D$ does not lower orders at this place. If $u\in\mathcal C$ takes a finite value $u_0\in\KK$ there, then $D(u-u_0)=-Du_0\in\KK$ has positive order or vanishes, so $Du_0=0$ and $u_0\in k$. Hence the place lies over a place of the function field $\mathcal C$ over $k$. The poles of $T$ therefore lie over a finite set $\Sigma$ of places of $\mathcal C$. The functions of $\KK(\mathcal C)$ whose poles lie over $\Sigma$ with bounded orders are the linear combinations over $\KK$ of the functions of $\mathcal C$ with the same property, because spaces of sections are compatible with extensions of the base field \cite[Proposition~III.9.3]{Hartshorne1977}. We can therefore write
+\[
+T=\sum_{i=0}^mb_iT_i,\qquad T_i\in\mathcal C,
+\]
+where $b_0=1$ and $b_0,\dots,b_m\in\KK$ are linearly independent over $k$.
+
+\emph{Separation.} By~\eqref{eq:omega} and~\eqref{eq:average}, $\omega_1-\dd T=\dd y/y+(p-1)\dd x/x$ has at most simple poles. At a place of $\Sigma$, take the local parameter $\zeta$ in $\mathcal C$. The expansions of $\omega_1=c_1\dd c$ and of $\dd T_i$ in powers of $\zeta$ have coefficients in $k$. For $n\ge2$, the coefficient of $\zeta^{-n}\dd\zeta$ in $\omega_1-\dd T_0-\sum_{i\ge1}b_i\dd T_i$ vanishes. Since $1,b_1,\dots,b_m$ are linearly independent over $k$, the coefficient of $\zeta^{-n}\dd\zeta$ in $\dd T_i$ vanishes for every $i\ge1$. Hence $T_i$ has no pole for $i\ge1$, so $T_i\in k$ by~$(\ast)$. By~\eqref{eq:average}, $S(x)=T_0+h$ with $DT_0=0$ and $h\in\KK$, and
+\[
+D(S(x))=S'(x)\,y=Dh\triangleq\kappa\in\KK .
+\]
+
+\emph{Conclusion of the second case.} Since $x$ is transcendental over $\KK$, $S'(x)\ne0$, so $\kappa\ne0$ and $y=\kappa/S'(x)$. Taking logarithmic derivatives and using~\eqref{eq:order-ode} gives
+\[
+\frac{D\kappa}{\kappa^2}=\Big(\frac{S''}{S'^2}-\frac{p-1}{x\,S'}-1\Big)(x) .
+\]
+The left-hand side lies in $\KK$, and $x$ is transcendental over $\KK$, so the rational function on the right-hand side is a constant. Hence $S''-(p-1)S'/x=c'\,S'^2$ for some $c'\in\mathbb C$. Suppose that $c'\ne0$, and let $e'\le e$ be the lowest and highest exponents of $S'$. Comparing highest exponents gives $2e\le e-1$, so $e\le-1$, and in fact $e\le-2$ because $S'$ contains no term in $1/x$. Comparing lowest exponents gives $2e'\ge e'-1$, so $e'\ge-1$, a contradiction. Thus $c'=0$ and $S'(x)=\beta x^{p-1}$ with $\beta\ne0$, where $p$ is a nonzero integer. Then $v=x^{1-p}/\beta$ satisfies~\eqref{eq:rational}.
+\end{proof}
+
+\subsection{Transcendence degree two}\label{subsec:degree-two}
+
+We now consider a step in which another quantile function is introduced. In this subsection, all fields consist of functions of $\alpha$ that are meromorphic on a disk, so the elements with derivative $0$ are the complex numbers.
+
+\begin{definition}\label{def:equivalent}
+Two functions $f(x)=x^{p-1}e^{S(x)}$ and $f_*(t)=t^{p_*-1}e^{S_*(t)}$ are \emph{equivalent} if there exist a nonconstant algebraic function $\varphi$ and a constant $c\ne0$ such that $f(\varphi(t))\,\varphi'(t)=c\,f_*(t)$ on some disk.
+\end{definition}
+
+In other words, an algebraic change of variable carries $f_*(t)\dd t$ to a multiple of $f(x)\dd x$. The powers and exponentials may be complex-valued, and any branch may be used. If $f$ and $f_*$ are equivalent, then the quantile function of $f$ equals $\varphi$ applied to the inverse of an antiderivative of $f_*$, evaluated at an affine function of $\alpha$.
+
+\begin{proposition}\label{prop:transfer}
+Let $\KK$ be an algebraically closed differential field containing $\overline{\mathbb C(\alpha)}$, let $g\in\KK$, and let $\theta$ and $\eta$ satisfy~\eqref{eq:qstep} and be algebraically independent over $\KK$. Let $S$ be nonconstant. Suppose that the quantile function $x$ is algebraic over $\KK(\theta,\eta)$ and that $x$ and $y$ are algebraically independent over $\KK$. Then $f$ and $f_*$ are equivalent.
+\end{proposition}
+
+\begin{proof}
+Let $\LL=\KK(\theta,\eta,x,y)$, of transcendence degree $2$ over $\KK$. By (F1) and~\eqref{eq:Omega}, $\Omega_1,\Omega_2$ form a basis of the space of forms over $\LL$, and so do $\omega_1,\omega_2$. Write
+\[
+\omega_1=c_1\Omega_1+c_2\Omega_2,\qquad \omega_2=c_3\Omega_1+c_4\Omega_2 .
+\]
+All four forms are invariant, so $Dc_j=0$ and $c_j\in\mathbb C$. By Lemma~\ref{lem:invariant}, $0=\dd\omega_1=-c_2\,\Omega_1\wedge\Omega_2$, so $c_2=0$. Similarly, $\dd\omega_2=-c_4\,\Omega_1\wedge\Omega_2$ and $\dd\omega_2=-\omega_1\wedge\omega_2=-c_1c_4\,\Omega_1\wedge\Omega_2$. Since $c_4\ne0$, $c_1=1$. Hence
+\begin{equation}\label{eq:equal-forms}
+\omega_1=\Omega_1,\qquad \omega_2=c_3\Omega_1+c_4\Omega_2 .
+\end{equation}
+The first equality reads
+\begin{equation}\label{eq:first-forms}
+\dd\big(S(x)-S_*(\theta)\big)=\frac{\dd\eta}\eta+(p_*-1)\frac{\dd\theta}\theta-\frac{\dd y}y-(p-1)\frac{\dd x}x .
+\end{equation}
+By Lemma~\ref{lem:logforms}, $S(x)-S_*(\theta)\in\KK$. Since $S$ is nonconstant, $x$ is algebraic over $\KK(\theta)$, and $\dd x=(\partial x)\dd\theta$, where $\partial$ is the derivation of $\overline{\KK(\theta)}$ that vanishes on $\KK$ and satisfies $\partial\theta=1$. The second equality in~\eqref{eq:equal-forms} becomes
+\[
+\Big(\frac{\partial x}y-\frac{c_4}\eta\Big)\dd\theta=(\alpha+c_3-c_4g)\,\Omega_1 .
+\]
+The forms $\dd\theta$ and $\Omega_1$ are linearly independent, so both coefficients vanish and $y=\eta\,\partial x/c_4$. Both sides of~\eqref{eq:first-forms} are zero, and substituting $y$ gives
+\begin{equation}\label{eq:log-derivative}
+\frac{\partial(\partial x)}{\partial x}+(p-1)\frac{\partial x}x+\partial\big(S(x)\big)=\frac{p_*-1}\theta+\partial\big(S_*(\theta)\big).
+\end{equation}
+Regard $x$ as an algebraic function $\varphi_\alpha(\theta)$ whose coefficients are analytic functions of $\alpha$. Equation~\eqref{eq:log-derivative} states that $f(\varphi_\alpha(\theta))\,\varphi_\alpha'(\theta)/f_*(\theta)$ does not depend on $\theta$. Fixing a value of $\alpha$ at which the coefficients are analytic and this quotient is finite and nonzero yields the function $\varphi$ of Definition~\ref{def:equivalent}.
+\end{proof}
+
+\subsection{The general theorem}\label{subsec:relative}
+
+\begin{theorem}[Relative classification]\label{thm:relative}
+Let $\mathcal S$ be a set of functions $f_*(t)=t^{p_*-1}e^{S_*(t)}$, where $p_*\in\mathbb R$ and $S_*$ is a nonconstant polynomial in $t$ and $1/t$. Add to Definition~\ref{def:explicit} a fifth type of step: applying any branch of the inverse of an antiderivative of a function of $\mathcal S$ to a function already obtained. Let $f(x)=x^{p-1}e^{S(x)}$, and let $x_\alpha$ be the quantile function of the corresponding distribution on an interval $I$. Then $\alpha\mapsto x_\alpha$ is obtained in finitely many steps, on some interval, if and only if one of the following conditions holds:
+\begin{enumerate}
+\item[\textup{(i)}] equation~\eqref{eq:rational} has a solution that is a polynomial in $x$ and $1/x$;
+\item[\textup{(ii)}] $f$ is equivalent to $e^{-t^2/2}$ or to a function of $\mathcal S$;
+\item[\textup{(iii)}] $p=0$ and $S$ is constant.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Sufficiency.} In case~(i), $(vf)'=(v'+\ell v)f=f$, so $v(x)f(x)$ and $\int f$ differ by a constant. With the normalization $\int_If=1$, $v(x_\alpha)f(x_\alpha)=\alpha+\alpha_0$, and $f(x_\alpha)=1/x_\alpha'$ gives $(\alpha+\alpha_0)\,x_\alpha'=v(x_\alpha)$, a step of type~2. Case~(ii) follows from the remark after Definition~\ref{def:equivalent}. In case~(iii), $\log x_\alpha$ is an affine function of $\alpha$.
+
+\emph{Necessity.} Suppose that none of the three conditions holds. Then $S$ is nonconstant: if $S$ is constant and $p\ne0$, then $v=x/p$ satisfies~\eqref{eq:rational}. Consider a chain $\mathbb C(\alpha)=\KK_0\subset\dots\subset\KK_n$ whose steps are of types~(a)--(d) of Section~\ref{subsec:tower} or of the form
+\begin{enumerate}
+\item[(e)] $\theta$ and $\eta$ satisfying~\eqref{eq:qstep} with $g\in\KK_i$ and $f_*\in\mathcal S$.
+\end{enumerate}
+Suppose that $x$ is algebraic over $\KK_{i+1}$. We show that it is algebraic over $\KK_i$. By Proposition~\ref{prop:key-class} and the failure of~(i), equation~\eqref{eq:order-ode} satisfies property~(P) of Section~\ref{subsec:remove}. Lemma~\ref{lem:steps} settles steps~(a)--(c). Steps~(d) and~(e) both have the form~\eqref{eq:qstep}, with $f_*(t)=e^{-t^2/2}/\sqrt{2\pi}$ for~(d). Let $\KK=\overline{\KK_i}$. If $\theta$ and $\eta$ are algebraically dependent over $\KK$, property~(P) applies. If $x$ and $y$ are algebraically dependent over $\KK$, property~(P) applies to the extension $\KK(x,y)$. Otherwise, Proposition~\ref{prop:transfer} shows that $f$ and $f_*$ are equivalent, contrary to the failure of~(ii).
+
+By induction, $x$ is algebraic over $\mathbb C(\alpha)$. Consider the forms of the field $\mathbb C(\alpha,x,y)$ over $\mathbb C$, for which $\dd z=(Dz)\dd\alpha$. Equation~\eqref{eq:order-ode} gives $\dd y/y+(p-1)\dd x/x+\dd S(x)=0$. By Lemma~\ref{lem:logforms}, $S(x)\in\mathbb C$, so $x$ is constant, which is impossible for a quantile function.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{thm:class} and~\ref{thm:strikes} and of Corollary~\ref{cor:chi2}}\label{subsec:class-proofs}
+
+\emph{Proof of Theorem~\ref{thm:class}.} Apply Theorem~\ref{thm:relative} with $\mathcal S=\varnothing$. It remains to show that $f$ is equivalent to $e^{-t^2/2}$ if and only if $p\ne0$ and $S(x)=Ax^{2p}+Bx^p+C$ with $A\ne0$.
+
+Suppose that $f(\varphi(t))\,\varphi'(t)=c\,e^{-t^2/2}$ with $\varphi$ algebraic and nonconstant. Taking logarithmic derivatives,
+\[
+\frac{\mathrm d}{\mathrm dt}\Big(S(\varphi)+\frac{t^2}2\Big)=-\frac{\varphi''}{\varphi'}-(p-1)\frac{\varphi'}\varphi .
+\]
+Lemma~\ref{lem:logforms}, applied to the field $\mathbb C(t,\varphi,\varphi')$ over $\mathbb C$, shows that both sides are zero. Hence $S(\varphi)+t^2/2$ and $\varphi^{p-1}\varphi'$ are constants, and the second one is nonzero. If $p=0$, then $\varphi$ is an exponential function of $t$, which is not algebraic. If $p\ne0$, then $\varphi^p$ is a nonconstant affine function of $t$, and $S(\varphi)$ is a quadratic polynomial in $\varphi^p$. Since $\varphi$ takes all values in some disk, $S(x)=Ax^{2p}+Bx^p+C$ with $A\ne0$. Conversely, if $S$ has this form, then $2p$ is an integer, and $\varphi$ defined by $\sqrt{-2A}\,\big(\varphi^p+\frac B{2A}\big)=t$ is algebraic. It satisfies $S(\varphi)=-\frac{t^2}2+\mathrm{const}$ and $\varphi^{p-1}\varphi'=\mathrm{const}$, so $f$ is equivalent to $e^{-t^2/2}$, and $x_\alpha^p$ is an affine function of $\Phi^{-1}(\beta_0+\beta_1\alpha)$. If $A<0$, the constants are real. If $A>0$, they are complex, and the branch of $\Phi^{-1}$ takes imaginary values. \qed
+
+\emph{Proof of Corollary~\ref{cor:chi2}.} Part~(i) is the case $r=1$ of part~(iii), and part~(ii) follows from part~(i) with $p=\nu/2$, since the $\chi^2$ distribution is a scaled gamma distribution. For part~(iii), let $S(x)=-x^r$. By Lemma~\ref{lem:rational}, condition~(i) of Theorem~\ref{thm:class} holds if and only if $p/r$ is a positive integer. Condition~(ii) holds if and only if $2p=r$, and condition~(iii) never holds. \qed
+
+\begin{lemma}\label{lem:monomial}
+Let $S$ contain powers of $x$ of both signs. If $f$ is equivalent to $f_*(t)=t^{p_*-1}e^{S_*(t)}$, where $S_*$ is a nonconstant polynomial in $t$ and $1/t$, then the function $\varphi$ of Definition~\ref{def:equivalent} has the form $\varphi(t)=a\,t^s$ with $a\ne0$ and $s\in\mathbb Q\setminus\{0\}$. Moreover, $p_*=ps$, and $S(a\,t^s)-S_*(t)$ is constant.
+\end{lemma}
+
+\begin{proof}
+As in the previous proof, Lemma~\ref{lem:logforms} gives
+\begin{equation}\label{eq:equivalence-ode}
+S(\varphi)=S_*(t)+\kappa,\qquad \frac{\varphi''}{\varphi'}+(p-1)\frac{\varphi'}\varphi=\frac{p_*-1}t ,
+\end{equation}
+with $\kappa\in\mathbb C$. Let $t_0\in\mathbb C\setminus\{0\}$, and consider a branch of $\varphi$ near $t_0$. The value $S_*(t_0)$ is finite and $S$ has a pole at $0$ and at $\infty$, so $\varphi$ has a finite nonzero limit $\varphi_0$ at $t_0$. Write $\varphi=\varphi_0+a_0(t-t_0)^\rho+\cdots$ with $a_0\ne0$ and $\rho>0$. The second equation in~\eqref{eq:equivalence-ode} shows that $\varphi''/\varphi'$ has no term in $(t-t_0)^{-1}$, so $\rho=1$. A series in fractional powers of $t-t_0$ whose first exponent is $1$ and which is a local solution of the analytic second-order equation in~\eqref{eq:equivalence-ode} is analytic. Therefore $\varphi$ is an algebraic function with no zeros, poles, or branch points in $\mathbb C\setminus\{0\}$, and $\varphi=a\,t^s$ as at the end of the proof of Proposition~\ref{prop:algebraic}. The second equation in~\eqref{eq:equivalence-ode} gives $ps=p_*$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:strikes}.} For $k'\ne0$, let $\omega_{k'}=|k'|/2$ and
+\[
+f_{k'}(x)=x^{-1/2}\exp\Big(-\frac{\omega_{k'}}2\Big(x+\frac1x\Big)\Big).
+\]
+By~\eqref{eq:iv-X}, $v(k',c)^2/(2|k'|)$ is the quantile of order $\bar c$ of the distribution with density proportional to $f_{k'}$, where $\bar c$ is an affine function of $c$. Applying $v(k',\cdot)$ to a function already obtained therefore amounts to algebraic operations and one step of the fifth type of Theorem~\ref{thm:relative} with $f_*=f_{k'}$. For $k'=0$, it amounts to algebraic operations and $\Phi^{-1}$. We apply Theorem~\ref{thm:relative} to $f=f_k$ and $\mathcal S=\{f_{k'}:k'\ne0,\ |k'|\ne|k|\}$. Condition~(i) fails by Lemma~\ref{lem:rational}, since $S$ contains powers of both signs, and condition~(iii) fails. By Lemma~\ref{lem:monomial}, $f_k$ is not equivalent to $e^{-t^2/2}$, because $S(at^s)$ contains powers of both signs. Suppose that $f_k$ is equivalent to $f_{k'}$. Lemma~\ref{lem:monomial} with $p=p_*=\frac12$ gives $s=1$, and comparing the coefficients of $t$ and of $1/t$ in $S(at)-S_*(t)$ gives $\omega_k\,a=\omega_{k'}$ and $\omega_k/a=\omega_{k'}$. Hence $\omega_k^2=\omega_{k'}^2$ and $|k'|=|k|$, which is excluded. \qed
+
+\begin{remark}\label{rem:other-operations}
+The same argument admits many other operations in Theorem~\ref{thm:strikes}: the quantile functions of all gamma distributions, of all distributions of Theorem~\ref{thm:class} whose exponent has powers of one sign, and of $\GIG(p,a,b)$ whenever $p\ne\pm\frac12$ or $ab\ne k^2/4$. By Lemma~\ref{lem:monomial}, the corresponding functions $f_*$ are not equivalent to $f_k$.
+\end{remark}
 
 \section{A Fixed Order: a Parameter Varies}\label{sec:noformula}
 
@@ -832,7 +1108,7 @@ Let $\mathcal E(x,\omega)$ and $\mathcal M(\omega)$ be the two functions of Lemm
 Consequently, $x(\omega)$ is an algebraic function with no zeros, poles, or branch points in $\Omega$. Hence $x(\omega^e)$ is a rational function of $\omega$ for some $e\ge1$ whose only zeros and poles lie at $0$ and $\infty$, giving $x=A\,\omega^\nu$.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:noformula}, of Theorem~\ref{thm:iv}, part (ii), and of Corollary~\ref{cor:iv-order}}\label{subsec:proofs}
+\subsection{Proofs of Theorem~\ref{thm:noformula}, of Theorem~\ref{thm:iv}, part (ii), and of Corollary~\ref{cor:iv-order}}\label{subsec:proofs}
 
 \emph{Proof of Theorem~\ref{thm:noformula}.} The function $X=X_{p,\alpha}(\omega)$ is the quantile of $\GIG(p,\omega,\omega)$, whose density is proportional to $x^{p-1}e^{-\omega(x+1/x)/2}$. This has the form~\eqref{eq:class} with $s_1=s_{-1}=-\frac\omega2$. If $X$ is explicit on some interval, it is algebraic by Theorem~\ref{thm:general}, and hence $X=A\,\omega^\nu$ by Proposition~\ref{prop:algebraic}. As $\omega\to\infty$, the distribution concentrates at $x=1$ (the unique maximum of $-(x+1/x)$), so $X\to1$. Therefore $X=1$ for all $\omega>0$, meaning that
 \[
@@ -858,32 +1134,136 @@ v_{kk}=
 \]
 Since $v>0$, clearing denominators produces the required second-order algebraic differential equation. An equation of order zero or one would make $v$ explicit in the sense of Definition~\ref{def:explicit}, contradicting Theorem~\ref{thm:iv}. \qed
 
+\subsection{Proof of Theorem~\ref{thm:iv}, part (iii)}\label{subsec:forward}
+
+When only the forward price varies, $k$ and $c$ vary simultaneously. The coefficients of the density then involve $\log F$, and the order of the quantile is no longer fixed. The next proposition extends Theorem~\ref{thm:general} to this situation.
+
+\begin{proposition}\label{prop:base}
+Let $\KK_0$ be a differential field of meromorphic functions of $\omega$, generated over $\mathbb C(\omega)$ by finitely many functions. Let $I$, $p$, and $S$ be as in Theorem~\ref{thm:order}, where the coefficients of $S$ are now functions of $\omega$ in $\overline{\KK_0}$, and let $\alpha(\omega)\in\overline{\KK_0}$ take values in $\oointerval{0}{1}$. Let $x(\omega)$ be the quantile of order $\alpha(\omega)$ of the distribution on $I$ with density proportional to $x^{p-1}e^{S(x)}$. If $x(\omega)$ belongs to the last field of a chain $\KK_0\subset\KK_1\subset\dots\subset\KK_n$ with steps of types \textup{(a)--(d)} of Section~\ref{subsec:tower}, then $x(\omega)$ is algebraic over $\KK_0$.
+\end{proposition}
+
+\begin{proof}
+Section~\ref{sec:noformula} uses only that $\KK_0$ is a differential field that contains $\mathbb C(\omega)$ and that the coefficients of $S$ lie in $\overline{\KK_0}$. The constancy of the order is used only in Lemma~\ref{lem:linear}. It therefore suffices to extend this lemma to
+\[
+G(x,\omega)=\mathcal E(x,\omega)-\alpha(\omega)\,\mathcal M(\omega),\qquad \mathcal E(x,\omega)=\int_{e_1}^xf(s,\omega)\dd s,\qquad \mathcal M(\omega)=\int_{e_1}^{e_2}f(s,\omega)\dd s .
+\]
+The proof of Lemma~\ref{lem:linear} gives a linear differential operator $\mathsf L_1$ in $\partial_\omega$ with coefficients in $\overline{\KK_0}$ such that $\mathsf L_1\mathcal E=R_1f$ with $R_1\in\mathcal A$. It also shows that $\mathcal M$ satisfies a linear differential equation over $\overline{\KK_0}$. The derivatives of $\alpha\,\mathcal M$ then span a finite-dimensional vector space over $\overline{\KK_0}$, and $\mathsf L_1(\alpha\,\mathcal M)$ belongs to it. Hence $\mathsf L_2\mathsf L_1(\alpha\,\mathcal M)=0$ for some nonzero linear operator $\mathsf L_2$ over $\overline{\KK_0}$. Since $\partial_\omega(Uf)=(\partial_\omega U+\ell_\omega U)f$ for $U\in\mathcal A$, $\mathsf L_2\mathsf L_1G=\mathsf L_2(R_1f)=Rf$ with $R\in\mathcal A$. Dividing by the leading coefficient gives the statement of Lemma~\ref{lem:linear}, and the order of the operator is at least $1$ for the same reason as there. The function $x(\omega)$ satisfies $G(x(\omega),\omega)=0$ and $\partial_xG=f$, so~\eqref{eq:ode} and the rest of Section~\ref{sec:noformula} apply without change.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:iv}, part} (iii). Put $C_T=e^{rT}C>0$ and $v(F)=v\big(\log(K/F),C_T/F\big)$ for $C_T<F<C_T+K$. By the implicit function theorem applied to~\eqref{eq:bs}, $v(F)$ is analytic on this interval. Suppose that it is explicit on some subinterval. After shrinking it, we may assume that it does not contain $K$. By~\eqref{eq:iv-X}, $x(F)=v(F)^2/(2|k|)$ is the quantile of order $\bar c$ of $\GIG\big(\frac12,\frac{|k|}2,\frac{|k|}2\big)$, where $k=\log K-\log F$. By~\eqref{eq:relative},
+\[
+\bar c=\frac{C_T}F\quad(F<K),\qquad \bar c=1-e^{-k}(1-c)=1-\frac{F-C_T}K\quad(F>K).
+\]
+Let $\KK_0=\mathbb C(F,\log F)$. The coefficients $-|k|/4$ of $x$ and $1/x$ in $S$ and the order $\bar c$ belong to $\KK_0$. Adjoining $\log F$ to every field of a chain that contains $v(F)$ gives a chain that starts at $\KK_0$. By Proposition~\ref{prop:base}, $x(F)$ is algebraic over $\mathbb C(F,\log F)$, and so is $v(F)$. Thus
+\begin{equation}\label{eq:forward-relation}
+\sum_{j=0}^mA_j(F,\log F)\,v(F)^j=0,
+\end{equation}
+where the $A_j$ are polynomials, not all zero. By analytic continuation, \eqref{eq:forward-relation} holds for all $F\in\oointerval{C_T}{C_T+K}$.
+
+Now let $F$ decrease to $C_T$. Then $k$ stays bounded and $c=C_T/F\to1$, so $v(F)\to\infty$. By~\eqref{eq:bs},
+\[
+1-c_k(v)=\Phi\Big(\frac kv-\frac v2\Big)+e^k\,\Phi\Big(-\frac kv-\frac v2\Big),
+\]
+and $\log\Phi(-t)\sim-t^2/2$ as $t\to\infty$. Hence $\log(1-c_k(v))\sim-v^2/8$ uniformly for bounded $k$. Since $1-c=(F-C_T)/F$,
+\begin{equation}\label{eq:forward-asymptotics}
+v(F)^2\sim8\log\frac1{F-C_T}\qquad(F\to C_T^+).
+\end{equation}
+On the other hand, the functions $F$ and $\log F$ are analytic at $F=C_T>0$. The coefficients $A_j(F,\log F)$ are therefore analytic there, and they are not all identically zero because $F$ and $\log F$ are algebraically independent. By Puiseux's theorem, a solution of~\eqref{eq:forward-relation} satisfies $v(F)\sim B\,(F-C_T)^\rho$ with $B\ne0$ and $\rho\in\mathbb Q$. This contradicts~\eqref{eq:forward-asymptotics}. \qed
+
 \section{The Gamma Distribution}\label{sec:gamma}
 
-We now prove Theorem~\ref{thm:gamma}. Here the independent variable is shape $p$, and a prime denotes differentiation with respect to $p$. Set $x=x_\alpha(p)$ and
+We now prove Theorem~\ref{thm:gamma}. The independent variable is the shape $p$, and a prime denotes differentiation with respect to $p$. Set $x=x_\alpha(p)$ and
 \[
-h(p)=\big(\alpha\,\Gamma(1+p)\big)^{1/p}=q\,g(p),\qquad q=\alpha^{1/p},\qquad g(p)=\Gamma(1+p)^{1/p}.
+X=X(p)=\big(\alpha\,\Gamma(1+p)\big)^{1/p}=e^{-\lambda/p}\,\Gamma(1+p)^{1/p},\qquad \lambda=\log\frac1\alpha>0 .
 \]
-The function $g$ is analytic near $p=0$ with $g(0)=e^{-\gamma}$, and as $p\to0^+$ the factor $q$ decays faster than every power of $p$.
+The function $\Gamma(1+p)^{1/p}$ is analytic and nonzero near $p=0$, and $X(p)$ decays faster than every power of $p$ as $p\to0^+$. The proof has three parts. The quantile is a power series in $X$; an algebraic differential equation for $x$ then becomes an identity between functions of two independent variables; for a fixed value of $p$, this identity is a polynomial relation between integrals that are algebraically independent.
 
-\emph{Expansion of the quantile.} Integrating the power series of $e^{-s}$ in $\int_0^xs^{p-1}e^{-s}\dd s=\alpha\Gamma(p)$ gives
+\subsection{Expansion of the quantile}
+
+For $|p|<1$ and $x\in\mathbb C$, let
+\begin{equation}\label{eq:M}
+M(p,x)\triangleq1+p\sum_{j\ge1}\frac{(-x)^j}{(p+j)\,j!},\qquad\text{so that}\qquad \int_0^xs^{p-1}e^{-s}\dd s=\frac{x^p}p\,M(p,x)\quad(p,x>0).
+\end{equation}
+The function $\frac1p\log M(p,x)$ is analytic near $(0,0)$ and vanishes for $x=0$. The definition of the quantile, $x^pM(p,x)=\alpha\,\Gamma(1+p)$, is equivalent to
+\begin{equation}\label{eq:X}
+x\,M(p,x)^{1/p}=X(p) .
+\end{equation}
+Since $x_\alpha(p)\to0$ as $p\to0^+$, the implicit function theorem gives, for small $p>0$,
+\begin{equation}\label{eq:chi}
+x_\alpha(p)=\chi\big(p,X(p)\big),\qquad \chi(p,X)=X+\frac{X^2}{p+1}+O(X^3),
+\end{equation}
+where $\chi$ is analytic near $(0,0)$.
+
+\subsection{Two independent variables}
+
+The function $b(p)\triangleq X'(p)/X(p)=\frac\lambda{p^2}+\big(\frac1p\log\Gamma(1+p)\big)'$ is meromorphic near $p=0$, with a double pole at $0$. For a function $\Theta(p,X)$, set $\mathfrak D\Theta=\partial_p\Theta+b\,X\,\partial_X\Theta$. Then
 \[
-x^p\big(1+p\,S(p,x)\big)=\alpha\,\Gamma(1+p),\qquad S(p,x)=\sum_{j\ge1}\frac{(-x)^j}{(p+j)\,j!},
+\frac{\mathrm d}{\mathrm dp}\Theta\big(p,X(p)\big)=(\mathfrak D\Theta)\big(p,X(p)\big),
 \]
-or equivalently $x=q\,g(p)\,(1+pS(p,x))^{-1/p}$. The last factor is analytic in $(p,x)$ near $(0,0)$ and equals $1$ at $x=0$. Since $x_\alpha(p)\to0$ as $p\to0^+$, the implicit function theorem yields $x=\Psi(p,q)$ for small $p>0$, where $\Psi$ is analytic near $(0,0)$ and
+so $x^{(j)}=(\mathfrak D^j\chi)(p,X(p))$, and $p^{2j}\,\mathfrak D^j\chi$ is analytic near $(0,0)$.
+
+Suppose that $P(x,x',\dots,x^{(n)})=0$ on an interval, where $P\ne0$ has coefficients in $\mathcal B$. Since $x_\alpha$ is analytic on $\oointerval{0}{\infty}$ and $U$ is connected and contains $\cointerval{0}{\infty}$, the relation holds for all $p>0$ outside the poles of the coefficients. Multiplying by a power of $p$, we may assume that
 \[
-\Psi(p,q)=g(p)\,q+O(q^2).
+\Theta(p,X)\triangleq p^N\,P\big(\chi,\mathfrak D\chi,\dots,\mathfrak D^n\chi\big)
 \]
+is analytic near $(0,0)$. It satisfies $\Theta(p,X(p))=0$ for all small $p>0$. We claim that $\Theta$ vanishes identically. Otherwise, write $\Theta(p,X)=\sum_{i\ge0}a_i(p)X^i$, and let $a_i$ be the first nonzero coefficient. As $p\to0^+$, $a_i(p)\sim a\,p^j$ for some $a\ne0$ and $j\ge0$, while the sum of the following terms divided by $X^i$ is $O(X(p))$, which is smaller than every power of $p$, a contradiction.
 
-\emph{An identity in $q$.} Let $\Theta(p,q)=\sum_{n\ge0}a_n(p)q^n$ be analytic near $(0,0)$. If $\Theta(p,\alpha^{1/p})=0$ for all small $p>0$, then $\Theta\equiv0$. Otherwise, let $a_n$ be the first nonzero coefficient; then $a_n(p)\sim cp^j$ as $p\to0^+$ for some $c\ne0$ and $j\ge0$, while the remaining tail divided by $q^n$ is $O(q)$, which is strictly smaller---a contradiction.
+By~\eqref{eq:X}, $(p,x)$ can be used as coordinates in place of $(p,X)$. In these coordinates, $\mathfrak D=\partial_p+H\,\partial_x$ with $H=\mathfrak D\chi$. To compute $H$, apply $\mathfrak D$ to $\log X=\log x+\frac1p\log M(p,x)$ and use $x\,\partial_xM=p\,(e^{-x}-M)$, which follows from~\eqref{eq:M}. This gives
+\begin{equation}\label{eq:H}
+H=x\,e^x\Big(b\,M+\frac{M\log M}{p^2}-\frac{\partial_pM}p\Big).
+\end{equation}
+The identity $\Theta\equiv0$ becomes
+\begin{equation}\label{eq:gamma-identity}
+P\big(x,\,H,\,\mathfrak DH,\dots,\mathfrak D^{n-1}H\big)=0
+\end{equation}
+for all $(p,x)$ near $(0,0)$ with $p\ne0$. By induction on $j\ge1$, \eqref{eq:H} gives
+\begin{equation}\label{eq:gamma-triangular}
+\mathfrak D^{j-1}H=-\frac{x\,e^x}p\,\partial_p^jM+Q_j ,
+\end{equation}
+where $Q_j$ is a rational function of $x$, $e^x$, $\log M$, $M$, $\partial_pM,\dots,\partial_p^{j-1}M$ whose coefficients are functions of $p$. Indeed, $\mathfrak D$ applied to such an expression involves derivatives $\partial_p^iM$ with $i\le j$ only, because $\partial_x\partial_p^iM=\partial_p^i\big(p\,(e^{-x}-M)\big)/x$ and $H$ involves only $M$ and $\partial_pM$.
 
-\emph{The differential equation of $h$.} Suppose that $P(p,x,x',\dots,x^{(n)})=0$ on an interval for some nonzero polynomial $P$. Because $x_\alpha$ is analytic on $\oointerval{0}{\infty}$, the relation holds for all $p>0$. Since $q'=p^{-2}\log(1/\alpha)\,q$, each product $p^{2j}x^{(j)}$ is an analytic function of $(p,q)$ equal to $p^{2j}h^{(j)}+O(q^2)$, where $h^{(j)}$ is $q$ times a function of $p$. Let $P_d$ denote the homogeneous part of lowest degree of $P$ in $(x,x',\dots,x^{(n)})$. After multiplying by a power of $p$, the left-hand side becomes an analytic function of $(p,q)$ whose $q^d$-term is that of $P_d(p,h,h',\dots,h^{(n)})$. By the preceding paragraph, this term vanishes:
+\subsection{Algebraic independence}
+
+Fix an irrational number $p>0$, close to $0$, at which the coefficients of $P$ are analytic and not all zero. From now on, all functions depend on $x$ only, on a small interval $\oointerval{0}{\varepsilon}$. Let
 \[
-P_d(p,h,h',\dots,h^{(n)})=0 .
+I_j(x)=\int_0^xs^{p-1}(\log s)^j\,e^{-s}\dd s,\qquad \FF=\mathbb C(x,\log x,e^x,x^p) .
 \]
-Since $P_d\ne0$, we must have $d\ge1$, and $h$ satisfies an algebraic differential equation.
 
-\emph{Conclusion.} Functions satisfying an algebraic differential equation form a differential field closed under antiderivatives and exponentials. This field therefore contains $h'/h$, $\log h$, $p\log h=\log\alpha+\log\Gamma(1+p)$, and hence $\Gamma(1+p)$. This contradicts H\"older's theorem~\cite{Holder1886} that $\Gamma$ satisfies no algebraic differential equation. Finally, every element of a chain in Section~\ref{subsec:tower} satisfies an algebraic differential equation because each field in the chain has finite transcendence degree over the previous one. Consequently, $x_\alpha$ is not explicit. \qed
+\begin{lemma}\label{lem:independent}
+For every $n\ge0$, the functions $\log I_0,I_0,I_1,\dots,I_n$ are algebraically independent over $\FF$.
+\end{lemma}
+
+\begin{proof}
+We use a theorem of Ostrowski~\cite{Ostrowski1946}: if functions $J_1,\dots,J_m$ have their derivatives in a differential field $\FF'\supset\mathbb C$ of meromorphic functions and are algebraically dependent over $\FF'$, then $\sum_jc_jJ_j\in\FF'$ for some constants $c_j$, not all zero.
+
+\emph{The functions $I_0,\dots,I_n$.} Suppose that they are algebraically dependent over $\FF$. Then there is $h\in\FF$ such that
+\[
+\frac{\mathrm dh}{\mathrm dx}=x^{p-1}e^{-x}\sum_{j=0}^nc_j(\log x)^j,\qquad (c_0,\dots,c_n)\ne0 .
+\]
+Since $p$ is irrational, the functions $x^{m+ip}(\log x)^je^{lx}$, with integers $m,i,j,l$ and $j\ge0$, have pairwise different growth as $x\to\infty$. Hence $x$, $\log x$, $x^p$, and $e^x$ are algebraically independent over $\mathbb C$. We expand $h$ in powers of $e^{-x}$ with coefficients in $\mathbb C(x,\log x,x^p)$, and then the coefficient of $e^{-x}$ in powers of $x^p$ with coefficients in $\mathbb C(x,\log x)$. Differentiation maps the term $a\,x^{ip}e^{-lx}$ to $\big(\frac{\mathrm da}{\mathrm dx}+(\frac{ip}x-l)\,a\big)\,x^{ip}e^{-lx}$. The terms with $i=l=1$ give $a\in\mathbb C(x,\log x)$ such that
+\begin{equation}\label{eq:risch}
+\frac{\mathrm da}{\mathrm dx}+\Big(\frac px-1\Big)a=\frac1x\sum_{j=0}^nc_j(\log x)^j .
+\end{equation}
+Consider $a$ as a rational function of $\log x$ over $\mathbb C(x)$. The derivative of a monic irreducible polynomial $\varpi$ in $\log x$ over $\mathbb C(x)$ is a nonzero polynomial of lower degree. Therefore, if the denominator of $a$ were divisible by $\varpi^\nu$ with $\nu\ge1$ maximal, that of $\mathrm da/\mathrm dx$ would be divisible by $\varpi^{\nu+1}$, contrary to~\eqref{eq:risch}. Hence $a$ is a polynomial in $\log x$. Let $a_m\in\mathbb C(x)\setminus\{0\}$ be its leading coefficient. Comparing coefficients of $(\log x)^m$ gives
+\[
+\frac{\mathrm da_m}{\mathrm dx}+\Big(\frac px-1\Big)a_m=\frac{c^*}x,\qquad c^*\in\mathbb C .
+\]
+The rational function $a_m$ has no pole at a point $x_0\ne0$. If $a_m\sim\beta x^\nu$ as $x\to0$, the left-hand side has the term $(\nu+p)\,\beta\,x^{\nu-1}$, which is nonzero because $p\notin\mathbb Q$; hence $\nu\ge0$. Thus $a_m$ is a polynomial in $x$, and the term of highest degree in $-a_m$ is not canceled, a contradiction.
+
+\emph{The function $\log I_0$.} Suppose that $\log I_0,I_1,\dots,I_n$ are algebraically dependent over $\FF(I_0)$. By Ostrowski's theorem, there are constants $c_1,\dots,c_n,c$, not all zero, and $h\in\FF(I_0)$ such that
+\[
+\frac{\mathrm dh}{\mathrm dx}=\sum_{j=1}^nc_j\frac{\mathrm dI_j}{\mathrm dx}+c\,\frac{\mathrm dI_0/\mathrm dx}{I_0} .
+\]
+By the first part, $I_0$ is transcendental over $\FF$, and no nonconstant polynomial in $I_0$ over $\FF$ that is monic is constant in $x$. As above, a pole of $h$ as a rational function of $I_0$ would give a pole of order at least $2$ on the left-hand side, whereas the right-hand side has at most a simple pole. Hence $h$ is a polynomial in $I_0$, the left-hand side has no pole, and $c=0$. Write $h=\sum_{i\le m}h_iI_0^i$ with $h_i\in\FF$ and $h_m\ne0$. If $m\ge2$, comparing the coefficients of $I_0^m$ and $I_0^{m-1}$ gives $h_m\in\mathbb C$ and $\frac{\mathrm d}{\mathrm dx}(h_{m-1}+m\,h_m\,I_0)=0$, so $I_0\in\FF$, a contradiction. If $m\le1$, then $h_1\in\mathbb C$ and $h_0+h_1I_0-\sum_jc_jI_j$ is a constant, contrary to the first part.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:gamma}.} By~\eqref{eq:M}, $M=p\,x^{-p}I_0$. Differentiating the integral with respect to $p$, we find that $\partial_p^jM$ equals $p\,x^{-p}I_j$ plus a linear combination of $I_0,\dots,I_{j-1}$ with coefficients in $\FF$. Moreover, $\log M=\log I_0-p\log x+\log p$. By~\eqref{eq:gamma-triangular},
+\[
+\mathfrak D^{j-1}H=-x^{1-p}e^x\,I_j+\widetilde Q_j,\qquad \widetilde Q_j\in\FF(\log I_0,I_0,I_1,\dots,I_{j-1}),\qquad j\ge1 .
+\]
+By Lemma~\ref{lem:independent}, $H,\mathfrak DH,\dots,\mathfrak D^{n-1}H$ are algebraically independent over $\FF(\log I_0,I_0)$, which contains $x$. Hence $x,H,\dots,\mathfrak D^{n-1}H$ are algebraically independent over $\mathbb C$. This contradicts~\eqref{eq:gamma-identity}, because the coefficients of $P$ at the chosen value of $p$ are complex numbers, not all zero.
+
+It remains to prove the last assertion. Suppose that all functions of $\mathcal B$ are admitted as known functions of $p$. Then an explicit function belongs to the last field of a chain that starts at $\mathcal B$ and whose steps are of types~(a)--(d) of Section~\ref{subsec:tower}. Every step has finite transcendence degree. If the last field has transcendence degree $d$ over $\mathcal B$, any of its elements $z$ is such that $z,z',\dots,z^{(d)}$ are algebraically dependent over $\mathcal B$, so $z$ satisfies an algebraic differential equation with coefficients in $\mathcal B$. By the first assertion, $x_\alpha$ is not explicit. \qed
 
 \section{Bounds for the Implied Volatility: Proofs}\label{sec:ivproof}
 
@@ -1261,7 +1641,7 @@ At $x=m$, the vertical distance between the graph and the chord equals $\frac12|
 \[
 x^+-m\le\frac{1+\delta}{2x_1}\,(m-x_1)(x_2-m) .
 \]
-The first inequality follows because $\frac m{x_1}\le1+\delta$, and the second because $(m-x_1)(x_2-m)\le\frac14(x_2-x_1)^2=\frac14\delta^2x_1^2$ with $x_1\le m$. Finally, by Taylor's formula at $x^+$, $m-x^-=\frac{|f'(s)|}{2f(x^+)}(x^+-m)^2$ for some $s\in(m,x^+)$, where $|f'(s)|\le f(m)/m$ and $f(m)/f(x^+)\le1+\varepsilon'$.
+The first inequality follows because $\frac m{x_1}\le1+\delta$, and the second because $(m-x_1)(x_2-m)\le\frac14(x_2-x_1)^2=\frac14\delta^2x_1^2$ with $x_1\le m$. Finally, by Taylor's formula at $x^+$, $m-x^-=\frac{|f'(s)|}{2f(x^+)}(x^+-m)^2$ for some $s\in\oointerval{m}{x^+}$, where $|f'(s)|\le f(m)/m$ and $f(m)/f(x^+)\le1+\varepsilon'$.
 \end{proof}
 
 By Proposition~\ref{prop:loc}, Lemma~\ref{lem:step} applies to the initial interval, and by induction to all subsequent intervals $(x_n^-,x_n^+)$ (if $x_n^-=x_n^+$, the construction terminates with $m=x_n^\pm$). This proves $x_n^-\le m\le x_n^+$. Now let $p\ge1$, and write $x_n^+=(1+\varepsilon_n)m$ and $x_n^-=(1-\tau_n)m$. Since $\psi(q)/q$ is decreasing for $q>0$, the initial interval satisfies $\delta\le\frac p{p-1/3}-1=\frac1{3p-1}$, and the second inequality of Lemma~\ref{lem:step} gives $\varepsilon_1\le\varepsilon$. The third inequality yields $\tau_n\le\frac12(1+\varepsilon_n)\varepsilon_n^2\le\varepsilon_n^2$. Since $\varepsilon_n\le\varepsilon_1\le\frac3{64}$ and $\tau_n\le\tau_1$, we have $1+\delta\le\frac{1+\varepsilon_1}{1-\tau_1}<1.05$ for all subsequent intervals, so the first inequality gives
@@ -1450,17 +1830,6 @@ Formulas~\eqref{eq:exact} and~\eqref{eq:exact-ig} are exact, and their integrals
 \label{fig:integral}
 \end{figure}
 
-\section{Open Questions}\label{sec:open}
-
-We conclude with five questions left open by our results.
-\begin{enumerate}
-\item \emph{Uniform precision for implied volatility.} In Theorem~\ref{thm:iv-bounds}, the constant $A$ depends on $k$ and $c$. The computations in Section~\ref{subsec:illus-iv} suggest that after $n\ge2$ steps the relative gap is bounded by a constant $\delta_n$ independent of $k$ and $c$, with $\delta_2\approx2.1\cdot10^{-2}$ and $\delta_3\approx9.7\cdot10^{-6}$. A proof of this uniform bound is not known.
-\item \emph{Other variables.} When only the forward price $F$ varies, $k$ and $c$ vary simultaneously. It is not known whether implied volatility is an explicit function of $F$.
-\item \emph{Formulas involving $\Gamma$.} Theorem~\ref{thm:gamma} does not rule out a formula for the gamma median $m_p$ that involves $\Gamma(p)$. Whether such a formula exists is not known. The proof shows that $\big(\frac12\Gamma(1+p)\big)^{1/p}$ is the leading term of a convergent expansion for small $p$.
-\item \emph{Quantile function of the gamma distribution.} Theorem~\ref{thm:order} does not apply to the gamma distribution, whose exponent $S$ lacks a negative power of $x$. For fixed $p$, its quantile function $\alpha\mapsto x_\alpha$ is explicit when $p=\frac12$ and whenever $p$ is a positive integer: then $1-\alpha=e^{-x}\sum_{j<p}x^j/j!$, giving the first-order differential equation $(1-\alpha)\,x^{p-1}x'=(p-1)!\sum_{j<p}x^j/j!$ (for $p=2$, the solution involves the Lambert $W$ function). It is not known whether it is explicit for any other value of $p$.
-\item \emph{Other densities.} It is not known whether Theorems~\ref{thm:order} and~\ref{thm:general} have analogues for densities $x^{p-1}e^{S(x)}$ where $S$ is a polynomial in $x$ alone. Some cases are explicit, such as the truncated normal distribution. The beta and Student-$t$ distributions, viewed as functions of their shape parameters, also remain open.
-\end{enumerate}
-
 \appendix
 
 \section{Some Notions of Algebra}\label{app:algebra}
@@ -1566,7 +1935,12 @@ Section~\ref{sec:algebraic} uses three standard facts:
 \section*{Declarations}
 
 \paragraph{Code and data availability.}
-No data were used. The manuscript source and the program which produces the figures and the numerical illustrations are available at \url{https://github.com/AdrienPortier/implied-volatility-gig-nonexistence}.
+No data were used. The manuscript source and the programs listed below are available in the repository
+\url{https://github.com/AdrienPortier/implied-volatility-gig-nonexistence}.
+\begin{itemize}
+\item \texttt{make\_figures.py} produces the figures and the numerical illustrations;
+\item \texttt{check\_classification.py} checks numerically the formulas of Theorem~\ref{thm:class}, the asymptotic behavior~\eqref{eq:forward-asymptotics}, and~\eqref{eq:H}.
+\end{itemize}
 
 \paragraph{Funding.}
 This work received no external funding.
@@ -1585,6 +1959,11 @@ Bernoulli \textbf{9} (2003), 351--371.
 H.~Alzer,
 \emph{Proof of the Chen--Rubin conjecture},
 Proc. Roy. Soc. Edinburgh Sect. A \textbf{135} (2005), 677--688.
+
+\bibitem{Ax1971}
+J.~Ax,
+\emph{On {S}chanuel's conjectures},
+Ann. of Math. (2) \textbf{93} (1971), 252--268.
 
 \bibitem{BentataYor2008}
 A.~Bentata and M.~Yor,
@@ -1646,6 +2025,11 @@ J.~L.~Folks and R.~S.~Chhikara,
 \emph{The inverse Gaussian distribution and its statistical application---a review},
 J. Roy. Statist. Soc. Ser. B \textbf{40} (1978), 263--289.
 
+\bibitem{FreitagEtAl2023}
+J.~Freitag, R.~Jaoui, D.~Marker, and J.~Nagloo,
+\emph{On the equations of {P}oizat and {L}i\'enard},
+Int. Math. Res. Not. IMRN \textbf{2023}, no.~19, 16478--16539.
+
 \bibitem{GauntMerkle2021}
 R.~E.~Gaunt and M.~Merkle,
 \emph{On bounds for the mode and median of the generalized hyperbolic and related distributions},
@@ -1666,10 +2050,10 @@ G.~Giner and G.~K.~Smyth,
 \emph{statmod: probability calculations for the inverse {G}aussian distribution},
 The R Journal \textbf{8} (2016), no.~1, 339--351, \texttt{arXiv:1603.06687}.
 
-\bibitem{Holder1886}
-O.~H\"older,
-\emph{Ueber die Eigenschaft der Gammafunction keiner algebraischen Differentialgleichung zu gen\"ugen},
-Math. Ann. \textbf{28} (1886), 1--13.
+\bibitem{Hartshorne1977}
+R.~Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Mathematics \textbf{52}, Springer, New York, 1977.
 
 \bibitem{Jackel2015}
 P.~J\"ackel,
@@ -1711,6 +2095,11 @@ K.~Nishioka,
 \emph{A note on the transcendency of {P}ainlev\'e's first transcendent},
 Nagoya Math. J. \textbf{109} (1988), 63--67.
 
+\bibitem{Ostrowski1946}
+A.~Ostrowski,
+\emph{Sur les relations alg\'ebriques entre les int\'egrales ind\'efinies},
+Acta Math. \textbf{78} (1946), 315--318.
+
 \bibitem{Rosenlicht1969}
 M.~Rosenlicht,
 \emph{On the explicit solvability of certain transcendental equations},
@@ -1720,6 +2109,11 @@ Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{36} (1969), 15--22.
 M.~Rosenlicht,
 \emph{Integration in finite terms},
 Amer. Math. Monthly \textbf{79} (1972), 963--972.
+
+\bibitem{Rosenlicht1976}
+M.~Rosenlicht,
+\emph{On {L}iouville's theory of elementary functions},
+Pacific J. Math. \textbf{65} (1976), 485--492.
 
 \bibitem{Sampford1953}
 M.~R.~Sampford,
