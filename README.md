@@ -1,4 +1,4 @@
-# Nonexistence of Explicit Formulas for the Black–Scholes Implied Volatility and for the Median of the Generalized Inverse Gaussian Distribution
+# Black–Scholes Implied Volatility Has No Explicit Formula
 
 **Adrien Portier**
 
