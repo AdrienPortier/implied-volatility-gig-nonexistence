@@ -1,4 +1,4 @@
-# Black–Scholes Implied Volatility Has No Explicit Formula
+# No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles
 
 **Adrien Portier**
 
