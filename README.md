@@ -1,11 +1,13 @@
 # No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/black-scholes-implied-volatility-gig-median.pdf)
-[![alphaXiv](https://img.shields.io/badge/alphaXiv-10.83249%2F1pzr--hz37-9a2036.svg)](https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles)
 [![Hexagon](https://img.shields.io/badge/Hexagon-2612.08905v1-0d7a72.svg)](https://hexagonmath.org/2612.08905v1)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![alphaXiv](https://img.shields.io/badge/alphaXiv-10.83249%2F1pzr--hz37-9a2036.svg)](https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 The implied volatility is the volatility which gives the observed price of an option in the Black–Scholes formula. It is computed numerically, and no formula for it is known except at the money. The same holds for the median of the generalized inverse Gaussian distribution, which contains the inverse Gaussian and the gamma distributions. The [manuscript](paper/black-scholes-implied-volatility-gig-median.pdf) proves that neither quantity has an explicit formula, in a sense that includes all the classical special functions, and classifies the densities of the form $x^{p-1}e^{S(x)}$ whose quantile function is explicit. Explicit two-sided bounds and a circular contour integral formula are treated in the companion repository [`implied-volatility-gig-bounds`](https://github.com/AdrienPortier/implied-volatility-gig-bounds). This repository contains the [LaTeX source](paper/black-scholes-implied-volatility-gig-median.tex), the figures, and the verification script.
 
@@ -66,11 +68,11 @@ The implied volatility nevertheless satisfies an algebraic differential equation
 
 As a function of the total variance, the Black–Scholes price is the distribution function of a last passage time of a Brownian motion with drift (Bentata and Yor, [arXiv:0806.0239](https://arxiv.org/abs/0806.0239), 2008; Madan, Roynette, and Yor, 2008). The implied volatility is therefore, up to a simple transformation, a quantile of an inverse Gaussian distribution, as observed by Schadner ([arXiv:2604.24480](https://arxiv.org/abs/2604.24480), 2026). The manuscript studies the quantiles of all the densities proportional to $x^{p-1}e^{S(x)}$, where $S$ is a polynomial in $x$ and $1/x$. A quantile satisfies a differential equation. If a formula existed, this equation would allow one to remove its last function, then the previous one, until nothing remains.
 
-## Companion paper
+## Related papers
 
 Explicit two-sided bounds with cubic convergence for Black–Scholes implied volatility and for the median of the generalized inverse Gaussian distribution, together with a circular contour integral formula for the median, are presented in [`AdrienPortier/implied-volatility-gig-bounds`](https://github.com/AdrienPortier/implied-volatility-gig-bounds).
 
-## Reproduce the figures and the checks
+## Reproduce the results
 
 | Script | What it does |
 | :--- | :--- |
@@ -91,22 +93,30 @@ python check_classification.py
 
 The proofs do not depend on any numerical computation.
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf black-scholes-implied-volatility-gig-median.tex
 ```
 
+## Use of AI
+
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has checked and understood all parts of the paper. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
+
 ## Citation
 
 ```bibtex
 @misc{portier2026impliedvol,
-  title     = {Nonexistence of Explicit Formulas for the {B}lack--{S}choles Implied Volatility and for the Median of the Generalized Inverse {G}aussian Distribution},
-  author    = {Portier, Adrien},
-  year      = {2026},
-  publisher = {alphaXiv},
-  doi       = {10.83249/1pzr-hz37},
-  url       = {https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles}
+  title  = {No Explicit Formula for {B}lack--{S}choles Implied Volatility or Generalized Inverse {G}aussian Quantiles},
+  author = {Portier, Adrien},
+  year   = {2026},
+  note   = {Preprint, Hexagon 2612.08905v1},
+  doi    = {10.83249/1pzr-hz37},
+  url    = {https://hexagonmath.org/2612.08905v1}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).

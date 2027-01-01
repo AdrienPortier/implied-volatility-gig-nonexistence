@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles"
+type: software
+authors:
+  - family-names: Portier
+    given-names: Adrien
+    affiliation: "UCLouvain, Belgium"
+    orcid: "https://orcid.org/0009-0008-5975-0419"
+date-released: "2026-12-25"
+license: Apache-2.0
+repository-code: "https://github.com/AdrienPortier/implied-volatility-gig-nonexistence"
+url: "https://hexagonmath.org/2612.08905v1"
+doi: "10.83249/1pzr-hz37"
+identifiers:
+  - type: doi
+    value: "10.83249/1pzr-hz37"
+    description: "alphaXiv record"
+  - type: url
+    value: "https://hexagonmath.org/2612.08905v1"
+    description: "Hexagon preprint 2612.08905v1"
+keywords:
+  - implied volatility
+  - black scholes
+  - option pricing
+  - differential algebra
+  - quantitative finance
+preferred-citation:
+  type: generic
+  title: "No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles"
+  authors:
+    - family-names: Portier
+      given-names: Adrien
+      affiliation: "UCLouvain, Belgium"
+      orcid: "https://orcid.org/0009-0008-5975-0419"
+  year: 2026
+  month: 12
+  doi: "10.83249/1pzr-hz37"
+  url: "https://hexagonmath.org/2612.08905v1"
+  notes: "Preprint, Hexagon 2612.08905v1"
